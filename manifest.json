@@ -7,8 +7,8 @@
   },
   "reproduction": {
     "milestone": "none",
-    "status": "done",
-    "error": null,
+    "status": "error",
+    "error": "rc=-1: You've hit your usage limit. Visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at Jun 11th, 2026 1:52 AM.",
     "scaffold": "codex",
     "model": "gpt-5.5",
     "profile": "gpt-5.5-medium",
@@ -20,7 +20,7 @@
     "current_iteration_cpu_hours_used": 0.0,
     "total_cpu_hours_used": 0,
     "gpu_budget": 30,
-    "duration_sec": 5444.7,
+    "duration_sec": 7259.3,
     "cost_usd": null,
     "input_tokens": 0,
     "output_tokens": 0,
@@ -30,13 +30,13 @@
     "total_input_tokens": 0,
     "num_turns": 0,
     "duration_api_ms": null,
-    "num_runs": 3,
-    "iteration_count": 2,
+    "num_runs": 4,
+    "iteration_count": 3,
     "workflow": "standard",
     "workflow_step": 0,
     "total_gpu_jobs": 0,
     "time_breakdown": {
-      "working": 1809.6013207435608
+      "working": 1813.4876508712769
     }
   },
   "agents": [
@@ -137,6 +137,43 @@
       "cpu_hours_used": 0.0,
       "time_breakdown": {
         "working": 1809.6013207435608
+      },
+      "cost_usd": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cached_input_tokens": 0,
+      "cache_creation_tokens": null,
+      "reasoning_tokens": 0,
+      "total_input_tokens": 0,
+      "num_turns": 0,
+      "duration_api_ms": null,
+      "tool_uses": {},
+      "gpu_jobs": [],
+      "progress_log": ""
+    },
+    {
+      "scaffold": "codex",
+      "model": "gpt-5.5",
+      "profile": "gpt-5.5-medium",
+      "effort": "medium",
+      "role": "reproducer",
+      "is_iteration": true,
+      "iteration": 1,
+      "workflow": "standard",
+      "workflow_step": 0,
+      "started_at": 1780682408.7424915,
+      "finished_at": 1780684223.3425949,
+      "duration_sec": 1814.6,
+      "blocked_sec": 0.0,
+      "status": "error",
+      "error": "rc=-1: You've hit your usage limit. Visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at Jun 11th, 2026 1:52 AM.",
+      "milestone": "none",
+      "gpu_budget": 30,
+      "gpu_hours_used": 0.0,
+      "total_gpu_hours_used": 0.0,
+      "cpu_hours_used": 0.0,
+      "time_breakdown": {
+        "working": 1813.4876508712769
       },
       "cost_usd": null,
       "input_tokens": 0,
