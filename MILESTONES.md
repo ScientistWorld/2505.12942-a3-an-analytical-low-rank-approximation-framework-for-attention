@@ -19,4 +19,4 @@
 - Added an actual activation-aware per-linear-layer SVD-LLM baseline with low-rank checkpoint loading for the next run.
 
 ## Stop Justification
-- Not stopped.
+- Completed at milestone `method_runs`.
