@@ -1,0 +1,26 @@
+{
+  "experiments": {
+    "tiny_wikitext2_post_training_compression": {
+      "results": {
+        "original": {
+          "valid_ppl": 10.33113862910583,
+          "test_ppl": 10.20528033543648,
+          "param_count_M": 0.838016,
+          "compression_ratio_percent": 0.0
+        },
+        "structured_svd": {
+          "valid_ppl": 11.668140622808417,
+          "test_ppl": 11.421034860071574,
+          "param_count_M": 0.641408,
+          "compression_ratio_percent": 25.0
+        },
+        "a3": {
+          "valid_ppl": 12.39148789527175,
+          "test_ppl": 12.306492103611816,
+          "param_count_M": 0.641408,
+          "compression_ratio_percent": 25.0
+        }
+      }
+    }
+  }
+}
