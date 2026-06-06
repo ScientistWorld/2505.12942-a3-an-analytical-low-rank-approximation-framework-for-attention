@@ -1,5 +1,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: none
-notes: "Audit fixed evaluator to recompute metrics from checkpoints. Submit first actual offline run: train compact WikiText-2 LM, apply A3 and structured SVD, evaluate checkpoints, and validate scores."
+milestone: method_runs
+notes: "Rerun corrected A3 compression at the paper-aligned 10% budget after fixing QK attention-scale compensation and score/reference alignment. Expect A3 to improve over same-budget structured SVD; job runs reproduce.sh and validate.py --compare."
