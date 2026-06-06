@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Rerun corrected A3 compression at the paper-aligned 10% budget after fixing QK attention-scale compensation and score/reference alignment. Expect A3 to improve over same-budget structured SVD; job runs reproduce.sh and validate.py --compare."
+notes: "Run corrected A3 at the paper-aligned 10% budget against the newly implemented activation-aware per-linear-layer SVD-LLM baseline. Job runs reproduce.sh and validate.py --compare; core_claim requires A3 test PPL below SVD-LLM at comparable compression."
