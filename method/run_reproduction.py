@@ -27,6 +27,9 @@ def main() -> None:
     parser.add_argument("--seq-len", type=int, default=128)
     parser.add_argument("--eval-batches", type=int, default=80)
     parser.add_argument("--calib-batches", type=int, default=16)
+    parser.add_argument("--qk-rank", type=int, default=24)
+    parser.add_argument("--vo-rank", type=int, default=24)
+    parser.add_argument("--mlp-rank", type=int, default=384)
     parser.add_argument("--device", default="auto")
     args = parser.parse_args()
 
@@ -53,18 +56,32 @@ def main() -> None:
             pbar.set_postfix(loss=f"{loss.item():.3f}")
 
     model.eval()
-    save_model(out_dir / "original.pt", model.cpu(), cfg, {"method": "original", "parameters": count_parameters(model)})
+    original_params = count_parameters(model)
+    save_model(out_dir / "original.pt", model.cpu(), cfg, {"method": "original", "parameters": original_params})
     model.to(device)
     calib = [make_batch(train_tokens, args.batch_size, args.seq_len, torch.device("cpu"))[0] for _ in range(args.calib_batches)]
     calibration = collect_calibration(model, calib, device)
-    a3 = compress_a3(model.cpu(), calibration, qk_rank=24, vo_rank=24, mlp_rank=384)
-    save_model(out_dir / "a3.pt", a3, a3.cfg, {"method": "a3", "compression_ratio_percent": 25.0, "parameters": count_parameters(a3)})
-    svd = compress_structured_svd(model.cpu(), qk_rank=24, vo_rank=24, mlp_rank=384)
-    save_model(out_dir / "structured_svd.pt", svd, svd.cfg, {"method": "structured_svd", "compression_ratio_percent": 25.0, "parameters": count_parameters(svd)})
+    a3 = compress_a3(model.cpu(), calibration, qk_rank=args.qk_rank, vo_rank=args.vo_rank, mlp_rank=args.mlp_rank)
+    a3_params = count_parameters(a3)
+    compression_ratio = 100.0 * (1.0 - a3_params / original_params)
+    save_model(
+        out_dir / "a3.pt",
+        a3,
+        a3.cfg,
+        {"method": "a3", "compression_ratio_percent": compression_ratio, "parameters": a3_params},
+    )
+    svd = compress_structured_svd(model.cpu(), qk_rank=args.qk_rank, vo_rank=args.vo_rank, mlp_rank=args.mlp_rank)
+    save_model(
+        out_dir / "structured_svd.pt",
+        svd,
+        svd.cfg,
+        {"method": "structured_svd", "compression_ratio_percent": compression_ratio, "parameters": count_parameters(svd)},
+    )
 
     results = {}
     for name in ["original", "structured_svd", "a3"]:
         ckpt = out_dir / f"{name}.pt"
+        torch.manual_seed(20260517)
         results[name] = evaluate_checkpoint(ckpt, {"valid": valid_tokens, "test": test_tokens}, args.seq_len, args.batch_size, args.eval_batches, device)
     (out_dir / "raw_results.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
     print(json.dumps(results, indent=2))

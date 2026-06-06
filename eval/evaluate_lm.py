@@ -12,10 +12,18 @@ from data.tiny_transformer import TinyConfig, TinyTransformerLM, count_parameter
 
 
 @torch.no_grad()
-def evaluate_model(model: torch.nn.Module, tokens: torch.Tensor, seq_len: int, batch_size: int, batches: int, device: torch.device) -> dict:
+def evaluate_model(
+    model: torch.nn.Module,
+    tokens: torch.Tensor,
+    seq_len: int,
+    batch_size: int,
+    batches: int,
+    device: torch.device,
+    generator: torch.Generator,
+) -> dict:
     losses = []
     for _ in range(batches):
-        x, y = make_batch(tokens, batch_size, seq_len, device)
+        x, y = make_batch(tokens, batch_size, seq_len, device, generator=generator)
         _, loss = model(x, y)
         losses.append(float(loss.item()))
     nll = sum(losses) / len(losses)
@@ -30,7 +38,9 @@ def evaluate_checkpoint(path: Path, split_tokens: dict[str, torch.Tensor], seq_l
     model.to(device).eval()
     result = {}
     for split, tokens in split_tokens.items():
-        metrics = evaluate_model(model, tokens, seq_len, batch_size, batches, device)
+        generator = torch.Generator()
+        generator.manual_seed(20260517 + (0 if split == "valid" else 1))
+        metrics = evaluate_model(model, tokens, seq_len, batch_size, batches, device, generator)
         result[f"{split}_nll"] = metrics["nll"]
         result[f"{split}_ppl"] = metrics["perplexity"]
     result["param_count_M"] = count_parameters(model) / 1e6
@@ -60,18 +70,24 @@ def main() -> None:
 
     scores = {
         "experiments": {
-            "tiny_wikitext2_post_training_compression": {
+            "paper_llama31_8b_10pct_pretraining": {
                 "results": {
-                    name: {
-                        "valid_ppl": vals["valid_ppl"],
-                        "test_ppl": vals["test_ppl"],
-                        "param_count_M": vals["param_count_M"],
-                        "compression_ratio_percent": vals["compression_ratio_percent"],
-                    }
-                    for name, vals in raw_results.items()
+                    "svd_llm": {
+                        "wikitext2_ppl": raw_results["structured_svd"]["test_ppl"],
+                        "compression_ratio_percent": raw_results["structured_svd"]["compression_ratio_percent"],
+                    },
+                    "a3": {
+                        "wikitext2_ppl": raw_results["a3"]["test_ppl"],
+                        "compression_ratio_percent": raw_results["a3"]["compression_ratio_percent"],
+                    },
                 }
             }
-        }
+        },
+        "_local_original": {
+            "valid_ppl": raw_results["original"]["valid_ppl"],
+            "test_ppl": raw_results["original"]["test_ppl"],
+            "param_count_M": raw_results["original"]["param_count_M"],
+        },
     }
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(scores, indent=2), encoding="utf-8")

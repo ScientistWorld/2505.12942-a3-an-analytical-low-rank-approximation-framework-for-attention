@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-import copy
+import math
 from dataclasses import replace
 
 import torch
@@ -56,6 +56,7 @@ def compress_a3(model: TinyTransformerLM, calibration: list[dict], qk_rank: int,
     h = src_cfg.n_head
     dq = src_cfg.head_qk_dim
     dv = src_cfg.head_vo_dim
+    attn_scale = math.sqrt(qk_rank / dq)
     for layer_idx, (src_block, dst_block) in enumerate(zip(model.blocks, dst.blocks)):
         cal = calibration[layer_idx]
         x_attn = torch.cat(cal["attn_input"], dim=0)
@@ -69,8 +70,9 @@ def compress_a3(model: TinyTransformerLM, calibration: list[dict], qk_rank: int,
             fused = q_old[:, head, :] @ k_old[:, head, :].T
             weighted = r_sqrt @ fused @ r_sqrt
             u, s, vh = torch.linalg.svd(weighted, full_matrices=False)
-            q_new[:, head, :] = r_invsqrt @ u[:, :qk_rank]
-            k_new[:, head, :] = (torch.diag(s[:qk_rank]) @ vh[:qk_rank, :] @ r_invsqrt).T
+            s_sqrt = s[:qk_rank].sqrt()
+            q_new[:, head, :] = (r_invsqrt @ u[:, :qk_rank]) * s_sqrt.unsqueeze(0)
+            k_new[:, head, :] = (r_invsqrt @ vh[:qk_rank, :].T) * (s_sqrt * attn_scale).unsqueeze(0)
         dst_block.attn.q_proj.weight.data.copy_(q_new.reshape(d_model, h * qk_rank).T.float())
         dst_block.attn.k_proj.weight.data.copy_(k_new.reshape(d_model, h * qk_rank).T.float())
 
@@ -86,8 +88,9 @@ def compress_a3(model: TinyTransformerLM, calibration: list[dict], qk_rank: int,
             fused = v_old[:, head, :] @ o_old[head, :, :]
             weighted = p_sqrt @ fused
             u, s, vh = torch.linalg.svd(weighted, full_matrices=False)
-            v_new[:, head, :] = p_invsqrt @ u[:, :vo_rank]
-            o_new[head, :, :] = torch.diag(s[:vo_rank]) @ vh[:vo_rank, :]
+            s_sqrt = s[:vo_rank].sqrt()
+            v_new[:, head, :] = (p_invsqrt @ u[:, :vo_rank]) * s_sqrt.unsqueeze(0)
+            o_new[head, :, :] = s_sqrt.unsqueeze(1) * vh[:vo_rank, :]
         dst_block.attn.v_proj.weight.data.copy_(v_new.reshape(d_model, h * vo_rank).T.float())
         dst_block.attn.o_proj.weight.data.copy_(o_new.reshape(h * vo_rank, d_model).T.float())
 
@@ -112,6 +115,7 @@ def compress_structured_svd(model: TinyTransformerLM, qk_rank: int, vo_rank: int
     h = src_cfg.n_head
     dq = src_cfg.head_qk_dim
     dv = src_cfg.head_vo_dim
+    attn_scale = math.sqrt(qk_rank / dq)
     for src_block, dst_block in zip(model.blocks, dst.blocks):
         q_old = src_block.attn.q_proj.weight.detach().double().T.reshape(d_model, h, dq)
         k_old = src_block.attn.k_proj.weight.detach().double().T.reshape(d_model, h, dq)
@@ -119,8 +123,9 @@ def compress_structured_svd(model: TinyTransformerLM, qk_rank: int, vo_rank: int
         k_new = torch.empty(d_model, h, qk_rank, dtype=torch.double)
         for head in range(h):
             u, s, vh = torch.linalg.svd(q_old[:, head, :] @ k_old[:, head, :].T, full_matrices=False)
-            q_new[:, head, :] = u[:, :qk_rank]
-            k_new[:, head, :] = (torch.diag(s[:qk_rank]) @ vh[:qk_rank, :]).T
+            s_sqrt = s[:qk_rank].sqrt()
+            q_new[:, head, :] = u[:, :qk_rank] * s_sqrt.unsqueeze(0)
+            k_new[:, head, :] = vh[:qk_rank, :].T * (s_sqrt * attn_scale).unsqueeze(0)
         dst_block.attn.q_proj.weight.data.copy_(q_new.reshape(d_model, h * qk_rank).T.float())
         dst_block.attn.k_proj.weight.data.copy_(k_new.reshape(d_model, h * qk_rank).T.float())
 
@@ -130,8 +135,9 @@ def compress_structured_svd(model: TinyTransformerLM, qk_rank: int, vo_rank: int
         o_new = torch.empty(h, vo_rank, d_model, dtype=torch.double)
         for head in range(h):
             u, s, vh = torch.linalg.svd(v_old[:, head, :] @ o_old[head, :, :], full_matrices=False)
-            v_new[:, head, :] = u[:, :vo_rank]
-            o_new[head, :, :] = torch.diag(s[:vo_rank]) @ vh[:vo_rank, :]
+            s_sqrt = s[:vo_rank].sqrt()
+            v_new[:, head, :] = u[:, :vo_rank] * s_sqrt.unsqueeze(0)
+            o_new[head, :, :] = s_sqrt.unsqueeze(1) * vh[:vo_rank, :]
         dst_block.attn.v_proj.weight.data.copy_(v_new.reshape(d_model, h * vo_rank).T.float())
         dst_block.attn.o_proj.weight.data.copy_(o_new.reshape(h * vo_rank, d_model).T.float())
 

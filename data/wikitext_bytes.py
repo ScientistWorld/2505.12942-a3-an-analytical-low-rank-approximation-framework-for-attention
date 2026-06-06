@@ -23,11 +23,17 @@ def load_split(data_dir: str | Path, split: str, max_tokens: int | None = None) 
     return tokens
 
 
-def make_batch(tokens: torch.Tensor, batch_size: int, seq_len: int, device: torch.device) -> tuple[torch.Tensor, torch.Tensor]:
+def make_batch(
+    tokens: torch.Tensor,
+    batch_size: int,
+    seq_len: int,
+    device: torch.device,
+    generator: torch.Generator | None = None,
+) -> tuple[torch.Tensor, torch.Tensor]:
     max_start = tokens.numel() - seq_len - 1
     if max_start <= 0:
         raise ValueError("Token stream is too short for requested sequence length.")
-    starts = torch.randint(0, max_start, (batch_size,))
+    starts = torch.randint(0, max_start, (batch_size,), generator=generator)
     x = torch.stack([tokens[s : s + seq_len] for s in starts]).to(device)
     y = torch.stack([tokens[s + 1 : s + seq_len + 1] for s in starts]).to(device)
     return x, y

@@ -1,10 +1,9 @@
 # Evaluation Targets
 
-## Primary: tiny_wikitext2_post_training_compression
+## Primary: paper_llama31_8b_10pct_pretraining
 
-Tests whether a post-training compressed language model preserves held-out WikiText-2 language-modeling quality at a fixed internal-dimension reduction budget.
+Tests whether a post-training compressed language model preserves held-out WikiText-2 language-modeling quality at the paper's 10% compression budget. The local reproduction uses the same experiment key as the paper's pretraining table so `validate.py --compare` can compare reproduced and reported WikiText-2 perplexity directly.
 
-- **Primary metric**: `test_ppl` (lower is better)
-- **Supporting metric**: `valid_ppl` (lower is better)
-- **Constraint metrics**: `param_count_M` and `compression_ratio_percent` (reported so quality gains are not obtained by using a larger model or lower compression)
+- **Primary metric**: `wikitext2_ppl` (lower is better)
+- **Constraint metric**: `compression_ratio_percent` (reported so quality gains are not obtained by using a lower compression setting)
 - **How to run**: `scripts/reproduce.sh`, or `scripts/evaluate.sh checkpoints/a3_tiny` after compatible checkpoints exist

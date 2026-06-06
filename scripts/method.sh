@@ -11,4 +11,7 @@ python -m method.run_reproduction \
   --batch-size "${A3_BATCH_SIZE:-32}" \
   --seq-len "${A3_SEQ_LEN:-128}" \
   --calib-batches "${A3_CALIB_BATCHES:-16}" \
-  --eval-batches "${A3_EVAL_BATCHES:-80}"
+  --eval-batches "${A3_EVAL_BATCHES:-80}" \
+  --qk-rank "${A3_QK_RANK:-29}" \
+  --vo-rank "${A3_VO_RANK:-29}" \
+  --mlp-rank "${A3_MLP_RANK:-461}"
