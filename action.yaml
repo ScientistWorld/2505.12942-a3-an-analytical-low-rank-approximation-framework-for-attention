@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "First offline test job: install dependencies, train the compact WikiText-2 source model, apply A3 and structured SVD compression, evaluate perplexity/size metrics, and run validate.py --compare."
+notes: "Audit fixed evaluator to recompute metrics from checkpoints. Submit first actual offline run: train compact WikiText-2 LM, apply A3 and structured SVD, evaluate checkpoints, and validate scores."
