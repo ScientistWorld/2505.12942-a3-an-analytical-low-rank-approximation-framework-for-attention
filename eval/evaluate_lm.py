@@ -54,13 +54,9 @@ def main() -> None:
         "valid": load_split(args.data_dir, "valid"),
         "test": load_split(args.data_dir, "test"),
     }
-    raw = ckpt_dir / "raw_results.json"
-    if raw.exists():
-        raw_results = json.loads(raw.read_text(encoding="utf-8"))
-    else:
-        raw_results = {}
-        for name in ["original", "structured_svd", "a3"]:
-            raw_results[name] = evaluate_checkpoint(ckpt_dir / f"{name}.pt", split_tokens, args.seq_len, args.batch_size, args.batches, device)
+    raw_results = {}
+    for name in ["original", "structured_svd", "a3"]:
+        raw_results[name] = evaluate_checkpoint(ckpt_dir / f"{name}.pt", split_tokens, args.seq_len, args.batch_size, args.batches, device)
 
     scores = {
         "experiments": {
