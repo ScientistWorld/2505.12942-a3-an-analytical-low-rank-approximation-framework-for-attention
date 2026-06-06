@@ -1,15 +1,10 @@
-# Evaluation
+# Evaluation Protocol
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
+The benchmark trains one source language model, compresses it after training, and evaluates all resulting artifacts on the same held-out WikiText-2 validation and test streams.
 
-## Metrics
+Metrics:
+- `valid_ppl` and `test_ppl`: byte-level language-model perplexity; lower is better.
+- `param_count_M`: number of trainable parameters in millions; lower is better as a model-size constraint.
+- `compression_ratio_percent`: intended internal-dimension reduction relative to the source model; reported to keep methods comparable at the same budget.
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
-
-## Baselines and Targets
-
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
-
-## Evaluation Protocol
-
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+The evaluator reads model checkpoints from `checkpoints/a3_tiny/` and writes `scoring/scores.json`. It does not import from `method/`, so future agents can replace the method as long as they emit compatible checkpoints using the shared model definition in `data/`.

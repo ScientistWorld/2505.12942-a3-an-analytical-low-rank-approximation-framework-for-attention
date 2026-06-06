@@ -1,14 +1,5 @@
 # Overview
 
-- **Paper ID:** <!-- e.g. 1706.03762 -->
-- **Title:** <!-- e.g. Attention Is All You Need -->
-- **Domain:** <!-- e.g. Computer Vision / Object Detection -->
-- **TL;DR:** <!-- One sentence: what this paper does and why it matters -->
+The paper proposes A3, an analytical post-training compression method for Transformer language models. It compresses attention and MLP internals by optimizing functional component errors for QK, OV, and MLP rather than approximating standalone linear layers.
 
-## Short Summary
-
-<!-- 3-5 sentences covering the problem, approach, and main findings -->
-
-## Key Results
-
-<!-- 2-3 bullet points: main findings or numbers in bullet points -->
+This workspace provides a scaled reproduction on WikiText-2 with a small decoder-only Transformer. The environment trains the source model, applies A3 and a structured SVD baseline at the same compression budget, and evaluates perplexity plus size constraints through a method-independent scoring script.

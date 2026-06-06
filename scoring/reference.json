@@ -1,26 +1,14 @@
 {
   "experiments": {
-    "pretraining_perplexity_llama31_8b_10pct": {
-      "description": "Table 1 main pretraining-language-modeling comparison for LLaMA-3.1-8B at 10% compression. Perplexity is the benefit metric; compression ratio is a constraint held fixed across methods.",
+    "paper_llama31_8b_10pct_pretraining": {
+      "description": "Paper Table 1 pretraining-language-modeling comparison for LLaMA-3.1-8B at 10% compression.",
       "weight": 0.6,
       "primary_metric": "wikitext2_ppl",
       "metrics": {
-        "wikitext2_ppl": {
-          "higher_is_better": false,
-          "coefficient": 1.0
-        },
-        "c4_ppl": {
-          "higher_is_better": false,
-          "coefficient": 0.5
-        },
-        "slimpajama_ppl": {
-          "higher_is_better": false,
-          "coefficient": 0.5
-        },
-        "compression_ratio_percent": {
-          "higher_is_better": false,
-          "coefficient": -0.2
-        }
+        "wikitext2_ppl": {"higher_is_better": false, "coefficient": 1.0},
+        "c4_ppl": {"higher_is_better": false, "coefficient": 0.5},
+        "slimpajama_ppl": {"higher_is_better": false, "coefficient": 0.5},
+        "compression_ratio_percent": {"higher_is_better": false, "coefficient": -0.2}
       },
       "results": {
         "svd_llm": {
@@ -39,39 +27,18 @@
         }
       }
     },
-    "downstream_accuracy_llama31_8b_10pct": {
-      "description": "Table 2 downstream zero/few-shot task comparison for LLaMA-3.1-8B at 10% compression. Average task accuracy is the benefit metric; compression ratio is a constraint held fixed across methods.",
+    "paper_llama31_8b_10pct_downstream": {
+      "description": "Paper Table 2 downstream task comparison for LLaMA-3.1-8B at 10% compression.",
       "weight": 0.4,
       "primary_metric": "avg_accuracy",
       "metrics": {
-        "arc_challenge_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.4
-        },
-        "boolq_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.4
-        },
-        "winogrande_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.4
-        },
-        "gsm8k_strict_match": {
-          "higher_is_better": true,
-          "coefficient": 0.4
-        },
-        "mmlu_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.4
-        },
-        "avg_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 1.0
-        },
-        "compression_ratio_percent": {
-          "higher_is_better": false,
-          "coefficient": -0.2
-        }
+        "arc_challenge_accuracy": {"higher_is_better": true, "coefficient": 0.4},
+        "boolq_accuracy": {"higher_is_better": true, "coefficient": 0.4},
+        "winogrande_accuracy": {"higher_is_better": true, "coefficient": 0.4},
+        "gsm8k_strict_match": {"higher_is_better": true, "coefficient": 0.4},
+        "mmlu_accuracy": {"higher_is_better": true, "coefficient": 0.4},
+        "avg_accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "compression_ratio_percent": {"higher_is_better": false, "coefficient": -0.2}
       },
       "results": {
         "original": {

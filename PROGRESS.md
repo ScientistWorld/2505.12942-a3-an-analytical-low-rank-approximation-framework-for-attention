@@ -2,36 +2,28 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Read the paper and identified A3's QK, OV, and MLP analytical compression steps.
+- Downloaded WikiText-2 raw train/valid/test text into `data/downloads/wikitext-2/`.
+- Implemented a compact MHA-NoPE decoder language model, A3 compression, and a same-shape structured SVD baseline.
+- Implemented method-independent evaluation that reads checkpoints and writes `scoring/scores.json`.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No compute job has completed yet. The next submitted job trains the compact source model, applies A3 and the baseline, evaluates perplexity and size metrics, then runs `validate.py --compare`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the first offline compute job.
+- Inspect `scoring/scores.json` and decide whether results support the core claim.
+- If the method underperforms the baseline, tune training length, calibration batches, or compression rank while preserving the algorithm.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- Full paper-scale reproduction is infeasible within the 30 GPU-hour budget because the paper reports 7B-70B LLM compression and notes roughly 1200 GPU-hours for A3 experiments.
+- The reproduction therefore uses a scaled WikiText-2 byte-level Transformer while preserving the post-training A3 computation.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- Paper: pretrained 7B-70B LLMs on WikiText-2, C4, SlimPajama, and downstream tasks. Reproduction: compact decoder-only byte-level Transformer trained on WikiText-2. Reason: paper-scale models and compute exceed the available budget.
+- Paper: SlimPajama calibration with 128 sequences of length 2048 for most experiments. Reproduction: WikiText-2 calibration batches at sequence length 128. Reason: keep data fully portable and compute affordable while retaining calibration-based post-training compression.
+- Paper: includes RoPE/GQA adaptations for LLaMA-family models. Reproduction: MHA without RoPE, matching the paper's closed-form MHA-NoPE QK/OV setting.

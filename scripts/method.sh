@@ -1,14 +1,14 @@
 #!/bin/bash
-# Run the paper's proposed method.
-#
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
-#   bash scripts/method.sh
+set -euo pipefail
 
-set -e
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
 
-cd /home/user
-
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+python -m method.run_reproduction \
+  --data-dir data/downloads \
+  --out-dir checkpoints/a3_tiny \
+  --steps "${A3_STEPS:-1200}" \
+  --batch-size "${A3_BATCH_SIZE:-32}" \
+  --seq-len "${A3_SEQ_LEN:-128}" \
+  --calib-batches "${A3_CALIB_BATCHES:-16}" \
+  --eval-batches "${A3_EVAL_BATCHES:-80}"

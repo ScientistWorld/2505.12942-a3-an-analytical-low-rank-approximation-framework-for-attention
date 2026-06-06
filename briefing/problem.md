@@ -1,17 +1,7 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
+The problem is post-training compression of an autoregressive Transformer language model. Given a trained decoder-only model and a small unlabeled calibration set, produce a smaller model that preserves language-modeling quality while reducing internal attention/MLP dimensions, parameter count, and compute-relevant tensor sizes.
 
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
+The compressed model must be evaluated without any fine-tuning after compression. Success is measured by perplexity on held-out language-modeling text, with model size and compression ratio reported as constraints so that quality improvements are not obtained by simply using more parameters.
 
-## Research Question
-
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
-
-## Why It Matters
-
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
-
-## Success Criteria
-
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+This reproduction uses a scaled MHA-without-RoPE decoder trained on WikiText-2 byte-level language modeling. The scale is smaller than the paper's LLaMA/MPT experiments, but the task remains non-trivial and preserves the post-training compression setting.

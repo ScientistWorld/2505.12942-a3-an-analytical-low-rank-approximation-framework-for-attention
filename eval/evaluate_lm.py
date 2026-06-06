@@ -1,0 +1,86 @@
+from __future__ import annotations
+
+import argparse
+import json
+import math
+from pathlib import Path
+
+import torch
+
+from data.wikitext_bytes import load_split, make_batch
+from data.tiny_transformer import TinyConfig, TinyTransformerLM, count_parameters
+
+
+@torch.no_grad()
+def evaluate_model(model: torch.nn.Module, tokens: torch.Tensor, seq_len: int, batch_size: int, batches: int, device: torch.device) -> dict:
+    losses = []
+    for _ in range(batches):
+        x, y = make_batch(tokens, batch_size, seq_len, device)
+        _, loss = model(x, y)
+        losses.append(float(loss.item()))
+    nll = sum(losses) / len(losses)
+    return {"nll": nll, "perplexity": math.exp(min(20.0, nll))}
+
+
+def evaluate_checkpoint(path: Path, split_tokens: dict[str, torch.Tensor], seq_len: int, batch_size: int, batches: int, device: torch.device) -> dict:
+    ckpt = torch.load(path, map_location="cpu")
+    cfg = TinyConfig.from_dict(ckpt["config"])
+    model = TinyTransformerLM(cfg)
+    model.load_state_dict(ckpt["state_dict"])
+    model.to(device).eval()
+    result = {}
+    for split, tokens in split_tokens.items():
+        metrics = evaluate_model(model, tokens, seq_len, batch_size, batches, device)
+        result[f"{split}_nll"] = metrics["nll"]
+        result[f"{split}_ppl"] = metrics["perplexity"]
+    result["param_count_M"] = count_parameters(model) / 1e6
+    result["compression_ratio_percent"] = float(ckpt.get("metadata", {}).get("compression_ratio_percent", 0.0))
+    return result
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--checkpoint-dir", default="checkpoints/a3_tiny")
+    parser.add_argument("--data-dir", default="data/downloads")
+    parser.add_argument("--out", default="scoring/scores.json")
+    parser.add_argument("--seq-len", type=int, default=128)
+    parser.add_argument("--batch-size", type=int, default=32)
+    parser.add_argument("--batches", type=int, default=80)
+    parser.add_argument("--device", default="auto")
+    args = parser.parse_args()
+    device = torch.device("cuda" if args.device == "auto" and torch.cuda.is_available() else "cpu")
+    ckpt_dir = Path(args.checkpoint_dir)
+    split_tokens = {
+        "valid": load_split(args.data_dir, "valid"),
+        "test": load_split(args.data_dir, "test"),
+    }
+    raw = ckpt_dir / "raw_results.json"
+    if raw.exists():
+        raw_results = json.loads(raw.read_text(encoding="utf-8"))
+    else:
+        raw_results = {}
+        for name in ["original", "structured_svd", "a3"]:
+            raw_results[name] = evaluate_checkpoint(ckpt_dir / f"{name}.pt", split_tokens, args.seq_len, args.batch_size, args.batches, device)
+
+    scores = {
+        "experiments": {
+            "tiny_wikitext2_post_training_compression": {
+                "results": {
+                    name: {
+                        "valid_ppl": vals["valid_ppl"],
+                        "test_ppl": vals["test_ppl"],
+                        "param_count_M": vals["param_count_M"],
+                        "compression_ratio_percent": vals["compression_ratio_percent"],
+                    }
+                    for name, vals in raw_results.items()
+                }
+            }
+        }
+    }
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(args.out).write_text(json.dumps(scores, indent=2), encoding="utf-8")
+    print(json.dumps(scores, indent=2))
+
+
+if __name__ == "__main__":
+    main()
