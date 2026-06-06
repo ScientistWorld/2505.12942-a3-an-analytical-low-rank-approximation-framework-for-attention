@@ -8,7 +8,7 @@ from pathlib import Path
 import torch
 
 from data.wikitext_bytes import load_split, make_batch
-from data.tiny_transformer import TinyConfig, TinyTransformerLM, count_parameters
+from data.tiny_transformer import LowRankTinyTransformerLM, TinyConfig, TinyTransformerLM, count_parameters
 
 
 @torch.no_grad()
@@ -33,7 +33,11 @@ def evaluate_model(
 def evaluate_checkpoint(path: Path, split_tokens: dict[str, torch.Tensor], seq_len: int, batch_size: int, batches: int, device: torch.device) -> dict:
     ckpt = torch.load(path, map_location="cpu")
     cfg = TinyConfig.from_dict(ckpt["config"])
-    model = TinyTransformerLM(cfg)
+    metadata = ckpt.get("metadata", {})
+    if metadata.get("architecture") == "lowrank":
+        model = LowRankTinyTransformerLM(cfg, attn_rank=int(metadata["attn_rank"]), mlp_rank=int(metadata["mlp_rank"]))
+    else:
+        model = TinyTransformerLM(cfg)
     model.load_state_dict(ckpt["state_dict"])
     model.to(device).eval()
     result = {}
@@ -44,7 +48,7 @@ def evaluate_checkpoint(path: Path, split_tokens: dict[str, torch.Tensor], seq_l
         result[f"{split}_nll"] = metrics["nll"]
         result[f"{split}_ppl"] = metrics["perplexity"]
     result["param_count_M"] = count_parameters(model) / 1e6
-    result["compression_ratio_percent"] = float(ckpt.get("metadata", {}).get("compression_ratio_percent", 0.0))
+    result["compression_ratio_percent"] = float(metadata.get("compression_ratio_percent", 0.0))
     return result
 
 
@@ -65,7 +69,7 @@ def main() -> None:
         "test": load_split(args.data_dir, "test"),
     }
     raw_results = {}
-    for name in ["original", "structured_svd", "a3"]:
+    for name in ["original", "svd_llm", "a3"]:
         raw_results[name] = evaluate_checkpoint(ckpt_dir / f"{name}.pt", split_tokens, args.seq_len, args.batch_size, args.batches, device)
 
     scores = {
@@ -73,8 +77,8 @@ def main() -> None:
             "paper_llama31_8b_10pct_pretraining": {
                 "results": {
                     "svd_llm": {
-                        "wikitext2_ppl": raw_results["structured_svd"]["test_ppl"],
-                        "compression_ratio_percent": raw_results["structured_svd"]["compression_ratio_percent"],
+                        "wikitext2_ppl": raw_results["svd_llm"]["test_ppl"],
+                        "compression_ratio_percent": raw_results["svd_llm"]["compression_ratio_percent"],
                     },
                     "a3": {
                         "wikitext2_ppl": raw_results["a3"]["test_ppl"],

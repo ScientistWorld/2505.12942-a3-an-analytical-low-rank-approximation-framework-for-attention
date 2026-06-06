@@ -13,5 +13,10 @@
 - The result did not support the core claim yet: at the 25% stress setting, A3 had worse WikiText-2 test perplexity than the same-shape baseline.
 - Fixed the compressed attention scale handling and aligned scoring with the paper pretraining experiment key before rerunning at the paper's 10% compression budget.
 
+### [2026-06-06 20:46] - method_runs
+- Corrected 10% compression job completed and validated, with A3 WikiText-2 test perplexity 10.497.
+- The comparison still did not support `core_claim` because the existing baseline was an invented fused-component SVD diagnostic, not the paper's SVD-LLM baseline.
+- Added an actual activation-aware per-linear-layer SVD-LLM baseline with low-rank checkpoint loading for the next run.
+
 ## Stop Justification
 - Not stopped.

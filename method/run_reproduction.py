@@ -7,10 +7,11 @@ from pathlib import Path
 import torch
 from tqdm import trange
 
+from baseline.svd_llm import compress_svd_llm
 from data.wikitext_bytes import VOCAB_SIZE, load_split, make_batch
 from eval.evaluate_lm import evaluate_checkpoint
 from data.tiny_transformer import TinyConfig, TinyTransformerLM, count_parameters
-from method.a3 import collect_calibration, compress_a3, compress_structured_svd
+from method.a3 import collect_calibration, compress_a3
 
 
 def save_model(path: Path, model: TinyTransformerLM | torch.nn.Module, cfg: TinyConfig | None, metadata: dict) -> None:
@@ -30,6 +31,8 @@ def main() -> None:
     parser.add_argument("--qk-rank", type=int, default=24)
     parser.add_argument("--vo-rank", type=int, default=24)
     parser.add_argument("--mlp-rank", type=int, default=384)
+    parser.add_argument("--svdllm-attn-rank", type=int, default=58)
+    parser.add_argument("--svdllm-mlp-rank", type=int, default=92)
     parser.add_argument("--device", default="auto")
     args = parser.parse_args()
 
@@ -70,16 +73,23 @@ def main() -> None:
         a3.cfg,
         {"method": "a3", "compression_ratio_percent": compression_ratio, "parameters": a3_params},
     )
-    svd = compress_structured_svd(model.cpu(), qk_rank=args.qk_rank, vo_rank=args.vo_rank, mlp_rank=args.mlp_rank)
+    svd = compress_svd_llm(model.cpu(), calibration, attn_rank=args.svdllm_attn_rank, mlp_rank=args.svdllm_mlp_rank)
     save_model(
-        out_dir / "structured_svd.pt",
+        out_dir / "svd_llm.pt",
         svd,
         svd.cfg,
-        {"method": "structured_svd", "compression_ratio_percent": compression_ratio, "parameters": count_parameters(svd)},
+        {
+            "method": "svd_llm",
+            "architecture": "lowrank",
+            "attn_rank": args.svdllm_attn_rank,
+            "mlp_rank": args.svdllm_mlp_rank,
+            "compression_ratio_percent": 100.0 * (1.0 - count_parameters(svd) / original_params),
+            "parameters": count_parameters(svd),
+        },
     )
 
     results = {}
-    for name in ["original", "structured_svd", "a3"]:
+    for name in ["original", "svd_llm", "a3"]:
         ckpt = out_dir / f"{name}.pt"
         torch.manual_seed(20260517)
         results[name] = evaluate_checkpoint(ckpt, {"valid": valid_tokens, "test": test_tokens}, args.seq_len, args.batch_size, args.eval_batches, device)

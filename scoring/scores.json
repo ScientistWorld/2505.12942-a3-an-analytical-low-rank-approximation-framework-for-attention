@@ -2,10 +2,6 @@
   "experiments": {
     "paper_llama31_8b_10pct_pretraining": {
       "results": {
-        "svd_llm": {
-          "wikitext2_ppl": 10.327520301211262,
-          "compression_ratio_percent": 9.16450282572171
-        },
         "a3": {
           "wikitext2_ppl": 10.497387477493461,
           "compression_ratio_percent": 9.16450282572171

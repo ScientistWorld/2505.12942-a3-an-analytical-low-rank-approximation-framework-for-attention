@@ -14,4 +14,6 @@ python -m method.run_reproduction \
   --eval-batches "${A3_EVAL_BATCHES:-80}" \
   --qk-rank "${A3_QK_RANK:-29}" \
   --vo-rank "${A3_VO_RANK:-29}" \
-  --mlp-rank "${A3_MLP_RANK:-461}"
+  --mlp-rank "${A3_MLP_RANK:-461}" \
+  --svdllm-attn-rank "${SVDLLM_ATTN_RANK:-58}" \
+  --svdllm-mlp-rank "${SVDLLM_MLP_RANK:-92}"

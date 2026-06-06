@@ -55,6 +55,8 @@ class TinySelfAttention(nn.Module):
             collect.setdefault("ov_inputs", []).append(p.float().cpu())
         y = attn @ v
         y = y.transpose(1, 2).contiguous().view(bsz, seq_len, self.n_head * self.head_vo_dim)
+        if collect is not None:
+            collect.setdefault("o_input", []).append(y.detach().float().cpu())
         return self.o_proj(y)
 
 
@@ -66,6 +68,8 @@ class TinyMLP(nn.Module):
         self.dropout = nn.Dropout(cfg.dropout)
 
     def forward(self, x: torch.Tensor, collect: dict | None = None) -> torch.Tensor:
+        if collect is not None:
+            collect.setdefault("mlp_input", []).append(x.detach().float().cpu())
         hidden = F.gelu(self.up_proj(x))
         if collect is not None:
             collect.setdefault("mlp_hidden", []).append(hidden.detach().float().cpu())
@@ -115,3 +119,91 @@ class TinyTransformerLM(nn.Module):
 
 def count_parameters(model: nn.Module) -> int:
     return sum(p.numel() for p in model.parameters())
+
+
+class LowRankLinear(nn.Module):
+    def __init__(self, in_features: int, out_features: int, rank: int):
+        super().__init__()
+        self.down = nn.Linear(in_features, rank, bias=False)
+        self.up = nn.Linear(rank, out_features, bias=False)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.up(self.down(x))
+
+
+class LowRankSelfAttention(nn.Module):
+    def __init__(self, cfg: TinyConfig, attn_rank: int):
+        super().__init__()
+        self.n_head = cfg.n_head
+        self.head_qk_dim = cfg.head_qk_dim
+        self.head_vo_dim = cfg.head_vo_dim
+        self.q_proj = LowRankLinear(cfg.d_model, cfg.n_head * cfg.head_qk_dim, attn_rank)
+        self.k_proj = LowRankLinear(cfg.d_model, cfg.n_head * cfg.head_qk_dim, attn_rank)
+        self.v_proj = LowRankLinear(cfg.d_model, cfg.n_head * cfg.head_vo_dim, attn_rank)
+        self.o_proj = LowRankLinear(cfg.n_head * cfg.head_vo_dim, cfg.d_model, attn_rank)
+        self.dropout = nn.Dropout(cfg.dropout)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        bsz, seq_len, _ = x.shape
+        q = self.q_proj(x).view(bsz, seq_len, self.n_head, self.head_qk_dim).transpose(1, 2)
+        k = self.k_proj(x).view(bsz, seq_len, self.n_head, self.head_qk_dim).transpose(1, 2)
+        v = self.v_proj(x).view(bsz, seq_len, self.n_head, self.head_vo_dim).transpose(1, 2)
+        scores = q @ k.transpose(-2, -1) / (self.head_qk_dim**0.5)
+        mask = torch.ones(seq_len, seq_len, device=x.device, dtype=torch.bool).tril()
+        scores = scores.masked_fill(~mask, float("-inf"))
+        attn = self.dropout(F.softmax(scores, dim=-1))
+        y = attn @ v
+        y = y.transpose(1, 2).contiguous().view(bsz, seq_len, self.n_head * self.head_vo_dim)
+        return self.o_proj(y)
+
+
+class LowRankMLP(nn.Module):
+    def __init__(self, cfg: TinyConfig, mlp_rank: int):
+        super().__init__()
+        self.up_proj = LowRankLinear(cfg.d_model, cfg.mlp_dim, mlp_rank)
+        self.down_proj = LowRankLinear(cfg.mlp_dim, cfg.d_model, mlp_rank)
+        self.dropout = nn.Dropout(cfg.dropout)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        hidden = F.gelu(self.up_proj(x))
+        return self.down_proj(self.dropout(hidden))
+
+
+class LowRankBlock(nn.Module):
+    def __init__(self, cfg: TinyConfig, attn_rank: int, mlp_rank: int):
+        super().__init__()
+        self.ln1 = nn.LayerNorm(cfg.d_model)
+        self.attn = LowRankSelfAttention(cfg, attn_rank)
+        self.ln2 = nn.LayerNorm(cfg.d_model)
+        self.mlp = LowRankMLP(cfg, mlp_rank)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        x = x + self.attn(self.ln1(x))
+        x = x + self.mlp(self.ln2(x))
+        return x
+
+
+class LowRankTinyTransformerLM(nn.Module):
+    def __init__(self, cfg: TinyConfig, attn_rank: int, mlp_rank: int):
+        super().__init__()
+        self.cfg = cfg
+        self.attn_rank = attn_rank
+        self.mlp_rank = mlp_rank
+        self.token_emb = nn.Embedding(cfg.vocab_size, cfg.d_model)
+        self.pos_emb = nn.Embedding(cfg.block_size, cfg.d_model)
+        self.blocks = nn.ModuleList([LowRankBlock(cfg, attn_rank, mlp_rank) for _ in range(cfg.n_layer)])
+        self.ln_f = nn.LayerNorm(cfg.d_model)
+        self.lm_head = nn.Linear(cfg.d_model, cfg.vocab_size, bias=False)
+        self.lm_head.weight = self.token_emb.weight
+
+    def forward(self, idx: torch.Tensor, targets: torch.Tensor | None = None):
+        _, seq_len = idx.shape
+        pos = torch.arange(seq_len, device=idx.device)
+        x = self.token_emb(idx) + self.pos_emb(pos)[None, :, :]
+        for block in self.blocks:
+            x = block(x)
+        logits = self.lm_head(self.ln_f(x))
+        loss = None
+        if targets is not None:
+            loss = F.cross_entropy(logits.view(-1, logits.size(-1)), targets.reshape(-1))
+        return logits, loss
