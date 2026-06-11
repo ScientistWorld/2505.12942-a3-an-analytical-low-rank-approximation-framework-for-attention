@@ -70,4 +70,4 @@
 - Both methods reported the same 10.020% compression ratio, satisfying the compression-budget constraint.
 
 ## Stop Justification
-- Stopping at `core_claim`: the scaled environment now demonstrates A3 outperforming the SVD-LLM baseline on the active paper-aligned 10% target with matched compression.
+- Completed at milestone `core_claim`.
