@@ -1,9 +1,9 @@
 {
   "experiments": {
-    "local_wikitext2_mixed_15pct_pretraining": {
+    "paper_llama31_8b_20pct_pretraining": {
       "results": {
         "svd_llm": {
-          "wikitext2_ppl": 5.846626621900118,
+          "wikitext2_ppl": 5.846626665460881,
           "compression_ratio_percent": 14.90759126317397
         },
         "a3": {
