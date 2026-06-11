@@ -8,6 +8,7 @@
 - Implemented method-independent evaluation that reads checkpoints and writes `scoring/scores.json`.
 - Implemented the paper-comparison SVD-LLM baseline as activation-aware low-rank approximation of individual linear layers.
 - Continuing-agent audit confirmed that the method code implements A3's component-aware QK, OV, and MLP computations rather than a surrogate. A CPU test job is queued to regenerate the current score format from saved checkpoints inside the container, because local Python lacks `torch`.
+- CPU audit job `176c87fd-c09` completed successfully. It reran the current evaluator from `checkpoints/a3_tiny`, rewrote `scoring/scores.json`, and passed `python validate.py --compare` inside the container.
 
 ## Results
 
@@ -36,6 +37,7 @@
 - Job `44861ad5-bbb` reached `core_claim` on the active 10% target. A3 achieved WikiText-2 test PPL 5.939 at 10.020% compression, while the matched SVD-LLM baseline achieved 5.980 at the same 10.020% compression.
 - Scoring now uses `method_rank_score` as the paper-comparable primary metric because the local compact model's absolute PPL is not directly comparable to the paper-scale LLaMA absolute PPL. On the reproduced run, A3 gets rank score 2 and SVD-LLM gets rank score 1 because A3 has lower measured PPL; continuous local quality is still reported as `local_wikitext2_ppl_ratio` (SVD-LLM 1.0241, A3 1.0172).
 - `python validate.py --compare` passes with the reproduced `paper_llama31_8b_10pct_pretraining` score.
+- The continuing-agent audit reran evaluation in the container and reproduced the same result to numerical precision: SVD-LLM test PPL 5.9795, A3 test PPL 5.9395, both at 10.0199% compression.
 
 ## Remaining
 
