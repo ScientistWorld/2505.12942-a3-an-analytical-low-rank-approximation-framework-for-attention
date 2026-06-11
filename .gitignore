@@ -218,6 +218,7 @@ Thumbs.db
 
 # Backup / swap
 *.bak
+core.*
 *.orig
 *.rej
 

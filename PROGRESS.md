@@ -52,7 +52,7 @@
 - The normalized CUR scaling test was unstable and greatly worsened perplexity. I kept the option available for traceability but disabled it in `scripts/run.sh`.
 - The GELU source model likely made the A3-MLP CUR assumption less faithful to the paper's stated two-layer ReLU MLP objective. This has been corrected for the next run.
 - Even after the ReLU correction, the 15% local setting remained too tight for A3 to beat the tuned SVD-LLM baseline. The paper itself highlights small compression ratios as the reliable CUR regime, so the next run targets the 10% reference setting.
-- Full paper-scale reproduction is infeasible within the 30 GPU-hour budget because the paper reports 7B-70B LLM compression and notes roughly 1200 GPU-hours for A3 experiments.
+- Full paper-scale reproduction is infeasible within the 10 GPU-hour budget because the paper reports 7B-70B LLM compression and notes roughly 1200 GPU-hours for A3 experiments.
 - The reproduction therefore uses a scaled WikiText-2 byte-level Transformer while preserving the post-training A3 computation.
 
 ## Deviations from Paper
