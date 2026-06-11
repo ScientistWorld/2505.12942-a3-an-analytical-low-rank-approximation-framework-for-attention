@@ -6,6 +6,7 @@
 - Downloaded WikiText-2 raw train/valid/test text into `data/downloads/wikitext-2/`.
 - Implemented a compact MHA-NoPE decoder language model, A3 compression, and a same-shape structured SVD baseline.
 - Implemented method-independent evaluation that reads checkpoints and writes `scoring/scores.json`.
+- Implemented the paper-comparison SVD-LLM baseline as activation-aware low-rank approximation of individual linear layers.
 
 ## Results
 
@@ -15,6 +16,7 @@
 - I also changed evaluation to report the scaled WikiText-2 result under `paper_llama31_8b_10pct_pretraining`, matching `reference.json`, and to reuse the same sampled evaluation batches for every checkpoint.
 - Job `23554171-ead` completed and validated at the paper-aligned 10% budget. A3 achieved WikiText-2 test perplexity 10.497 at 9.165% compression.
 - The baseline used in the first two jobs was a same-shape fused structured SVD diagnostic, not the paper's SVD-LLM baseline. I replaced it with an activation-aware per-linear-layer low-rank SVD-LLM implementation and removed the misleading old baseline entry from `scores.json`.
+- Fixed a calibration plumbing bug found before resubmission: the collector now retains `o_input` and `mlp_input`, which the SVD-LLM baseline needs for output-projection and MLP calibration.
 
 ## Remaining
 
@@ -26,6 +28,7 @@
 
 - The first implementation omitted compressed attention-scale compensation, which made the reduced-rank QK path approximate the unscaled QK product but not the scaled attention logits used by the model.
 - The initial baseline was too strong and not paper-faithful: it directly approximated fused QK/OV components with plain SVD, while the paper's reported baseline is SVD-LLM, which applies activation-aware low-rank approximation to individual linear layers.
+- A login-node smoke test could not run because the host Python lacks `torch`; package installation is intentionally handled by `environment/setup.sh` inside the compute container.
 - Full paper-scale reproduction is infeasible within the 30 GPU-hour budget because the paper reports 7B-70B LLM compression and notes roughly 1200 GPU-hours for A3 experiments.
 - The reproduction therefore uses a scaled WikiText-2 byte-level Transformer while preserving the post-training A3 computation.
 

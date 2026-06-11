@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Run corrected A3 at the paper-aligned 10% budget against the newly implemented activation-aware per-linear-layer SVD-LLM baseline. Job runs reproduce.sh and validate.py --compare; core_claim requires A3 test PPL below SVD-LLM at comparable compression."
+notes: "Run corrected A3 at the paper-aligned 10% budget against activation-aware per-linear-layer SVD-LLM after fixing calibration collection. Job runs reproduce.sh and validate.py --compare; core_claim requires A3 test PPL below SVD-LLM at comparable compression."

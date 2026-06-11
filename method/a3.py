@@ -26,14 +26,16 @@ def _sqrt_and_invsqrt(cov: torch.Tensor, eps: float = 1e-7) -> tuple[torch.Tenso
 def collect_calibration(model: TinyTransformerLM, batches: list[torch.Tensor], device: torch.device) -> list[dict]:
     model.eval()
     n_layer = len(model.blocks)
-    stores = [{"attn_input": [], "ov_inputs": [], "mlp_hidden": []} for _ in range(n_layer)]
+    stores = [
+        {"attn_input": [], "ov_inputs": [], "o_input": [], "mlp_input": [], "mlp_hidden": []}
+        for _ in range(n_layer)
+    ]
     for x in batches:
         collect: dict = {}
         model(x.to(device), collect=collect)
         for layer_idx, layer_data in enumerate(collect["layers"]):
-            stores[layer_idx]["attn_input"].extend(layer_data["attn_input"])
-            stores[layer_idx]["ov_inputs"].extend(layer_data["ov_inputs"])
-            stores[layer_idx]["mlp_hidden"].extend(layer_data["mlp_hidden"])
+            for key in stores[layer_idx]:
+                stores[layer_idx][key].extend(layer_data[key])
     return stores
 
 

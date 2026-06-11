@@ -18,5 +18,10 @@
 - The comparison still did not support `core_claim` because the existing baseline was an invented fused-component SVD diagnostic, not the paper's SVD-LLM baseline.
 - Added an actual activation-aware per-linear-layer SVD-LLM baseline with low-rank checkpoint loading for the next run.
 
+### [2026-06-11 04:51] - method_runs
+- Audited the pending SVD-LLM rerun and found the calibration collector was omitting baseline-required `o_input` and `mlp_input` tensors.
+- Fixed calibration collection so the paper-faithful SVD-LLM baseline can execute in the next submitted job.
+- Local smoke testing was blocked by missing host `torch`; the compute container installs dependencies through `environment/setup.sh`.
+
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Not stopped. Current highest validated milestone remains `method_runs`; next job tests whether corrected A3 beats SVD-LLM on the scaled WikiText-2 core-claim experiment.
