@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Uniform 20% run was negative: A3 PPL 7.070 vs SVD-LLM 5.901 at 19.551% compression. Submit a mixed-rank A3 run with qk/vo rank 20 and MLP rank 448 while keeping the same total compression and SVD-LLM baseline."
+notes: "Mixed-rank 20% run improved A3 to PPL 6.170 but still trailed SVD-LLM at 5.901. Submit the same mixed-rank compression with Equation 21 MLP CUR diagonal scaling enabled via A3_MLP_CUR_SCALE=1."

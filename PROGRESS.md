@@ -22,12 +22,14 @@
 - I added the paper's 20% LLaMA-3.1-8B pretraining reference numbers and configured the next run for a matched local 20% stress setting, where the paper reports a much larger A3 advantage.
 - Job `78a56670-d9c` completed the 20% matched-compression run and passed validation. It remains a negative result: SVD-LLM test PPL was 5.901 at 19.551% compression, while A3 test PPL was 7.070 at the same compression.
 - I configured the next run for a paper-supported mixed-rank A3 allocation at the same total compression budget: lower QK/OV ranks (`20`) with a higher MLP rank (`448`). This preserves the 20% constraint while testing whether the local failure is driven by over-compressing the MLP selector rather than A3's attention approximations.
+- Job `8d254d3e-290` completed the mixed-rank 20% run and passed validation. It improved A3 substantially, from 7.070 to 6.170 WikiText-2 test PPL, but still did not beat SVD-LLM at 5.901 PPL.
+- I patched the MLP CUR path to optionally fold Equation 21's selected-channel diagonal `U` into the retained down-projection rows (`A3_MLP_CUR_SCALE=1`). The previous implementation only selected channels and therefore implemented `x_d W_d` on retained channels, not the paper's stated `x_d U W_d` form.
 
 ## Remaining
 
-- Run the mixed-rank A3 configuration (`qk_rank=20`, `vo_rank=20`, `mlp_rank=448`) against the same actual SVD-LLM baseline (`attn_rank=52`, `mlp_rank=80`) at the matched 20% compression budget.
-- Inspect whether the mixed-rank A3 allocation improves over the same-budget SVD-LLM baseline on WikiText-2 test perplexity.
-- If A3 still underperforms, inspect the MLP CUR weighting and calibration statistics while preserving the paper's analytical compression procedure.
+- Run the mixed-rank A3 configuration with CUR diagonal scaling enabled (`A3_MLP_CUR_SCALE=1`) against the same actual SVD-LLM baseline at the matched 20% compression budget.
+- Inspect whether the scaled CUR form improves over the same-budget SVD-LLM baseline on WikiText-2 test perplexity.
+- If A3 still underperforms, test a less aggressive 15% compression point or inspect QK/OV reconstruction diagnostics while preserving the paper's analytical compression procedure.
 
 ## Issues
 
@@ -36,6 +38,7 @@
 - A login-node smoke test could not run because the host Python lacks `torch`; package installation is intentionally handled by `environment/setup.sh` inside the compute container.
 - The corrected 10% local setting did not support the paper's core claim. This appears to be a scale/budget issue rather than an execution failure, since the source model is tiny and SVD-LLM remains very close to the original model at 10% compression.
 - The corrected 20% uniform local setting also did not support the paper's core claim. The gap is concentrated enough to motivate testing A3's paper-described mixed-rank allocation under the same total compression constraint before changing implementation details.
+- The mixed-rank 20% run narrowed the gap but did not reach `core_claim`, which suggests the reproduction is sensitive to the MLP CUR approximation on this tiny GELU MLP. The next run enables the diagonal CUR scaling term from Equation 21 to check whether the missing scaling caused the remaining gap.
 - Full paper-scale reproduction is infeasible within the 30 GPU-hour budget because the paper reports 7B-70B LLM compression and notes roughly 1200 GPU-hours for A3 experiments.
 - The reproduction therefore uses a scaled WikiText-2 byte-level Transformer while preserving the post-training A3 computation.
 

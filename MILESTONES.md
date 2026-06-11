@@ -38,5 +38,10 @@
 - The uniform-rank 20% comparison still did not reach `core_claim`: SVD-LLM achieved 5.901 WikiText-2 test PPL and A3 achieved 7.070 at the same 19.551% compression.
 - Configured the next job for a mixed-rank A3 allocation at the same total compression, shifting more compression into QK/OV and less into the MLP selector while keeping the paper's analytical procedure.
 
+### [2026-06-11 05:47] - method_runs
+- Job `8d254d3e-290` completed the mixed-rank 20% run and passed `validate.py --compare`.
+- The mixed allocation improved A3 to 6.170 WikiText-2 test PPL at 19.551% compression, but it still trailed SVD-LLM at 5.901 and therefore did not reach `core_claim`.
+- Added an optional implementation of Equation 21's MLP CUR diagonal scaling and configured the next job to test it under the same mixed-rank, same-compression setup.
+
 ## Stop Justification
-- Not stopped. Current highest validated milestone remains `method_runs`; next job tests whether mixed-rank A3 beats SVD-LLM at the paper's 20% compression point.
+- Not stopped. Current highest validated milestone remains `method_runs`; next job tests whether Equation 21 MLP CUR scaling lets mixed-rank A3 beat SVD-LLM at the paper's 20% compression point.

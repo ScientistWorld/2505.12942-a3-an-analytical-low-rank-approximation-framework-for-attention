@@ -48,7 +48,14 @@ def _copy_common_weights(src: TinyTransformerLM, dst: TinyTransformerLM) -> None
         dst_block.ln2.load_state_dict(src_block.ln2.state_dict())
 
 
-def compress_a3(model: TinyTransformerLM, calibration: list[dict], qk_rank: int, vo_rank: int, mlp_rank: int) -> TinyTransformerLM:
+def compress_a3(
+    model: TinyTransformerLM,
+    calibration: list[dict],
+    qk_rank: int,
+    vo_rank: int,
+    mlp_rank: int,
+    mlp_cur_scale: bool = False,
+) -> TinyTransformerLM:
     """Paper A3 for MHA-NoPE: weighted QK SVD, per-head OV SVD, CUR MLP channel selection."""
     src_cfg = model.cfg
     dst_cfg = replace(src_cfg, head_qk_dim=qk_rank, head_vo_dim=vo_rank, mlp_dim=mlp_rank)
@@ -103,7 +110,15 @@ def compress_a3(model: TinyTransformerLM, calibration: list[dict], qk_rank: int,
         lambdas = r_hidden_diag * down_old.pow(2).sum(dim=1)
         keep = torch.topk(lambdas, k=mlp_rank).indices.sort().values
         dst_block.mlp.up_proj.weight.data.copy_(up_old[:, keep].T.float())
-        dst_block.mlp.down_proj.weight.data.copy_(down_old[keep, :].T.float())
+        down_selected = down_old[keep, :]
+        if mlp_cur_scale:
+            # Eq. 21 uses a diagonal U on selected intermediate activations.
+            # Treat lambda_i / sum(lambda) as the deterministic CUR sampling
+            # probability and fold U into the retained down-projection rows.
+            probs = lambdas / lambdas.sum().clamp_min(1e-12)
+            cur_scale = 1.0 / (mlp_rank * probs[keep].clamp_min(1e-12))
+            down_selected = down_selected * cur_scale.unsqueeze(1)
+        dst_block.mlp.down_proj.weight.data.copy_(down_selected.T.float())
     return dst
 
 

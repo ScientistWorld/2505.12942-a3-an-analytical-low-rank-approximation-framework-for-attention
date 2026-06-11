@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-python -m method.run_reproduction \
+cmd=(python -m method.run_reproduction \
   --data-dir data/downloads \
   --out-dir checkpoints/a3_tiny \
   --steps "${A3_STEPS:-1200}" \
@@ -16,4 +16,10 @@ python -m method.run_reproduction \
   --vo-rank "${A3_VO_RANK:-29}" \
   --mlp-rank "${A3_MLP_RANK:-461}" \
   --svdllm-attn-rank "${SVDLLM_ATTN_RANK:-58}" \
-  --svdllm-mlp-rank "${SVDLLM_MLP_RANK:-92}"
+  --svdllm-mlp-rank "${SVDLLM_MLP_RANK:-92}")
+
+if [[ "${A3_MLP_CUR_SCALE:-0}" == "1" ]]; then
+  cmd+=(--mlp-cur-scale)
+fi
+
+"${cmd[@]}"

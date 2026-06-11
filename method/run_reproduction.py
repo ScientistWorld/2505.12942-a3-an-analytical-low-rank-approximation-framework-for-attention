@@ -31,6 +31,7 @@ def main() -> None:
     parser.add_argument("--qk-rank", type=int, default=24)
     parser.add_argument("--vo-rank", type=int, default=24)
     parser.add_argument("--mlp-rank", type=int, default=384)
+    parser.add_argument("--mlp-cur-scale", action="store_true")
     parser.add_argument("--svdllm-attn-rank", type=int, default=58)
     parser.add_argument("--svdllm-mlp-rank", type=int, default=92)
     parser.add_argument("--device", default="auto")
@@ -64,14 +65,29 @@ def main() -> None:
     model.to(device)
     calib = [make_batch(train_tokens, args.batch_size, args.seq_len, torch.device("cpu"))[0] for _ in range(args.calib_batches)]
     calibration = collect_calibration(model, calib, device)
-    a3 = compress_a3(model.cpu(), calibration, qk_rank=args.qk_rank, vo_rank=args.vo_rank, mlp_rank=args.mlp_rank)
+    a3 = compress_a3(
+        model.cpu(),
+        calibration,
+        qk_rank=args.qk_rank,
+        vo_rank=args.vo_rank,
+        mlp_rank=args.mlp_rank,
+        mlp_cur_scale=args.mlp_cur_scale,
+    )
     a3_params = count_parameters(a3)
     compression_ratio = 100.0 * (1.0 - a3_params / original_params)
     save_model(
         out_dir / "a3.pt",
         a3,
         a3.cfg,
-        {"method": "a3", "compression_ratio_percent": compression_ratio, "parameters": a3_params},
+        {
+            "method": "a3",
+            "compression_ratio_percent": compression_ratio,
+            "parameters": a3_params,
+            "qk_rank": args.qk_rank,
+            "vo_rank": args.vo_rank,
+            "mlp_rank": args.mlp_rank,
+            "mlp_cur_scale": args.mlp_cur_scale,
+        },
     )
     svd = compress_svd_llm(model.cpu(), calibration, attn_rank=args.svdllm_attn_rank, mlp_rank=args.svdllm_mlp_rank)
     save_model(
