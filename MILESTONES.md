@@ -16,4 +16,3 @@
 
 ## Stop Justification
 - Completed at milestone `core_claim`.
-- Higher milestones would require additional datasets or downstream-task coverage beyond the minimum validated reproduction.
