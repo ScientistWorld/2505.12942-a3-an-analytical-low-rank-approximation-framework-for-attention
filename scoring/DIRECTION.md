@@ -2,15 +2,15 @@
 
 ## Research Problem
 
-This benchmark studies post-training compression for Transformer language models. The question is how to reduce attention and MLP internal dimensions after training while preserving language-modeling quality and reducing model size.
+This benchmark studies post-training compression for Transformer language models. The question is how to reduce model size after training while preserving language-modeling quality.
 
-## Core Contribution
+## Direction Scope
 
-The paper's contribution is component-aware analytical low-rank approximation for Transformer internals. Scientist improvements should remain in this problem family: post-training, calibration-driven compression of attention and feed-forward components without using additional supervised fine-tuning to recover quality.
+Scientist improvements should remain in this problem family: post-training, calibration-driven compression of the fixed source language model without using additional supervised fine-tuning to recover quality.
 
 ## Approach Scope
 
-In-bounds work includes alternative analytical objectives, better calibration statistics, improved rank/channel allocation, more stable matrix decompositions, or other post-training transformations that preserve the same source model and evaluation protocol.
+In-bounds work includes alternative calibration statistics, improved compression allocation, more stable transformations, or other post-training changes that preserve the same source model and evaluation protocol.
 
 ## Out of Bounds
 

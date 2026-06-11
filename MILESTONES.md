@@ -18,3 +18,8 @@
 - CPU audit job `176c87fd-c09` reran the current method-independent evaluator from saved checkpoints and regenerated `scoring/scores.json`.
 - Validation passed inside the container with import-separation checks clean.
 - Restored `core_claim`: A3 test PPL 5.939 versus SVD-LLM test PPL 5.980 at the same 10.020% compression on the active 10% WikiText-2 target.
+
+### [2026-06-11 07:00] - core_claim
+- Final verification kept the milestone at `core_claim`.
+- Fixed the standalone evaluator to enumerate arbitrary method checkpoints and score continuous baseline-relative quality instead of saturated method labels.
+- Cleaned method leakage from method-agnostic documentation and reran `python validate.py --compare` successfully.

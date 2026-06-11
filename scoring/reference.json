@@ -2,13 +2,14 @@
   "experiments": {
     "paper_llama31_8b_10pct_pretraining": {
       "description": "Paper Table 1 pretraining-language-modeling comparison for LLaMA-3.1-8B at 10% compression.",
+      "notes": "The paper reports perplexities directly. method_rank_score is derived from those paper-reported WikiText-2 perplexities as SVD-LLM PPL divided by method PPL, matching the local evaluator's continuous baseline-relative scoring.",
       "weight": 0.35,
       "primary_metric": "method_rank_score",
       "metrics": {
         "method_rank_score": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Baseline-relative language-modeling quality score. Local split scores use fixed SVD-LLM perplexity divided by method perplexity on the same slice, so values above 1 beat the baseline."
+          "description": "Baseline-relative language-modeling quality score: fixed baseline perplexity divided by method perplexity on the same slice, so values above 1 beat the baseline."
         },
         "local_wikitext2_ppl_ratio": {
           "higher_is_better": false,
@@ -52,8 +53,8 @@
         },
         "compression_ratio_percent": {
           "higher_is_better": true,
-          "coefficient": 0.1,
-          "description": "Actual compression percentage computed from checkpoint parameter counts relative to the source checkpoint."
+          "coefficient": 0.0,
+          "description": "Actual compression percentage computed from checkpoint parameter counts relative to the source checkpoint. Reported for audit; the budget-error metric enforces same-budget comparison."
         },
         "compression_budget_error_percent": {
           "higher_is_better": false,
@@ -64,7 +65,7 @@
       "results": {
         "svd_llm": {
           "type": "baseline",
-          "method_rank_score": 1,
+          "method_rank_score": 1.0,
           "wikitext2_ppl": 19.12,
           "c4_ppl": 19.37,
           "slimpajama_ppl": 15.14,
@@ -75,7 +76,7 @@
         },
         "a3": {
           "type": "proposed",
-          "method_rank_score": 2,
+          "method_rank_score": 2.4110970996216896,
           "wikitext2_ppl": 7.93,
           "c4_ppl": 12.56,
           "slimpajama_ppl": 9.52,
@@ -85,13 +86,14 @@
     },
     "paper_llama31_8b_20pct_pretraining": {
       "description": "Paper Table 1 pretraining-language-modeling comparison for LLaMA-3.1-8B at 20% compression.",
+      "notes": "The paper reports perplexities directly. method_rank_score is derived from those paper-reported WikiText-2 perplexities as SVD-LLM PPL divided by method PPL, matching the local evaluator's continuous baseline-relative scoring.",
       "weight": 0.35,
       "primary_metric": "method_rank_score",
       "metrics": {
         "method_rank_score": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Relative ranking of same-budget compressed methods for the paper-scale 20% stress setting."
+          "description": "Baseline-relative language-modeling quality score: fixed baseline perplexity divided by method perplexity on the same slice, so values above 1 beat the baseline."
         },
         "local_wikitext2_ppl_ratio": {
           "higher_is_better": false,
@@ -120,14 +122,14 @@
         },
         "compression_ratio_percent": {
           "higher_is_better": true,
-          "coefficient": 0.1,
-          "description": "Compression percentage for the 20% stress setting."
+          "coefficient": 0.0,
+          "description": "Compression percentage for the 20% stress setting. Reported for audit rather than rewarded directly."
         }
       },
       "results": {
         "svd_llm": {
           "type": "baseline",
-          "method_rank_score": 1,
+          "method_rank_score": 1.0,
           "wikitext2_ppl": 42.28,
           "c4_ppl": 33.6,
           "slimpajama_ppl": 27.44,
@@ -135,7 +137,7 @@
         },
         "a3": {
           "type": "proposed",
-          "method_rank_score": 2,
+          "method_rank_score": 3.721830985915493,
           "wikitext2_ppl": 11.36,
           "c4_ppl": 17.87,
           "slimpajama_ppl": 13.58,
@@ -180,8 +182,8 @@
         },
         "compression_ratio_percent": {
           "higher_is_better": true,
-          "coefficient": 0.1,
-          "description": "Compression percentage for the downstream comparison."
+          "coefficient": 0.0,
+          "description": "Compression percentage for the downstream comparison. Reported for audit rather than rewarded directly."
         }
       },
       "results": {

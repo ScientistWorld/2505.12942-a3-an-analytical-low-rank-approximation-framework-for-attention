@@ -11,6 +11,11 @@ from data.wikitext_bytes import load_split, make_batch
 from data.tiny_transformer import LowRankTinyTransformerLM, TinyConfig, TinyTransformerLM, count_parameters
 
 
+REFERENCE_CHECKPOINT = "original"
+BASELINE_CHECKPOINT = "svd_llm"
+TARGET_COMPRESSION_RATIO_PERCENT = 10.0
+
+
 @torch.no_grad()
 def evaluate_model(
     model: torch.nn.Module,
@@ -52,6 +57,17 @@ def evaluate_checkpoint(path: Path, split_tokens: dict[str, torch.Tensor], seq_l
     return result
 
 
+def enumerate_methods(checkpoint_dir: Path) -> list[str]:
+    methods = sorted(
+        path.stem
+        for path in checkpoint_dir.glob("*.pt")
+        if path.is_file() and path.stem != REFERENCE_CHECKPOINT
+    )
+    if not methods:
+        raise FileNotFoundError(f"No method checkpoints found in {checkpoint_dir}")
+    return methods
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--checkpoint-dir", default="checkpoints/a3_tiny")
@@ -69,42 +85,57 @@ def main() -> None:
         "valid": load_split(args.data_dir, "valid"),
         "test": load_split(args.data_dir, "test"),
     }
-    raw_results = {}
-    for name in ["original", "svd_llm", "a3"]:
-        raw_results[name] = evaluate_checkpoint(ckpt_dir / f"{name}.pt", split_tokens, args.seq_len, args.batch_size, args.batches, device)
-    a3_beats_svd = raw_results["a3"]["test_ppl"] < raw_results["svd_llm"]["test_ppl"]
-    rank_scores = {
-        "svd_llm": 1 if a3_beats_svd else 2,
-        "a3": 2 if a3_beats_svd else 1,
+    original = evaluate_checkpoint(
+        ckpt_dir / f"{REFERENCE_CHECKPOINT}.pt",
+        split_tokens,
+        args.seq_len,
+        args.batch_size,
+        args.batches,
+        device,
+    )
+    method_names = enumerate_methods(ckpt_dir)
+    raw_results = {
+        name: evaluate_checkpoint(
+            ckpt_dir / f"{name}.pt",
+            split_tokens,
+            args.seq_len,
+            args.batch_size,
+            args.batches,
+            device,
+        )
+        for name in method_names
     }
+    anchor_name = BASELINE_CHECKPOINT if BASELINE_CHECKPOINT in raw_results else REFERENCE_CHECKPOINT
+    anchor_ppl = raw_results[anchor_name]["test_ppl"] if anchor_name in raw_results else original["test_ppl"]
 
     scores = {
         "experiments": {
             args.experiment_name: {
                 "results": {
-                    "svd_llm": {
-                        "method_rank_score": rank_scores["svd_llm"],
-                        "local_wikitext2_ppl_ratio": raw_results["svd_llm"]["test_ppl"] / raw_results["original"]["test_ppl"],
-                        "local_wikitext2_ppl": raw_results["svd_llm"]["test_ppl"],
-                        "compression_ratio_percent": raw_results["svd_llm"]["compression_ratio_percent"],
-                    },
-                    "a3": {
-                        "method_rank_score": rank_scores["a3"],
-                        "local_wikitext2_ppl_ratio": raw_results["a3"]["test_ppl"] / raw_results["original"]["test_ppl"],
-                        "local_wikitext2_ppl": raw_results["a3"]["test_ppl"],
-                        "compression_ratio_percent": raw_results["a3"]["compression_ratio_percent"],
-                    },
+                    name: {
+                        "method_rank_score": anchor_ppl / raw["test_ppl"],
+                        "local_wikitext2_ppl_ratio": raw["test_ppl"] / original["test_ppl"],
+                        "local_wikitext2_ppl": raw["test_ppl"],
+                        "local_wikitext2_nll": raw["test_nll"],
+                        "param_count_M": raw["param_count_M"],
+                        "compression_ratio_percent": raw["compression_ratio_percent"],
+                        "compression_budget_error_percent": abs(
+                            raw["compression_ratio_percent"] - TARGET_COMPRESSION_RATIO_PERCENT
+                        ),
+                    }
+                    for name, raw in raw_results.items()
                 }
             }
         },
         "_local_original": {
-            "valid_ppl": raw_results["original"]["valid_ppl"],
-            "test_ppl": raw_results["original"]["test_ppl"],
-            "param_count_M": raw_results["original"]["param_count_M"],
+            "valid_ppl": original["valid_ppl"],
+            "test_ppl": original["test_ppl"],
+            "param_count_M": original["param_count_M"],
         },
+        "_rank_anchor": anchor_name,
         "_local_test_ppl": {
-            "svd_llm": raw_results["svd_llm"]["test_ppl"],
-            "a3": raw_results["a3"]["test_ppl"],
+            name: raw["test_ppl"]
+            for name, raw in raw_results.items()
         },
     }
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)

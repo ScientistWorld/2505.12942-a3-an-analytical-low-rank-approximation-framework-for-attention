@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Packaging audit passed: WikiText-2 fetches are executable public URLs, paths align with data/downloads, and no shared/ references remain."
+notes: "Final verification passed: evaluator is reusable, scoring is continuous, docs are method-agnostic, and validate.py --compare passes."

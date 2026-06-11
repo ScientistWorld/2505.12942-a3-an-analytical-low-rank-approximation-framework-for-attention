@@ -7,4 +7,4 @@ Metrics:
 - `param_count_M`: number of trainable parameters in millions; lower is better as a model-size constraint.
 - `compression_ratio_percent`: intended internal-dimension reduction relative to the source model; reported to keep methods comparable at the same budget.
 
-The evaluator reads model checkpoints from `checkpoints/a3_tiny/` and writes `scoring/scores.json`. It does not import from `method/`, so future agents can replace the method as long as they emit compatible checkpoints using the shared model definition in `data/`.
+The evaluator reads model checkpoints from the configured checkpoint directory and writes `scoring/scores.json`. It does not import from `method/`, so future agents can replace the method as long as they emit compatible checkpoints using the shared model definition in `data/`.
