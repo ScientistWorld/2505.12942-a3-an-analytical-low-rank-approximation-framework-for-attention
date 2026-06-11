@@ -1,6 +1,6 @@
-# This iteration submits scoring jobs. Do NOT sleep, poll, or wait.
-action: submit
+# This iteration is complete. Do NOT submit more jobs.
+action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Rerun split evaluation after changing primary score to baseline-relative PPL and registering structured_svd baseline."
+notes: "WikiText-2 valid/test split; 24 train metrics and 24 test metrics across a3, svd_llm, structured_svd; a3 beats svd_llm by ~0.7% baseline-relative PPL on both slices with matching 10.02% compression; no remaining validation caveats."
