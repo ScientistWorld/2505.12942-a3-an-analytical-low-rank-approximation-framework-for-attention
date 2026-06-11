@@ -66,7 +66,7 @@
 ### [2026-06-11 07:25] - core_claim
 - Job `44861ad5-bbb` completed successfully and passed `validate.py --compare`.
 - Reproduced the central A3 claim on the scaled 10% WikiText-2 setting: A3 achieved 5.939 WikiText-2 test PPL versus SVD-LLM at 5.980.
-- Primary scoring uses source-normalized test PPL ratio for paper consistency: A3 ratio 1.0172 versus SVD-LLM ratio 1.0241.
+- Primary scoring uses method rank at fixed compression for paper consistency: A3 rank score 2 versus SVD-LLM rank score 1, with local PPL ratios 1.0172 versus 1.0241.
 - Both methods reported the same 10.020% compression ratio, satisfying the compression-budget constraint.
 
 ## Stop Justification

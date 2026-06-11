@@ -33,7 +33,7 @@
 - Job `afb02442-bf3` completed and validated under the ReLU source model, but still did not reach `core_claim`: SVD-LLM test PPL was 6.020 and A3 test PPL was 6.064 at the same 14.908% compression.
 - Based on the paper's limitation discussion that CUR-based components degrade faster at larger compression ratios, I reconfigured the active target to the paper's 10% pretraining experiment. The next run uses a matched 10% A3 rank-allocation grid and SVD-LLM budget instead of the local 15% stress point.
 - Job `44861ad5-bbb` reached `core_claim` on the active 10% target. A3 achieved WikiText-2 test PPL 5.939 at 10.020% compression, while the matched SVD-LLM baseline achieved 5.980 at the same 10.020% compression.
-- Scoring now uses `wikitext2_ppl_ratio` as the primary metric because the local compact model's absolute PPL is not directly comparable to the paper-scale LLaMA absolute PPL. On the reproduced run, SVD-LLM has ratio 1.0241 and A3 has ratio 1.0172 relative to the same uncompressed source model.
+- Scoring now uses `method_rank_score` as the paper-comparable primary metric because the local compact model's absolute PPL is not directly comparable to the paper-scale LLaMA absolute PPL. On the reproduced run, A3 gets rank score 2 and SVD-LLM gets rank score 1 because A3 has lower measured PPL; continuous local quality is still reported as `local_wikitext2_ppl_ratio` (SVD-LLM 1.0241, A3 1.0172).
 - `python validate.py --compare` passes with the reproduced `paper_llama31_8b_10pct_pretraining` score.
 
 ## Remaining

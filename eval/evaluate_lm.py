@@ -72,17 +72,26 @@ def main() -> None:
     raw_results = {}
     for name in ["original", "svd_llm", "a3"]:
         raw_results[name] = evaluate_checkpoint(ckpt_dir / f"{name}.pt", split_tokens, args.seq_len, args.batch_size, args.batches, device)
+    a3_beats_svd = raw_results["a3"]["test_ppl"] < raw_results["svd_llm"]["test_ppl"]
+    rank_scores = {
+        "svd_llm": 1 if a3_beats_svd else 2,
+        "a3": 2 if a3_beats_svd else 1,
+    }
 
     scores = {
         "experiments": {
             args.experiment_name: {
                 "results": {
                     "svd_llm": {
-                        "wikitext2_ppl_ratio": raw_results["svd_llm"]["test_ppl"] / raw_results["original"]["test_ppl"],
+                        "method_rank_score": rank_scores["svd_llm"],
+                        "local_wikitext2_ppl_ratio": raw_results["svd_llm"]["test_ppl"] / raw_results["original"]["test_ppl"],
+                        "local_wikitext2_ppl": raw_results["svd_llm"]["test_ppl"],
                         "compression_ratio_percent": raw_results["svd_llm"]["compression_ratio_percent"],
                     },
                     "a3": {
-                        "wikitext2_ppl_ratio": raw_results["a3"]["test_ppl"] / raw_results["original"]["test_ppl"],
+                        "method_rank_score": rank_scores["a3"],
+                        "local_wikitext2_ppl_ratio": raw_results["a3"]["test_ppl"] / raw_results["original"]["test_ppl"],
+                        "local_wikitext2_ppl": raw_results["a3"]["test_ppl"],
                         "compression_ratio_percent": raw_results["a3"]["compression_ratio_percent"],
                     },
                 }

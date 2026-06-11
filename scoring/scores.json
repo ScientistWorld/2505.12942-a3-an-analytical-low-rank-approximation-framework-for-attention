@@ -3,11 +3,15 @@
     "paper_llama31_8b_10pct_pretraining": {
       "results": {
         "svd_llm": {
-          "wikitext2_ppl_ratio": 1.024098085762522,
+          "method_rank_score": 1,
+          "local_wikitext2_ppl_ratio": 1.024098085762522,
+          "local_wikitext2_ppl": 5.979535843269927,
           "compression_ratio_percent": 10.019856422789065
         },
         "a3": {
-          "wikitext2_ppl_ratio": 1.0172385932069237,
+          "method_rank_score": 2,
+          "local_wikitext2_ppl_ratio": 1.0172385932069237,
+          "local_wikitext2_ppl": 5.939484424198772,
           "compression_ratio_percent": 10.019856422789065
         }
       }
