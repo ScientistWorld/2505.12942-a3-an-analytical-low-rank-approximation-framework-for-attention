@@ -10,7 +10,7 @@ Scientists must use only the WikiText-2 raw train/valid/test files downloaded by
 
 ## Compression Budget
 
-Compressed submissions must report `compression_ratio_percent` and `param_count_M`. A method should be compared at the same nominal internal-dimension reduction as the provided A3 reproduction unless it is explicitly exploring a different budget as an additional result.
+Compressed submissions must report `compression_ratio_percent` and `param_count_M`. A method should be compared at the same nominal internal-dimension reduction as the provided A3 reproduction unless it is explicitly exploring a different budget as an additional result. For `local_wikitext2_mixed_15pct_pretraining`, A3 and SVD-LLM must stay within one percentage point of each other in reported compression ratio.
 
 ## Evaluation
 

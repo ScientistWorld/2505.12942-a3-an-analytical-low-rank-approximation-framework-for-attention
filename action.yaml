@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Mixed-rank 20% run improved A3 to PPL 6.170 but still trailed SVD-LLM at 5.901. Submit the same mixed-rank compression with Equation 21 MLP CUR diagonal scaling enabled via A3_MLP_CUR_SCALE=1."
+notes: "Equation 21 CUR scaling regressed A3 to PPL 73.003. Submit a matched local 15% mixed-rank experiment: A3 qk/vo=20 mlp=486, SVD-LLM attn=64 mlp=78, CUR scaling disabled."

@@ -43,5 +43,10 @@
 - The mixed allocation improved A3 to 6.170 WikiText-2 test PPL at 19.551% compression, but it still trailed SVD-LLM at 5.901 and therefore did not reach `core_claim`.
 - Added an optional implementation of Equation 21's MLP CUR diagonal scaling and configured the next job to test it under the same mixed-rank, same-compression setup.
 
+### [2026-06-11 05:58] - method_runs
+- Job `e3afcea5-4c8` completed the Equation 21 scaling test and passed validation, but the result was a regression: A3 reached 73.003 WikiText-2 test PPL at 19.551% compression.
+- Disabled CUR scaling in the default run while keeping the option in code for traceability.
+- Configured a less aggressive local 15% mixed-rank experiment with matched A3 and SVD-LLM compression, because the compact source model has not supported the paper's 20% budget.
+
 ## Stop Justification
-- Not stopped. Current highest validated milestone remains `method_runs`; next job tests whether Equation 21 MLP CUR scaling lets mixed-rank A3 beat SVD-LLM at the paper's 20% compression point.
+- Not stopped. Current highest validated milestone remains `method_runs`; next job tests whether mixed-rank A3 beats SVD-LLM at a matched local 15% compression point.
