@@ -8,7 +8,7 @@ This workspace provides a scaled reproduction on WikiText-2 with a small decoder
 
 # Problem Definition
 
-The problem is post-training compression of an autoregressive Transformer language model. Given a trained decoder-only model and a small unlabeled calibration set, produce a smaller model that preserves language-modeling quality while reducing internal attention/MLP dimensions, parameter count, and compute-relevant tensor sizes.
+The problem is post-training compression of an autoregressive Transformer language model. Given a trained decoder-only model and a small unlabeled calibration set, produce a smaller model that preserves language-modeling quality while reducing parameter count and compute-relevant tensor sizes.
 
 The compressed model must be evaluated without any fine-tuning after compression. Success is measured by perplexity on held-out language-modeling text, with model size and compression ratio reported as constraints so that quality improvements are not obtained by simply using more parameters.
 
@@ -39,7 +39,7 @@ Metrics:
 - `param_count_M`: number of trainable parameters in millions; lower is better as a model-size constraint.
 - `compression_ratio_percent`: intended internal-dimension reduction relative to the source model; reported to keep methods comparable at the same budget.
 
-The evaluator reads model checkpoints from `checkpoints/a3_tiny/` and writes `scoring/scores.json`. It does not import from `method/`, so future agents can replace the method as long as they emit compatible checkpoints using the shared model definition in `data/`.
+The evaluator reads model checkpoints from the configured checkpoint directory and writes `scoring/scores.json`. It does not import from `method/`, so future agents can replace the method as long as they emit compatible checkpoints using the shared model definition in `data/`.
 
 ---
 
@@ -380,6 +380,36 @@ The evaluator reads model checkpoints from `checkpoints/a3_tiny/` and writes `sc
 - CPU audit job `176c87fd-c09` reran the current method-independent evaluator from saved checkpoints and regenerated `scoring/scores.json`.
 - Validation passed inside the container with import-separation checks clean.
 - Restored `core_claim`: A3 test PPL 5.939 versus SVD-LLM test PPL 5.980 at the same 10.020% compression on the active 10% WikiText-2 target.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 8m | **GPU**: 0.0h
+- **Jobs**: 14 total (11 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-11 05:47] - core_claim
+- Implemented the paper-identifiable A3 MHA-NoPE post-training compression path: calibrated weighted QK SVD, calibrated per-head OV SVD, and MLP CUR-style channel selection.
+- Implemented and scored a matched SVD-LLM baseline that uses activation-aware low-rank approximation of individual linear layers.
+- Reproduced the core ranking claim on the active 10% WikiText-2 pretraining target: A3 test PPL 5.939 versus SVD-LLM test PPL 5.980 at the same 10.020% compression.
+- `python validate.py --compare` passes.
+
+### [2026-06-11 06:10] - method_runs
+- Continuing-agent audit reset the active milestone to `method_runs` pending verification of the current evaluator output format inside the container.
+- Code audit found the implementation is paper-identifiable, but the latest tracked `scores.json` format needs a fresh evaluator run from saved checkpoints before restoring `core_claim`.
+
+### [2026-06-11 06:15] - core_claim
+- CPU audit job `176c87fd-c09` reran the current method-independent evaluator from saved checkpoints and regenerated `scoring/scores.json`.
+- Validation passed inside the container with import-separation checks clean.
+- Restored `core_claim`: A3 test PPL 5.939 versus SVD-LLM test PPL 5.980 at the same 10.020% compression on the active 10% WikiText-2 target.
+
+### [2026-06-11 07:00] - core_claim
+- Final verification kept the milestone at `core_claim`.
+- Fixed the standalone evaluator to enumerate arbitrary method checkpoints and score continuous baseline-relative quality instead of saturated method labels.
+- Cleaned method leakage from method-agnostic documentation and reran `python validate.py --compare` successfully.
 
 </details>
 
