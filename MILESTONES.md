@@ -23,5 +23,10 @@
 - Fixed calibration collection so the paper-faithful SVD-LLM baseline can execute in the next submitted job.
 - Local smoke testing was blocked by missing host `torch`; the compute container installs dependencies through `environment/setup.sh`.
 
+### [2026-06-11 05:02] - method_runs
+- Continuation audit confirmed the method code implements A3's actual MHA-NoPE QK, OV, and MLP analytical compression steps rather than a surrogate.
+- Evaluation remains method-independent, but saved artifacts are stale: `scores.json` lacks the SVD-LLM rerun and `checkpoints/a3_tiny/svd_llm.pt` is absent.
+- Updated documentation drift from the old structured-SVD diagnostic and prepared a job to regenerate checkpoints and scores with the paper baseline.
+
 ## Stop Justification
 - Not stopped. Current highest validated milestone remains `method_runs`; next job tests whether corrected A3 beats SVD-LLM on the scaled WikiText-2 core-claim experiment.

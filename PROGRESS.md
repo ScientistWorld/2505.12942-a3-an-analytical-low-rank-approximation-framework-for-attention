@@ -4,7 +4,7 @@
 
 - Read the paper and identified A3's QK, OV, and MLP analytical compression steps.
 - Downloaded WikiText-2 raw train/valid/test text into `data/downloads/wikitext-2/`.
-- Implemented a compact MHA-NoPE decoder language model, A3 compression, and a same-shape structured SVD baseline.
+- Implemented a compact MHA-NoPE decoder language model, A3 compression, and an activation-aware SVD-LLM baseline.
 - Implemented method-independent evaluation that reads checkpoints and writes `scoring/scores.json`.
 - Implemented the paper-comparison SVD-LLM baseline as activation-aware low-rank approximation of individual linear layers.
 
@@ -17,6 +17,7 @@
 - Job `23554171-ead` completed and validated at the paper-aligned 10% budget. A3 achieved WikiText-2 test perplexity 10.497 at 9.165% compression.
 - The baseline used in the first two jobs was a same-shape fused structured SVD diagnostic, not the paper's SVD-LLM baseline. I replaced it with an activation-aware per-linear-layer low-rank SVD-LLM implementation and removed the misleading old baseline entry from `scores.json`.
 - Fixed a calibration plumbing bug found before resubmission: the collector now retains `o_input` and `mlp_input`, which the SVD-LLM baseline needs for output-projection and MLP calibration.
+- Continuation audit found the implementation is paper-identifiable and `eval/` is method-independent, but the current saved checkpoints are stale and do not yet include `svd_llm.pt`; the next job must regenerate results before any `core_claim` milestone.
 
 ## Remaining
 
