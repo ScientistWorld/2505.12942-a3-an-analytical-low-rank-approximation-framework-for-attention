@@ -28,5 +28,10 @@
 - Evaluation remains method-independent, but saved artifacts are stale: `scores.json` lacks the SVD-LLM rerun and `checkpoints/a3_tiny/svd_llm.pt` is absent.
 - Updated documentation drift from the old structured-SVD diagnostic and prepared a job to regenerate checkpoints and scores with the paper baseline.
 
+### [2026-06-11 05:10] - method_runs
+- Job `956f3817-151` successfully regenerated original, SVD-LLM, and A3 checkpoints and passed `validate.py --compare`.
+- The corrected 10% comparison did not reach `core_claim`: SVD-LLM achieved 10.184 WikiText-2 test PPL and A3 achieved 10.423 at comparable compression.
+- Added the paper's 20% pretraining reference experiment and configured the next job for a matched local 20% compression stress test.
+
 ## Stop Justification
-- Not stopped. Current highest validated milestone remains `method_runs`; next job tests whether corrected A3 beats SVD-LLM on the scaled WikiText-2 core-claim experiment.
+- Not stopped. Current highest validated milestone remains `method_runs`; next job tests whether corrected A3 beats SVD-LLM at the paper's 20% compression point.

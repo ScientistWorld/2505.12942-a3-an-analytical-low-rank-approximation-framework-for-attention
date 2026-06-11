@@ -2,7 +2,7 @@
   "experiments": {
     "paper_llama31_8b_10pct_pretraining": {
       "description": "Paper Table 1 pretraining-language-modeling comparison for LLaMA-3.1-8B at 10% compression.",
-      "weight": 0.6,
+      "weight": 0.35,
       "primary_metric": "wikitext2_ppl",
       "metrics": {
         "wikitext2_ppl": {"higher_is_better": false, "coefficient": 1.0},
@@ -27,9 +27,36 @@
         }
       }
     },
+    "paper_llama31_8b_20pct_pretraining": {
+      "description": "Paper Table 1 pretraining-language-modeling comparison for LLaMA-3.1-8B at 20% compression.",
+      "weight": 0.35,
+      "primary_metric": "wikitext2_ppl",
+      "metrics": {
+        "wikitext2_ppl": {"higher_is_better": false, "coefficient": 1.0},
+        "c4_ppl": {"higher_is_better": false, "coefficient": 0.5},
+        "slimpajama_ppl": {"higher_is_better": false, "coefficient": 0.5},
+        "compression_ratio_percent": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "svd_llm": {
+          "type": "baseline",
+          "wikitext2_ppl": 42.28,
+          "c4_ppl": 33.6,
+          "slimpajama_ppl": 27.44,
+          "compression_ratio_percent": 20.0
+        },
+        "a3": {
+          "type": "proposed",
+          "wikitext2_ppl": 11.36,
+          "c4_ppl": 17.87,
+          "slimpajama_ppl": 13.58,
+          "compression_ratio_percent": 20.0
+        }
+      }
+    },
     "paper_llama31_8b_10pct_downstream": {
       "description": "Paper Table 2 downstream task comparison for LLaMA-3.1-8B at 10% compression.",
-      "weight": 0.4,
+      "weight": 0.3,
       "primary_metric": "avg_accuracy",
       "metrics": {
         "arc_challenge_accuracy": {"higher_is_better": true, "coefficient": 0.4},

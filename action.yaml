@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Continuation audit found stale artifacts without svd_llm.pt. Run corrected A3 at the paper-aligned 10% budget against activation-aware per-linear-layer SVD-LLM; core_claim requires A3 test PPL below SVD-LLM at comparable compression."
+notes: "Corrected 10% run was negative: A3 PPL 10.423 vs SVD-LLM 10.184. Run the paper's 20% compression point with matched local budgets, longer source training, and larger calibration; core_claim requires A3 test PPL below SVD-LLM at comparable compression."

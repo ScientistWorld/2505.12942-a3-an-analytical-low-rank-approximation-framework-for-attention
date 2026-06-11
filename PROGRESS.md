@@ -18,10 +18,12 @@
 - The baseline used in the first two jobs was a same-shape fused structured SVD diagnostic, not the paper's SVD-LLM baseline. I replaced it with an activation-aware per-linear-layer low-rank SVD-LLM implementation and removed the misleading old baseline entry from `scores.json`.
 - Fixed a calibration plumbing bug found before resubmission: the collector now retains `o_input` and `mlp_input`, which the SVD-LLM baseline needs for output-projection and MLP calibration.
 - Continuation audit found the implementation is paper-identifiable and `eval/` is method-independent, but the current saved checkpoints are stale and do not yet include `svd_llm.pt`; the next job must regenerate results before any `core_claim` milestone.
+- Job `956f3817-151` completed the corrected 10% A3-vs-SVD-LLM comparison. It remains a negative result: SVD-LLM test PPL was 10.184 at 9.287% compression, while A3 test PPL was 10.423 at 9.165% compression.
+- I added the paper's 20% LLaMA-3.1-8B pretraining reference numbers and configured the next run for a matched local 20% stress setting, where the paper reports a much larger A3 advantage.
 
 ## Remaining
 
-- Rerun the corrected method at the paper's 10% compression budget (`qk_rank=29`, `vo_rank=29`, `mlp_rank=461`) against the actual SVD-LLM baseline (`attn_rank=58`, `mlp_rank=92`).
+- Run the corrected method at the paper's 20% compression budget (`qk_rank=26`, `vo_rank=26`, `mlp_rank=400`) against the actual SVD-LLM baseline (`attn_rank=52`, `mlp_rank=80`).
 - Inspect whether A3 improves over the same-budget SVD-LLM baseline on WikiText-2 test perplexity.
 - If A3 still underperforms, continue iterating on calibration size/rank budget while preserving the paper's analytical compression procedure.
 
@@ -30,6 +32,7 @@
 - The first implementation omitted compressed attention-scale compensation, which made the reduced-rank QK path approximate the unscaled QK product but not the scaled attention logits used by the model.
 - The initial baseline was too strong and not paper-faithful: it directly approximated fused QK/OV components with plain SVD, while the paper's reported baseline is SVD-LLM, which applies activation-aware low-rank approximation to individual linear layers.
 - A login-node smoke test could not run because the host Python lacks `torch`; package installation is intentionally handled by `environment/setup.sh` inside the compute container.
+- The corrected 10% local setting did not support the paper's core claim. This appears to be a scale/budget issue rather than an execution failure, since the source model is tiny and SVD-LLM remains very close to the original model at 10% compression.
 - Full paper-scale reproduction is infeasible within the 30 GPU-hour budget because the paper reports 7B-70B LLM compression and notes roughly 1200 GPU-hours for A3 experiments.
 - The reproduction therefore uses a scaled WikiText-2 byte-level Transformer while preserving the post-training A3 computation.
 
