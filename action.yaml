@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Submit a validation-selected A3 mixed-rank grid at matched local compression. This fixes the invalid local experiment key and tests whether equal-budget A3 can beat SVD-LLM."
+notes: "Submit the matched A3/SVD-LLM comparison after correcting the scaled source model to use the paper's ReLU two-layer MLP setting."

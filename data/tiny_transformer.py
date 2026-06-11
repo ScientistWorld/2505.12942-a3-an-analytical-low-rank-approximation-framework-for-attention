@@ -17,6 +17,7 @@ class TinyConfig:
     head_qk_dim: int = 32
     head_vo_dim: int = 32
     mlp_dim: int = 512
+    activation: str = "relu"
     dropout: float = 0.0
 
     @classmethod
@@ -63,14 +64,22 @@ class TinySelfAttention(nn.Module):
 class TinyMLP(nn.Module):
     def __init__(self, cfg: TinyConfig):
         super().__init__()
+        self.activation = cfg.activation
         self.up_proj = nn.Linear(cfg.d_model, cfg.mlp_dim, bias=False)
         self.down_proj = nn.Linear(cfg.mlp_dim, cfg.d_model, bias=False)
         self.dropout = nn.Dropout(cfg.dropout)
 
+    def _activate(self, x: torch.Tensor) -> torch.Tensor:
+        if self.activation == "relu":
+            return F.relu(x)
+        if self.activation == "gelu":
+            return F.gelu(x)
+        raise ValueError(f"Unsupported activation: {self.activation}")
+
     def forward(self, x: torch.Tensor, collect: dict | None = None) -> torch.Tensor:
         if collect is not None:
             collect.setdefault("mlp_input", []).append(x.detach().float().cpu())
-        hidden = F.gelu(self.up_proj(x))
+        hidden = self._activate(self.up_proj(x))
         if collect is not None:
             collect.setdefault("mlp_hidden", []).append(hidden.detach().float().cpu())
         return self.down_proj(self.dropout(hidden))
@@ -160,12 +169,20 @@ class LowRankSelfAttention(nn.Module):
 class LowRankMLP(nn.Module):
     def __init__(self, cfg: TinyConfig, mlp_rank: int):
         super().__init__()
+        self.activation = cfg.activation
         self.up_proj = LowRankLinear(cfg.d_model, cfg.mlp_dim, mlp_rank)
         self.down_proj = LowRankLinear(cfg.mlp_dim, cfg.d_model, mlp_rank)
         self.dropout = nn.Dropout(cfg.dropout)
 
+    def _activate(self, x: torch.Tensor) -> torch.Tensor:
+        if self.activation == "relu":
+            return F.relu(x)
+        if self.activation == "gelu":
+            return F.gelu(x)
+        raise ValueError(f"Unsupported activation: {self.activation}")
+
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        hidden = F.gelu(self.up_proj(x))
+        hidden = self._activate(self.up_proj(x))
         return self.down_proj(self.dropout(hidden))
 
 

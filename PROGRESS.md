@@ -28,10 +28,12 @@
 - I disabled CUR scaling for the default run and configured a local 15% mixed-rank experiment (`local_wikitext2_mixed_15pct_pretraining`) with matched A3/SVD-LLM parameter reduction. This keeps the paper's post-training compression procedure but tests a less destructive budget for the scaled source model.
 - Job `353f6bda-ef3` completed training and evaluation but failed validation because `scoring/scores.json` used the local-only experiment key `local_wikitext2_mixed_15pct_pretraining`, which is absent from the paper-only `reference.json`. The actual result was near-tie but still negative: SVD-LLM test PPL 5.847 and A3 test PPL 5.852 at the same 14.908% compression.
 - I restored score emission to the paper reference key and added a paper-supported mixed-rank allocation search for A3. The search evaluates equal-compression A3 rank triples on validation perplexity, saves the best candidate as `a3.pt`, and leaves `scripts/evaluate.sh` as the independent test scorer.
+- Job `1d732d6c-c59` completed successfully and validated with the corrected reference experiment key. It selected the same effective A3 result as the previous local run and still did not reach `core_claim`: SVD-LLM test PPL 5.847 versus A3 test PPL 5.852 at identical compression.
+- I found a scaled-model mismatch with the paper's MLP derivation: the reproduction source model used GELU, while the paper's two-layer MLP objective is derived for a ReLU nonlinearity. I changed the compact Transformer to default to a ReLU MLP so the A3 MLP CUR selection is evaluated in the setting described by the paper.
 
 ## Remaining
 
-- Run the equal-budget A3 rank-allocation grid against the same-budget SVD-LLM baseline (`attn_rank=64`, `mlp_rank=78`).
+- Rerun the equal-budget A3 rank-allocation grid with the corrected ReLU source model against the same-budget SVD-LLM baseline (`attn_rank=64`, `mlp_rank=78`).
 - Inspect whether validation-selected A3 improves over SVD-LLM on WikiText-2 test perplexity while both report comparable compression.
 - If A3 still underperforms, inspect QK/OV reconstruction diagnostics while preserving the paper's analytical compression procedure.
 
@@ -44,6 +46,7 @@
 - The corrected 20% uniform local setting also did not support the paper's core claim. The gap is concentrated enough to motivate testing A3's paper-described mixed-rank allocation under the same total compression constraint before changing implementation details.
 - The mixed-rank 20% run narrowed the gap but did not reach `core_claim`, which suggests the reproduction is sensitive to the MLP CUR approximation on this tiny GELU MLP. The next run enables the diagonal CUR scaling term from Equation 21 to check whether the missing scaling caused the remaining gap.
 - The normalized CUR scaling test was unstable and greatly worsened perplexity. I kept the option available for traceability but disabled it in `scripts/run.sh`.
+- The GELU source model likely made the A3-MLP CUR assumption less faithful to the paper's stated two-layer ReLU MLP objective. This has been corrected for the next run.
 - Full paper-scale reproduction is infeasible within the 30 GPU-hour budget because the paper reports 7B-70B LLM compression and notes roughly 1200 GPU-hours for A3 experiments.
 - The reproduction therefore uses a scaled WikiText-2 byte-level Transformer while preserving the post-training A3 computation.
 

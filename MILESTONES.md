@@ -53,5 +53,10 @@
 - The underlying result still did not reach `core_claim`: SVD-LLM achieved 5.847 WikiText-2 test PPL and A3 achieved 5.852 at the same 14.908% compression.
 - Restored score emission to the paper reference key and configured a validation-set A3 rank-allocation grid at the same compression budget for the next job.
 
+### [2026-06-11 06:35] - method_runs
+- Job `1d732d6c-c59` completed successfully and passed validation with the corrected paper experiment key.
+- The validation-selected A3 run still did not reach `core_claim`: SVD-LLM achieved 5.847 WikiText-2 test PPL and A3 achieved 5.852 at identical compression.
+- Found and fixed a method-faithfulness issue in the scaled model: the source MLP now defaults to ReLU, matching the paper's two-layer MLP derivation, instead of GELU.
+
 ## Stop Justification
-- Not stopped. Current highest validated milestone remains `method_runs`; next job tests whether validation-selected mixed-rank A3 beats SVD-LLM at a matched local compression point.
+- Not stopped. Current highest validated milestone remains `method_runs`; next job tests whether validation-selected mixed-rank A3 beats SVD-LLM with the corrected ReLU source model.
