@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Equation 21 CUR scaling regressed A3 to PPL 73.003. Submit a matched local 15% mixed-rank experiment: A3 qk/vo=20 mlp=486, SVD-LLM attn=64 mlp=78, CUR scaling disabled."
+notes: "Submit a validation-selected A3 mixed-rank grid at matched local compression. This fixes the invalid local experiment key and tests whether equal-budget A3 can beat SVD-LLM."

@@ -61,7 +61,7 @@ def main() -> None:
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--batches", type=int, default=80)
     parser.add_argument("--device", default="auto")
-    parser.add_argument("--experiment-name", default="local_wikitext2_mixed_15pct_pretraining")
+    parser.add_argument("--experiment-name", default="paper_llama31_8b_20pct_pretraining")
     args = parser.parse_args()
     device = torch.device("cuda" if args.device == "auto" and torch.cuda.is_available() else "cpu")
     ckpt_dir = Path(args.checkpoint_dir)

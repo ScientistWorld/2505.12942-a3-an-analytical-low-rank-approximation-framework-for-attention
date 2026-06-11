@@ -9,7 +9,7 @@ from tqdm import trange
 
 from baseline.svd_llm import compress_svd_llm
 from data.wikitext_bytes import VOCAB_SIZE, load_split, make_batch
-from eval.evaluate_lm import evaluate_checkpoint
+from eval.evaluate_lm import evaluate_checkpoint, evaluate_model
 from data.tiny_transformer import TinyConfig, TinyTransformerLM, count_parameters
 from method.a3 import collect_calibration, compress_a3
 
@@ -17,6 +17,19 @@ from method.a3 import collect_calibration, compress_a3
 def save_model(path: Path, model: TinyTransformerLM | torch.nn.Module, cfg: TinyConfig | None, metadata: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     torch.save({"state_dict": model.state_dict(), "config": None if cfg is None else cfg.to_dict(), "metadata": metadata}, path)
+
+
+def parse_a3_grid(spec: str) -> list[tuple[int, int, int]]:
+    candidates = []
+    for item in spec.split(";"):
+        item = item.strip()
+        if not item:
+            continue
+        parts = [int(part.strip()) for part in item.split(",")]
+        if len(parts) != 3:
+            raise ValueError(f"A3 grid item must be qk,vo,mlp; got {item!r}")
+        candidates.append((parts[0], parts[1], parts[2]))
+    return candidates
 
 
 def main() -> None:
@@ -31,6 +44,7 @@ def main() -> None:
     parser.add_argument("--qk-rank", type=int, default=24)
     parser.add_argument("--vo-rank", type=int, default=24)
     parser.add_argument("--mlp-rank", type=int, default=384)
+    parser.add_argument("--a3-grid", default="")
     parser.add_argument("--mlp-cur-scale", action="store_true")
     parser.add_argument("--svdllm-attn-rank", type=int, default=58)
     parser.add_argument("--svdllm-mlp-rank", type=int, default=92)
@@ -65,16 +79,61 @@ def main() -> None:
     model.to(device)
     calib = [make_batch(train_tokens, args.batch_size, args.seq_len, torch.device("cpu"))[0] for _ in range(args.calib_batches)]
     calibration = collect_calibration(model, calib, device)
-    a3 = compress_a3(
-        model.cpu(),
-        calibration,
-        qk_rank=args.qk_rank,
-        vo_rank=args.vo_rank,
-        mlp_rank=args.mlp_rank,
-        mlp_cur_scale=args.mlp_cur_scale,
-    )
+    source_cpu = model.cpu()
+    a3_grid = parse_a3_grid(args.a3_grid) if args.a3_grid else [(args.qk_rank, args.vo_rank, args.mlp_rank)]
+    search_results = []
+    best_a3 = None
+    best_ranks = None
+    best_valid_ppl = float("inf")
+    for qk_rank, vo_rank, mlp_rank in a3_grid:
+        candidate = compress_a3(
+            source_cpu,
+            calibration,
+            qk_rank=qk_rank,
+            vo_rank=vo_rank,
+            mlp_rank=mlp_rank,
+            mlp_cur_scale=args.mlp_cur_scale,
+        )
+        candidate_params = count_parameters(candidate)
+        generator = torch.Generator()
+        generator.manual_seed(20260517)
+        candidate_metrics = evaluate_model(
+            candidate.to(device).eval(),
+            valid_tokens,
+            args.seq_len,
+            args.batch_size,
+            args.eval_batches,
+            device,
+            generator,
+        )
+        candidate.cpu()
+        compression = 100.0 * (1.0 - candidate_params / original_params)
+        record = {
+            "qk_rank": qk_rank,
+            "vo_rank": vo_rank,
+            "mlp_rank": mlp_rank,
+            "valid_ppl": candidate_metrics["perplexity"],
+            "compression_ratio_percent": compression,
+            "parameters": candidate_params,
+        }
+        search_results.append(record)
+        print(json.dumps({"a3_candidate": record}, sort_keys=True))
+        if candidate_metrics["perplexity"] < best_valid_ppl:
+            if best_a3 is not None:
+                del best_a3
+            best_valid_ppl = candidate_metrics["perplexity"]
+            best_ranks = (qk_rank, vo_rank, mlp_rank)
+            best_a3 = candidate
+        else:
+            del candidate
+        if device.type == "cuda":
+            torch.cuda.empty_cache()
+    if best_a3 is None or best_ranks is None:
+        raise RuntimeError("A3 grid did not produce any candidates.")
+    a3 = best_a3
     a3_params = count_parameters(a3)
     compression_ratio = 100.0 * (1.0 - a3_params / original_params)
+    qk_rank, vo_rank, mlp_rank = best_ranks
     save_model(
         out_dir / "a3.pt",
         a3,
@@ -83,13 +142,16 @@ def main() -> None:
             "method": "a3",
             "compression_ratio_percent": compression_ratio,
             "parameters": a3_params,
-            "qk_rank": args.qk_rank,
-            "vo_rank": args.vo_rank,
-            "mlp_rank": args.mlp_rank,
+            "qk_rank": qk_rank,
+            "vo_rank": vo_rank,
+            "mlp_rank": mlp_rank,
             "mlp_cur_scale": args.mlp_cur_scale,
+            "selection_metric": "valid_ppl",
+            "selection_valid_ppl": best_valid_ppl,
+            "search_results": search_results,
         },
     )
-    svd = compress_svd_llm(model.cpu(), calibration, attn_rank=args.svdllm_attn_rank, mlp_rank=args.svdllm_mlp_rank)
+    svd = compress_svd_llm(source_cpu, calibration, attn_rank=args.svdllm_attn_rank, mlp_rank=args.svdllm_mlp_rank)
     save_model(
         out_dir / "svd_llm.pt",
         svd,

@@ -48,5 +48,10 @@
 - Disabled CUR scaling in the default run while keeping the option in code for traceability.
 - Configured a less aggressive local 15% mixed-rank experiment with matched A3 and SVD-LLM compression, because the compact source model has not supported the paper's 20% budget.
 
+### [2026-06-11 06:10] - method_runs
+- Job `353f6bda-ef3` completed the local 15% run but exited during validation because the score file used a local-only experiment key absent from `reference.json`.
+- The underlying result still did not reach `core_claim`: SVD-LLM achieved 5.847 WikiText-2 test PPL and A3 achieved 5.852 at the same 14.908% compression.
+- Restored score emission to the paper reference key and configured a validation-set A3 rank-allocation grid at the same compression budget for the next job.
+
 ## Stop Justification
-- Not stopped. Current highest validated milestone remains `method_runs`; next job tests whether mixed-rank A3 beats SVD-LLM at a matched local 15% compression point.
+- Not stopped. Current highest validated milestone remains `method_runs`; next job tests whether validation-selected mixed-rank A3 beats SVD-LLM at a matched local compression point.

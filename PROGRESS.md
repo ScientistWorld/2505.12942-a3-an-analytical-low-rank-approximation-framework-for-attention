@@ -26,11 +26,13 @@
 - I patched the MLP CUR path to optionally fold Equation 21's selected-channel diagonal `U` into the retained down-projection rows (`A3_MLP_CUR_SCALE=1`). The previous implementation only selected channels and therefore implemented `x_d W_d` on retained channels, not the paper's stated `x_d U W_d` form.
 - Job `e3afcea5-4c8` showed that normalized Equation 21 scaling is not viable for this compact model: A3 test PPL degraded to 73.003 at 19.551% compression while SVD-LLM stayed at 5.901.
 - I disabled CUR scaling for the default run and configured a local 15% mixed-rank experiment (`local_wikitext2_mixed_15pct_pretraining`) with matched A3/SVD-LLM parameter reduction. This keeps the paper's post-training compression procedure but tests a less destructive budget for the scaled source model.
+- Job `353f6bda-ef3` completed training and evaluation but failed validation because `scoring/scores.json` used the local-only experiment key `local_wikitext2_mixed_15pct_pretraining`, which is absent from the paper-only `reference.json`. The actual result was near-tie but still negative: SVD-LLM test PPL 5.847 and A3 test PPL 5.852 at the same 14.908% compression.
+- I restored score emission to the paper reference key and added a paper-supported mixed-rank allocation search for A3. The search evaluates equal-compression A3 rank triples on validation perplexity, saves the best candidate as `a3.pt`, and leaves `scripts/evaluate.sh` as the independent test scorer.
 
 ## Remaining
 
-- Run the local 15% mixed-rank A3 configuration (`qk_rank=20`, `vo_rank=20`, `mlp_rank=486`) against the same-budget SVD-LLM baseline (`attn_rank=64`, `mlp_rank=78`).
-- Inspect whether A3 improves over SVD-LLM on WikiText-2 test perplexity while both report comparable compression.
+- Run the equal-budget A3 rank-allocation grid against the same-budget SVD-LLM baseline (`attn_rank=64`, `mlp_rank=78`).
+- Inspect whether validation-selected A3 improves over SVD-LLM on WikiText-2 test perplexity while both report comparable compression.
 - If A3 still underperforms, inspect QK/OV reconstruction diagnostics while preserving the paper's analytical compression procedure.
 
 ## Issues

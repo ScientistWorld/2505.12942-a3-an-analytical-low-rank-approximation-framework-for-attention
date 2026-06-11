@@ -18,6 +18,10 @@ cmd=(python -m method.run_reproduction \
   --svdllm-attn-rank "${SVDLLM_ATTN_RANK:-64}" \
   --svdllm-mlp-rank "${SVDLLM_MLP_RANK:-78}")
 
+if [[ -n "${A3_GRID:-}" ]]; then
+  cmd+=(--a3-grid "${A3_GRID}")
+fi
+
 if [[ "${A3_MLP_CUR_SCALE:-0}" == "1" ]]; then
   cmd+=(--mlp-cur-scale)
 fi
