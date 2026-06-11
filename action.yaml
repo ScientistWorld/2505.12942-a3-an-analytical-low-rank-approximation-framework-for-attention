@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Core claim reproduced on the active 10% WikiText-2 target: A3 test PPL 5.939 vs SVD-LLM 5.980 at matched 10.020% compression. validate.py --compare passes."
+notes: "Continuation audit restored core_claim: A3 implements the paper's component-level compression, eval is independent, and validate.py --compare passes. Existing completed job shows A3 test PPL 5.939 vs SVD-LLM 5.980 at matched 10.020% compression."
