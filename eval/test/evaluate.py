@@ -81,10 +81,22 @@ def evaluate_checkpoint(
     }
 
 
-def methods_from_train_scores(path: Path, experiment_name: str) -> list[str] | None:
+def methods_from_train_scores(path: Path, experiment_name: str, checkpoint_dir: Path) -> list[str] | None:
     if not path.exists():
         return None
     scores = json.loads(path.read_text(encoding="utf-8"))
+    train_slice = scores.get("_slice", {})
+    train_checkpoint_dir = train_slice.get("checkpoint_dir")
+    if train_checkpoint_dir is None:
+        raise ValueError(
+            f"{path} does not record _slice.checkpoint_dir; rerun scripts/evaluate_train.sh "
+            "before evaluating the held-out test slice."
+        )
+    if Path(train_checkpoint_dir).resolve() != checkpoint_dir.resolve():
+        raise ValueError(
+            f"{path} was generated for {train_checkpoint_dir}, not {checkpoint_dir.resolve()}; "
+            "rerun scripts/evaluate_train.sh for the current checkpoint directory."
+        )
     try:
         results = scores["experiments"][experiment_name]["results"]
     except KeyError as exc:
@@ -134,7 +146,7 @@ def build_scores(
     if not reference_path.exists():
         raise FileNotFoundError(f"Missing reference checkpoint: {reference_path}")
 
-    method_names = methods_from_train_scores(train_scores, experiment_name)
+    method_names = methods_from_train_scores(train_scores, experiment_name, checkpoint_dir)
     if method_names is None:
         method_names = enumerate_methods(checkpoint_dir)
 

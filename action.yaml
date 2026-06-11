@@ -1,9 +1,6 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+# This iteration submits scoring jobs. Do NOT sleep, poll, or wait.
+action: submit
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Improvements: baseline-anchored rank scoring, tail-loss triangulation, actual parameter-count compression checks, metric descriptions, DESIGN_NOTES handoff. Notes: evaluators were not run by design."
+notes: "Run evaluate_train.sh and evaluate_test.sh against checkpoints/a3_tiny; populate split scores for the final method."

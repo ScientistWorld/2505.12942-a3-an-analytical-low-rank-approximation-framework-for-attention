@@ -155,6 +155,7 @@ def build_scores(
             "name": "train",
             "data_split": TRAIN_DATA_SPLIT,
             "seed": TRAIN_SEED,
+            "checkpoint_dir": str(checkpoint_dir.resolve()),
             "seq_len": seq_len,
             "batch_size": batch_size,
             "batches": batches,
