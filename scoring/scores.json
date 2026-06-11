@@ -4,26 +4,26 @@
       "results": {
         "svd_llm": {
           "method_rank_score": 1,
-          "local_wikitext2_ppl_ratio": 1.024098085762522,
-          "local_wikitext2_ppl": 5.979535843269927,
+          "local_wikitext2_ppl_ratio": 1.0240980720282964,
+          "local_wikitext2_ppl": 5.979535620514863,
           "compression_ratio_percent": 10.019856422789065
         },
         "a3": {
           "method_rank_score": 2,
-          "local_wikitext2_ppl_ratio": 1.0172385932069237,
-          "local_wikitext2_ppl": 5.939484424198772,
+          "local_wikitext2_ppl_ratio": 1.0172386129123712,
+          "local_wikitext2_ppl": 5.939484397647209,
           "compression_ratio_percent": 10.019856422789065
         }
       }
     }
   },
   "_local_original": {
-    "valid_ppl": 5.905979023905516,
-    "test_ppl": 5.838831188535706,
+    "valid_ppl": 5.905978927098976,
+    "test_ppl": 5.8388310493271245,
     "param_count_M": 0.838016
   },
   "_local_test_ppl": {
-    "svd_llm": 5.979535843269927,
-    "a3": 5.939484424198772
+    "svd_llm": 5.979535620514863,
+    "a3": 5.939484397647209
   }
 }
