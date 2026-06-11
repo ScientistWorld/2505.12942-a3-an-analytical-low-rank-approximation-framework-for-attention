@@ -1,3 +1,8 @@
-action: done
-milestone: core_claim
-notes: "Core claim reproduced on the scaled 10% WikiText-2 setting: A3 rank score 2 vs SVD-LLM 1, with local PPL ratio 1.017 vs 1.024 at matched 10.020% compression. Workspace validates with python validate.py --compare."
+# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends. Sleeping blocks the entire pipeline.
+action: pending
+gpus: 1
+test: false
+milestone: method_runs
+notes: ""
