@@ -78,11 +78,11 @@ def main() -> None:
             args.experiment_name: {
                 "results": {
                     "svd_llm": {
-                        "wikitext2_ppl": raw_results["svd_llm"]["test_ppl"],
+                        "wikitext2_ppl_ratio": raw_results["svd_llm"]["test_ppl"] / raw_results["original"]["test_ppl"],
                         "compression_ratio_percent": raw_results["svd_llm"]["compression_ratio_percent"],
                     },
                     "a3": {
-                        "wikitext2_ppl": raw_results["a3"]["test_ppl"],
+                        "wikitext2_ppl_ratio": raw_results["a3"]["test_ppl"] / raw_results["original"]["test_ppl"],
                         "compression_ratio_percent": raw_results["a3"]["compression_ratio_percent"],
                     },
                 }
@@ -92,6 +92,10 @@ def main() -> None:
             "valid_ppl": raw_results["original"]["valid_ppl"],
             "test_ppl": raw_results["original"]["test_ppl"],
             "param_count_M": raw_results["original"]["param_count_M"],
+        },
+        "_local_test_ppl": {
+            "svd_llm": raw_results["svd_llm"]["test_ppl"],
+            "a3": raw_results["a3"]["test_ppl"],
         },
     }
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)

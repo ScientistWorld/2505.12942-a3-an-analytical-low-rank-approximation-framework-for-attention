@@ -1,3 +1,3 @@
 action: done
 milestone: core_claim
-notes: "Core claim reproduced on the scaled 10% WikiText-2 setting: A3 PPL 5.939 vs SVD-LLM 5.980 at matched 10.020% compression. Workspace validates with python validate.py --compare."
+notes: "Core claim reproduced on the scaled 10% WikiText-2 setting: A3 normalized PPL ratio 1.017 vs SVD-LLM 1.024 at matched 10.020% compression. Workspace validates with python validate.py --compare."

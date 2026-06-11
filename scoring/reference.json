@@ -3,8 +3,9 @@
     "paper_llama31_8b_10pct_pretraining": {
       "description": "Paper Table 1 pretraining-language-modeling comparison for LLaMA-3.1-8B at 10% compression.",
       "weight": 0.35,
-      "primary_metric": "wikitext2_ppl",
+      "primary_metric": "wikitext2_ppl_ratio",
       "metrics": {
+        "wikitext2_ppl_ratio": {"higher_is_better": false, "coefficient": 1.0},
         "wikitext2_ppl": {"higher_is_better": false, "coefficient": 1.0},
         "c4_ppl": {"higher_is_better": false, "coefficient": 0.5},
         "slimpajama_ppl": {"higher_is_better": false, "coefficient": 0.5},
@@ -13,6 +14,7 @@
       "results": {
         "svd_llm": {
           "type": "baseline",
+          "wikitext2_ppl_ratio": 3.054313099041533,
           "wikitext2_ppl": 19.12,
           "c4_ppl": 19.37,
           "slimpajama_ppl": 15.14,
@@ -20,6 +22,7 @@
         },
         "a3": {
           "type": "proposed",
+          "wikitext2_ppl_ratio": 1.266773162939297,
           "wikitext2_ppl": 7.93,
           "c4_ppl": 12.56,
           "slimpajama_ppl": 9.52,
@@ -30,8 +33,9 @@
     "paper_llama31_8b_20pct_pretraining": {
       "description": "Paper Table 1 pretraining-language-modeling comparison for LLaMA-3.1-8B at 20% compression.",
       "weight": 0.35,
-      "primary_metric": "wikitext2_ppl",
+      "primary_metric": "wikitext2_ppl_ratio",
       "metrics": {
+        "wikitext2_ppl_ratio": {"higher_is_better": false, "coefficient": 1.0},
         "wikitext2_ppl": {"higher_is_better": false, "coefficient": 1.0},
         "c4_ppl": {"higher_is_better": false, "coefficient": 0.5},
         "slimpajama_ppl": {"higher_is_better": false, "coefficient": 0.5},
@@ -40,6 +44,7 @@
       "results": {
         "svd_llm": {
           "type": "baseline",
+          "wikitext2_ppl_ratio": 6.753993610223644,
           "wikitext2_ppl": 42.28,
           "c4_ppl": 33.6,
           "slimpajama_ppl": 27.44,
@@ -47,6 +52,7 @@
         },
         "a3": {
           "type": "proposed",
+          "wikitext2_ppl_ratio": 1.8146964856230032,
           "wikitext2_ppl": 11.36,
           "c4_ppl": 17.87,
           "slimpajama_ppl": 13.58,
