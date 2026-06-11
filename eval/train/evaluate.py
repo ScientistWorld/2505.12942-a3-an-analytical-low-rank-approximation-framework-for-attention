@@ -17,6 +17,8 @@ from data.wikitext_bytes import load_split, make_batch
 
 
 REFERENCE_CHECKPOINT = "original"
+BASELINE_CHECKPOINT = "svd_llm"
+TARGET_COMPRESSION_RATIO_PERCENT = 10.0
 TRAIN_DATA_SPLIT = "valid"
 TRAIN_SEED = 20260517
 
@@ -39,7 +41,8 @@ def evaluate_model(
         _, loss = model(x, y)
         losses.append(float(loss.item()))
     nll = sum(losses) / len(losses)
-    return {"nll": nll, "perplexity": math.exp(min(20.0, nll))}
+    p95_nll = sorted(losses)[max(0, math.ceil(0.95 * len(losses)) - 1)]
+    return {"nll": nll, "perplexity": math.exp(min(20.0, nll)), "p95_batch_nll": p95_nll}
 
 
 def load_checkpoint_model(path: Path) -> tuple[torch.nn.Module, dict]:
@@ -73,8 +76,8 @@ def evaluate_checkpoint(
     return {
         "nll": metrics["nll"],
         "ppl": metrics["perplexity"],
+        "p95_batch_nll": metrics["p95_batch_nll"],
         "param_count_M": count_parameters(model) / 1e6,
-        "compression_ratio_percent": float(metadata.get("compression_ratio_percent", 0.0)),
     }
 
 
@@ -89,10 +92,17 @@ def enumerate_methods(checkpoint_dir: Path) -> list[str]:
     return method_names
 
 
-def rank_by_perplexity(raw_results: dict[str, dict[str, float]]) -> dict[str, int]:
-    ordered = sorted(raw_results, key=lambda name: (raw_results[name]["ppl"], name))
-    total = len(ordered)
-    return {name: total - index for index, name in enumerate(ordered)}
+def baseline_relative_rank(raw_results: dict[str, dict[str, float]]) -> dict[str, int]:
+    if BASELINE_CHECKPOINT not in raw_results:
+        raise FileNotFoundError(
+            f"Missing required baseline checkpoint {BASELINE_CHECKPOINT!r}; "
+            "rank scores are anchored to this fixed baseline."
+        )
+    baseline_ppl = raw_results[BASELINE_CHECKPOINT]["ppl"]
+    return {
+        name: 2 if name != BASELINE_CHECKPOINT and raw["ppl"] < baseline_ppl else 1
+        for name, raw in raw_results.items()
+    }
 
 
 def build_scores(
@@ -122,13 +132,20 @@ def build_scores(
             TRAIN_SEED,
         )
 
-    rank_scores = rank_by_perplexity(raw_results)
+    rank_scores = baseline_relative_rank(raw_results)
     results = {
         method_name: {
             "method_rank_score": rank_scores[method_name],
             "local_wikitext2_ppl_ratio": raw["ppl"] / reference["ppl"],
             "local_wikitext2_ppl": raw["ppl"],
-            "compression_ratio_percent": raw["compression_ratio_percent"],
+            "local_wikitext2_nll": raw["nll"],
+            "local_wikitext2_p95_batch_nll": raw["p95_batch_nll"],
+            "param_count_M": raw["param_count_M"],
+            "compression_ratio_percent": 100.0 * (1.0 - raw["param_count_M"] / reference["param_count_M"]),
+            "compression_budget_error_percent": abs(
+                100.0 * (1.0 - raw["param_count_M"] / reference["param_count_M"])
+                - TARGET_COMPRESSION_RATIO_PERCENT
+            ),
         }
         for method_name, raw in raw_results.items()
     }

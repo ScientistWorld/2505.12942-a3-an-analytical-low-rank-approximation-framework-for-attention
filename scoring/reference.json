@@ -5,13 +5,61 @@
       "weight": 0.35,
       "primary_metric": "method_rank_score",
       "metrics": {
-        "method_rank_score": {"higher_is_better": true, "coefficient": 1.0},
-        "local_wikitext2_ppl_ratio": {"higher_is_better": false, "coefficient": 0.8},
-        "local_wikitext2_ppl": {"higher_is_better": false, "coefficient": 0.3},
-        "wikitext2_ppl": {"higher_is_better": false, "coefficient": 1.0},
-        "c4_ppl": {"higher_is_better": false, "coefficient": 0.5},
-        "slimpajama_ppl": {"higher_is_better": false, "coefficient": 0.5},
-        "compression_ratio_percent": {"higher_is_better": false, "coefficient": -0.2}
+        "method_rank_score": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Baseline-anchored indicator for whether a compressed method beats the fixed SVD-LLM checkpoint at the same evaluation slice."
+        },
+        "local_wikitext2_ppl_ratio": {
+          "higher_is_better": false,
+          "coefficient": 0.8,
+          "description": "Compressed-model perplexity divided by the uncompressed source-model perplexity on the local WikiText-2 slice."
+        },
+        "local_wikitext2_ppl": {
+          "higher_is_better": false,
+          "coefficient": 0.3,
+          "description": "Raw local WikiText-2 perplexity for the compressed checkpoint."
+        },
+        "local_wikitext2_nll": {
+          "higher_is_better": false,
+          "coefficient": 0.25,
+          "description": "Mean next-token negative log-likelihood on the local WikiText-2 slice."
+        },
+        "local_wikitext2_p95_batch_nll": {
+          "higher_is_better": false,
+          "coefficient": 0.2,
+          "description": "Ninety-fifth percentile batch negative log-likelihood, included to catch methods that optimize only average loss."
+        },
+        "param_count_M": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Actual parameter count in millions computed from the submitted checkpoint."
+        },
+        "wikitext2_ppl": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Paper-scale WikiText-2 perplexity reported for context in the original experiment."
+        },
+        "c4_ppl": {
+          "higher_is_better": false,
+          "coefficient": 0.5,
+          "description": "Paper-scale C4 perplexity reported for context in the original experiment."
+        },
+        "slimpajama_ppl": {
+          "higher_is_better": false,
+          "coefficient": 0.5,
+          "description": "Paper-scale SlimPajama perplexity reported for context in the original experiment."
+        },
+        "compression_ratio_percent": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Actual compression percentage computed from checkpoint parameter counts relative to the source checkpoint."
+        },
+        "compression_budget_error_percent": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Absolute deviation from the 10% compression budget, computed from actual checkpoint parameter counts."
+        }
       },
       "results": {
         "svd_llm": {
@@ -37,13 +85,41 @@
       "weight": 0.35,
       "primary_metric": "method_rank_score",
       "metrics": {
-        "method_rank_score": {"higher_is_better": true, "coefficient": 1.0},
-        "local_wikitext2_ppl_ratio": {"higher_is_better": false, "coefficient": 0.8},
-        "local_wikitext2_ppl": {"higher_is_better": false, "coefficient": 0.3},
-        "wikitext2_ppl": {"higher_is_better": false, "coefficient": 1.0},
-        "c4_ppl": {"higher_is_better": false, "coefficient": 0.5},
-        "slimpajama_ppl": {"higher_is_better": false, "coefficient": 0.5},
-        "compression_ratio_percent": {"higher_is_better": false, "coefficient": -0.2}
+        "method_rank_score": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Relative ranking of same-budget compressed methods for the paper-scale 20% stress setting."
+        },
+        "local_wikitext2_ppl_ratio": {
+          "higher_is_better": false,
+          "coefficient": 0.8,
+          "description": "Local compressed/source perplexity ratio when this stress setting is run locally."
+        },
+        "local_wikitext2_ppl": {
+          "higher_is_better": false,
+          "coefficient": 0.3,
+          "description": "Raw local WikiText-2 perplexity when this stress setting is run locally."
+        },
+        "wikitext2_ppl": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Paper-scale WikiText-2 perplexity for the 20% compression setting."
+        },
+        "c4_ppl": {
+          "higher_is_better": false,
+          "coefficient": 0.5,
+          "description": "Paper-scale C4 perplexity for the 20% compression setting."
+        },
+        "slimpajama_ppl": {
+          "higher_is_better": false,
+          "coefficient": 0.5,
+          "description": "Paper-scale SlimPajama perplexity for the 20% compression setting."
+        },
+        "compression_ratio_percent": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Compression percentage for the 20% stress setting."
+        }
       },
       "results": {
         "svd_llm": {
@@ -69,13 +145,41 @@
       "weight": 0.3,
       "primary_metric": "avg_accuracy",
       "metrics": {
-        "arc_challenge_accuracy": {"higher_is_better": true, "coefficient": 0.4},
-        "boolq_accuracy": {"higher_is_better": true, "coefficient": 0.4},
-        "winogrande_accuracy": {"higher_is_better": true, "coefficient": 0.4},
-        "gsm8k_strict_match": {"higher_is_better": true, "coefficient": 0.4},
-        "mmlu_accuracy": {"higher_is_better": true, "coefficient": 0.4},
-        "avg_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "compression_ratio_percent": {"higher_is_better": false, "coefficient": -0.2}
+        "arc_challenge_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "ARC-Challenge accuracy for compressed models in the paper-scale downstream evaluation."
+        },
+        "boolq_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "BoolQ accuracy for compressed models in the paper-scale downstream evaluation."
+        },
+        "winogrande_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "WinoGrande accuracy for compressed models in the paper-scale downstream evaluation."
+        },
+        "gsm8k_strict_match": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "GSM8K strict-match accuracy for compressed models in the paper-scale downstream evaluation."
+        },
+        "mmlu_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "MMLU accuracy for compressed models in the paper-scale downstream evaluation."
+        },
+        "avg_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Average downstream accuracy across the paper's reported tasks."
+        },
+        "compression_ratio_percent": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Compression percentage for the downstream comparison."
+        }
       },
       "results": {
         "original": {
