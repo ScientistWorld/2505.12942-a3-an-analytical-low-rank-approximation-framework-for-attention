@@ -7,6 +7,7 @@
 - Implemented a compact MHA-NoPE decoder language model, A3 compression, and an activation-aware SVD-LLM baseline.
 - Implemented method-independent evaluation that reads checkpoints and writes `scoring/scores.json`.
 - Implemented the paper-comparison SVD-LLM baseline as activation-aware low-rank approximation of individual linear layers.
+- Continuing-agent audit confirmed that the method code implements A3's component-aware QK, OV, and MLP computations rather than a surrogate. A CPU test job is queued to regenerate the current score format from saved checkpoints inside the container, because local Python lacks `torch`.
 
 ## Results
 
