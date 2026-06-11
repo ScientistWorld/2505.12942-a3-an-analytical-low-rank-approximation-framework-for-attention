@@ -20,12 +20,14 @@
 - Continuation audit found the implementation is paper-identifiable and `eval/` is method-independent, but the current saved checkpoints are stale and do not yet include `svd_llm.pt`; the next job must regenerate results before any `core_claim` milestone.
 - Job `956f3817-151` completed the corrected 10% A3-vs-SVD-LLM comparison. It remains a negative result: SVD-LLM test PPL was 10.184 at 9.287% compression, while A3 test PPL was 10.423 at 9.165% compression.
 - I added the paper's 20% LLaMA-3.1-8B pretraining reference numbers and configured the next run for a matched local 20% stress setting, where the paper reports a much larger A3 advantage.
+- Job `78a56670-d9c` completed the 20% matched-compression run and passed validation. It remains a negative result: SVD-LLM test PPL was 5.901 at 19.551% compression, while A3 test PPL was 7.070 at the same compression.
+- I configured the next run for a paper-supported mixed-rank A3 allocation at the same total compression budget: lower QK/OV ranks (`20`) with a higher MLP rank (`448`). This preserves the 20% constraint while testing whether the local failure is driven by over-compressing the MLP selector rather than A3's attention approximations.
 
 ## Remaining
 
-- Run the corrected method at the paper's 20% compression budget (`qk_rank=26`, `vo_rank=26`, `mlp_rank=400`) against the actual SVD-LLM baseline (`attn_rank=52`, `mlp_rank=80`).
-- Inspect whether A3 improves over the same-budget SVD-LLM baseline on WikiText-2 test perplexity.
-- If A3 still underperforms, continue iterating on calibration size/rank budget while preserving the paper's analytical compression procedure.
+- Run the mixed-rank A3 configuration (`qk_rank=20`, `vo_rank=20`, `mlp_rank=448`) against the same actual SVD-LLM baseline (`attn_rank=52`, `mlp_rank=80`) at the matched 20% compression budget.
+- Inspect whether the mixed-rank A3 allocation improves over the same-budget SVD-LLM baseline on WikiText-2 test perplexity.
+- If A3 still underperforms, inspect the MLP CUR weighting and calibration statistics while preserving the paper's analytical compression procedure.
 
 ## Issues
 
@@ -33,6 +35,7 @@
 - The initial baseline was too strong and not paper-faithful: it directly approximated fused QK/OV components with plain SVD, while the paper's reported baseline is SVD-LLM, which applies activation-aware low-rank approximation to individual linear layers.
 - A login-node smoke test could not run because the host Python lacks `torch`; package installation is intentionally handled by `environment/setup.sh` inside the compute container.
 - The corrected 10% local setting did not support the paper's core claim. This appears to be a scale/budget issue rather than an execution failure, since the source model is tiny and SVD-LLM remains very close to the original model at 10% compression.
+- The corrected 20% uniform local setting also did not support the paper's core claim. The gap is concentrated enough to motivate testing A3's paper-described mixed-rank allocation under the same total compression constraint before changing implementation details.
 - Full paper-scale reproduction is infeasible within the 30 GPU-hour budget because the paper reports 7B-70B LLM compression and notes roughly 1200 GPU-hours for A3 experiments.
 - The reproduction therefore uses a scaled WikiText-2 byte-level Transformer while preserving the post-training A3 computation.
 

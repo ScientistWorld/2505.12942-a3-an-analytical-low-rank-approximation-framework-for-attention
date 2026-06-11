@@ -33,5 +33,10 @@
 - The corrected 10% comparison did not reach `core_claim`: SVD-LLM achieved 10.184 WikiText-2 test PPL and A3 achieved 10.423 at comparable compression.
 - Added the paper's 20% pretraining reference experiment and configured the next job for a matched local 20% compression stress test.
 
+### [2026-06-11 05:34] - method_runs
+- Job `78a56670-d9c` successfully completed the matched 20% compression stress test and passed `validate.py --compare`.
+- The uniform-rank 20% comparison still did not reach `core_claim`: SVD-LLM achieved 5.901 WikiText-2 test PPL and A3 achieved 7.070 at the same 19.551% compression.
+- Configured the next job for a mixed-rank A3 allocation at the same total compression, shifting more compression into QK/OV and less into the MLP selector while keeping the paper's analytical procedure.
+
 ## Stop Justification
-- Not stopped. Current highest validated milestone remains `method_runs`; next job tests whether corrected A3 beats SVD-LLM at the paper's 20% compression point.
+- Not stopped. Current highest validated milestone remains `method_runs`; next job tests whether mixed-rank A3 beats SVD-LLM at the paper's 20% compression point.

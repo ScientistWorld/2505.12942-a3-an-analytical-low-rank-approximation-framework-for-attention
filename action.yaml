@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Corrected 10% run was negative: A3 PPL 10.423 vs SVD-LLM 10.184. Run the paper's 20% compression point with matched local budgets, longer source training, and larger calibration; core_claim requires A3 test PPL below SVD-LLM at comparable compression."
+notes: "Uniform 20% run was negative: A3 PPL 7.070 vs SVD-LLM 5.901 at 19.551% compression. Submit a mixed-rank A3 run with qk/vo rank 20 and MLP rank 448 while keeping the same total compression and SVD-LLM baseline."
