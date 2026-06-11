@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Submit the matched A3/SVD-LLM comparison after correcting the scaled source model to use the paper's ReLU two-layer MLP setting."
+notes: "Submit the paper 10% target run: validation-selected A3 rank grid versus matched SVD-LLM at the corrected ReLU source-model setting."

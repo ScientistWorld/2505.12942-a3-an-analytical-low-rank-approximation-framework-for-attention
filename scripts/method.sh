@@ -12,11 +12,11 @@ cmd=(python -m method.run_reproduction \
   --seq-len "${A3_SEQ_LEN:-128}" \
   --calib-batches "${A3_CALIB_BATCHES:-16}" \
   --eval-batches "${A3_EVAL_BATCHES:-80}" \
-  --qk-rank "${A3_QK_RANK:-20}" \
-  --vo-rank "${A3_VO_RANK:-20}" \
-  --mlp-rank "${A3_MLP_RANK:-486}" \
+  --qk-rank "${A3_QK_RANK:-24}" \
+  --vo-rank "${A3_VO_RANK:-24}" \
+  --mlp-rank "${A3_MLP_RANK:-494}" \
   --svdllm-attn-rank "${SVDLLM_ATTN_RANK:-64}" \
-  --svdllm-mlp-rank "${SVDLLM_MLP_RANK:-78}")
+  --svdllm-mlp-rank "${SVDLLM_MLP_RANK:-86}")
 
 if [[ -n "${A3_GRID:-}" ]]; then
   cmd+=(--a3-grid "${A3_GRID}")

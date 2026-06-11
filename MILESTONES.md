@@ -58,5 +58,10 @@
 - The validation-selected A3 run still did not reach `core_claim`: SVD-LLM achieved 5.847 WikiText-2 test PPL and A3 achieved 5.852 at identical compression.
 - Found and fixed a method-faithfulness issue in the scaled model: the source MLP now defaults to ReLU, matching the paper's two-layer MLP derivation, instead of GELU.
 
+### [2026-06-11 07:00] - method_runs
+- Job `afb02442-bf3` completed successfully and passed validation with the ReLU source model.
+- The result still did not reach `core_claim`: SVD-LLM achieved 6.020 WikiText-2 test PPL and A3 achieved 6.064 at identical 14.908% compression.
+- Reconfigured the active experiment to the paper's 10% pretraining target with a matched A3 rank grid and SVD-LLM budget, because the paper notes CUR is most reliable at small compression ratios.
+
 ## Stop Justification
-- Not stopped. Current highest validated milestone remains `method_runs`; next job tests whether validation-selected mixed-rank A3 beats SVD-LLM with the corrected ReLU source model.
+- Not stopped. Current highest validated milestone remains `method_runs`; next job tests whether validation-selected mixed-rank A3 beats SVD-LLM at the paper's 10% compression target with the corrected ReLU source model.
