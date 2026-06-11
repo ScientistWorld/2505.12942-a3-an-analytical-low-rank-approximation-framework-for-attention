@@ -3,11 +3,11 @@
     "paper_llama31_8b_20pct_pretraining": {
       "results": {
         "svd_llm": {
-          "wikitext2_ppl": 5.901261748407493,
+          "wikitext2_ppl": 5.90126179237532,
           "compression_ratio_percent": 19.550939361539633
         },
         "a3": {
-          "wikitext2_ppl": 6.169728972346813,
+          "wikitext2_ppl": 73.00253030351016,
           "compression_ratio_percent": 19.550939361539633
         }
       }
