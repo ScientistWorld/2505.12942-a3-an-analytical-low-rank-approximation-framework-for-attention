@@ -3,7 +3,7 @@
     "paper_llama31_8b_10pct_pretraining": {
       "results": {
         "a3": {
-          "method_rank_score": 2,
+          "method_rank_score": 1.0071643996318047,
           "local_wikitext2_ppl_ratio": 1.0172264744291304,
           "local_wikitext2_ppl": 6.00771812206563,
           "local_wikitext2_nll": 1.7930449962615966,
@@ -13,7 +13,7 @@
           "compression_budget_error_percent": 0.01985642278905253
         },
         "structured_svd": {
-          "method_rank_score": 1,
+          "method_rank_score": 0.5587452187756261,
           "local_wikitext2_ppl_ratio": 1.8335983145466594,
           "local_wikitext2_ppl": 10.829193006476771,
           "local_wikitext2_nll": 2.3822455435991285,
@@ -23,7 +23,7 @@
           "compression_budget_error_percent": 0.8354971742783022
         },
         "svd_llm": {
-          "method_rank_score": 1,
+          "method_rank_score": 1.0,
           "local_wikitext2_ppl_ratio": 1.0245142914079926,
           "local_wikitext2_ppl": 6.050759815567344,
           "local_wikitext2_nll": 1.800183853507042,
