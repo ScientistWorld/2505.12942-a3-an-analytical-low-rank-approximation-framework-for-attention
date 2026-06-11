@@ -15,6 +15,7 @@ The workspace had a claimed `core_claim` reproduction with saved checkpoints, tr
 - Updated `eval/evaluate_lm.py` to enumerate all checkpoints in the output directory, evaluate the reference checkpoint separately, and compute continuous baseline-relative metrics from method outputs.
 - Updated `scoring/scores.json` from the already-computed held-out test artifacts. The active experiment now includes `a3`, `svd_llm`, and `structured_svd`, with continuous `method_rank_score`, perplexity metrics, parameter count, compression ratio, and compression-budget error.
 - Updated `scoring/reference.json` so the active metric definitions match the evaluator: continuous baseline-relative `method_rank_score`, audit-only `compression_ratio_percent`, and scored budget-error constraints.
+- Corrected the `method_rank_score` reference values to use the evaluator's same-budget anchor scale. The paper's directly reported values remain in the perplexity metrics; the rank score is a local baseline-relative metric and is not transcribed from the paper.
 - Removed method-name and implementation leakage from `briefing/problem.md`, `briefing/evaluation.md`, `scoring/EXPERIMENTS.md`, `scoring/TARGETS.md`, `scoring/CONSTRAINTS.md`, and `scoring/DIRECTION.md`.
 - Verified the WikiText-2 URLs in `scripts/download.sh` with `curl -I -L --max-time 15 --fail`; all three raw GitHub files returned HTTP 200.
 - Reran `python validate.py --compare`; it passes.

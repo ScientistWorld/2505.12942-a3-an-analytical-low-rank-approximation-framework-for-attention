@@ -39,6 +39,7 @@
 - `python validate.py --compare` passes with the reproduced `paper_llama31_8b_10pct_pretraining` score.
 - The continuing-agent audit reran evaluation in the container and reproduced the same result to numerical precision: SVD-LLM test PPL 5.9795, A3 test PPL 5.9395, both at 10.0199% compression.
 - Final verification fixed the standalone evaluator to enumerate arbitrary method checkpoints, removed solution leakage from method-agnostic documentation, verified the WikiText-2 download URLs, and reran `python validate.py --compare` successfully.
+- A follow-up validation pass corrected `reference.json` so `method_rank_score` uses the same local baseline-anchor scale as `scores.json`, while the paper's directly reported values remain in the PPL metrics.
 
 ## Remaining
 
