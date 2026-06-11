@@ -23,3 +23,9 @@
 - Final verification kept the milestone at `core_claim`.
 - Fixed the standalone evaluator to enumerate arbitrary method checkpoints and score continuous baseline-relative quality instead of saturated method labels.
 - Cleaned method leakage from method-agnostic documentation and reran `python validate.py --compare` successfully.
+
+### [2026-06-11 06:30] - core_claim
+- Packaging audit kept the milestone at `core_claim`.
+- Rewired `scripts/evaluate.sh` to use the held-out test evaluator and write canonical `scoring/scores.json`.
+- Removed an unscored stress setting from target documentation and removed tracked generated trajectory logs.
+- Submitted a CPU verification job to rerun evaluation through the fixed public path.

@@ -1,6 +1,6 @@
-# This iteration is complete. Do NOT submit more jobs.
-action: done
+# CPU-only packaging verification: rerun public evaluation path and validation.
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim
-notes: "Final verification passed: evaluator is reusable, scoring is continuous, docs are method-agnostic, and validate.py --compare passes."
+notes: "Verify fixed scripts/evaluate.sh and scripts/run.sh regenerate canonical scoring/scores.json from saved checkpoints and pass validate.py --compare."

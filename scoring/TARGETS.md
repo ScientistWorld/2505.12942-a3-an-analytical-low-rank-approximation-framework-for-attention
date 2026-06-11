@@ -10,7 +10,3 @@ Tests whether a post-training compressed language model preserves held-out WikiT
 - **How to run**: `scripts/reproduce.sh`, or `scripts/evaluate.sh <checkpoint_dir>` after compatible checkpoints exist
 
 Local scaled runs report normalized and raw local perplexity because the compact source model's absolute PPL is not comparable to the paper-scale absolute PPL. The rank score is the paper-comparable core-claim indicator: a method earns a value above 1 only when its measured held-out PPL is lower than the fixed baseline at the same budget. Constraint metrics must still be reported so same-budget comparisons remain visible.
-
-## Stress: paper_llama31_8b_20pct_pretraining
-
-The 20% reference experiment remains a stress target for later work. Earlier local runs at 15-20% did not support the core claim, so this setting should be treated as a harder extension rather than the minimum success criterion.

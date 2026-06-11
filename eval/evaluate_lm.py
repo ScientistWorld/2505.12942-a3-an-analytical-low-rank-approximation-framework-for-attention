@@ -105,8 +105,13 @@ def main() -> None:
         )
         for name in method_names
     }
-    anchor_name = BASELINE_CHECKPOINT if BASELINE_CHECKPOINT in raw_results else REFERENCE_CHECKPOINT
-    anchor_ppl = raw_results[anchor_name]["test_ppl"] if anchor_name in raw_results else original["test_ppl"]
+    if BASELINE_CHECKPOINT not in raw_results:
+        raise FileNotFoundError(
+            f"Missing required baseline checkpoint {BASELINE_CHECKPOINT!r}; "
+            "method_rank_score is anchored to this fixed same-budget baseline."
+        )
+    anchor_name = BASELINE_CHECKPOINT
+    anchor_ppl = raw_results[anchor_name]["test_ppl"]
 
     scores = {
         "experiments": {
