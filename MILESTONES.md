@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -63,5 +63,10 @@
 - The result still did not reach `core_claim`: SVD-LLM achieved 6.020 WikiText-2 test PPL and A3 achieved 6.064 at identical 14.908% compression.
 - Reconfigured the active experiment to the paper's 10% pretraining target with a matched A3 rank grid and SVD-LLM budget, because the paper notes CUR is most reliable at small compression ratios.
 
+### [2026-06-11 07:25] - core_claim
+- Job `44861ad5-bbb` completed successfully and passed `validate.py --compare`.
+- Reproduced the central A3 claim on the scaled 10% WikiText-2 setting: A3 achieved 5.939 WikiText-2 test PPL versus SVD-LLM at 5.980.
+- Both methods reported the same 10.020% compression ratio, satisfying the compression-budget constraint.
+
 ## Stop Justification
-- Not stopped. Current highest validated milestone remains `method_runs`; next job tests whether validation-selected mixed-rank A3 beats SVD-LLM at the paper's 10% compression target with the corrected ReLU source model.
+- Stopping at `core_claim`: the scaled environment now demonstrates A3 outperforming the SVD-LLM baseline on the active paper-aligned 10% target with matched compression.

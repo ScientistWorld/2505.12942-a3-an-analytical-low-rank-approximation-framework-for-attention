@@ -1,5 +1,3 @@
-action: submit
-gpus: 1
-test: true
-milestone: method_runs
-notes: "Submit the paper 10% target run: validation-selected A3 rank grid versus matched SVD-LLM at the corrected ReLU source-model setting."
+action: done
+milestone: core_claim
+notes: "Core claim reproduced on the scaled 10% WikiText-2 setting: A3 PPL 5.939 vs SVD-LLM 5.980 at matched 10.020% compression. Workspace validates with python validate.py --compare."

@@ -32,12 +32,13 @@
 - I found a scaled-model mismatch with the paper's MLP derivation: the reproduction source model used GELU, while the paper's two-layer MLP objective is derived for a ReLU nonlinearity. I changed the compact Transformer to default to a ReLU MLP so the A3 MLP CUR selection is evaluated in the setting described by the paper.
 - Job `afb02442-bf3` completed and validated under the ReLU source model, but still did not reach `core_claim`: SVD-LLM test PPL was 6.020 and A3 test PPL was 6.064 at the same 14.908% compression.
 - Based on the paper's limitation discussion that CUR-based components degrade faster at larger compression ratios, I reconfigured the active target to the paper's 10% pretraining experiment. The next run uses a matched 10% A3 rank-allocation grid and SVD-LLM budget instead of the local 15% stress point.
+- Job `44861ad5-bbb` reached `core_claim` on the active 10% target. A3 achieved WikiText-2 test PPL 5.939 at 10.020% compression, while the matched SVD-LLM baseline achieved 5.980 at the same 10.020% compression.
+- `python validate.py --compare` passes with the reproduced `paper_llama31_8b_10pct_pretraining` score.
 
 ## Remaining
 
-- Rerun the equal-budget A3 rank-allocation grid at the paper's 10% compression target with the corrected ReLU source model against the same-budget SVD-LLM baseline (`attn_rank=64`, `mlp_rank=86`).
-- Inspect whether validation-selected A3 improves over SVD-LLM on WikiText-2 test perplexity while both report comparable compression.
-- If A3 still underperforms, inspect QK/OV reconstruction diagnostics while preserving the paper's analytical compression procedure.
+- Higher milestones would require expanding beyond the active 10% WikiText-2 target, for example adding C4/SlimPajama-style held-out text or downstream tasks.
+- The 15-20% local stress settings remain negative and are documented as limitations rather than claimed reproductions.
 
 ## Issues
 
