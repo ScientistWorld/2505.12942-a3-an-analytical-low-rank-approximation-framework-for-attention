@@ -8,7 +8,7 @@
         "method_rank_score": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Baseline-anchored indicator for whether a compressed method beats the fixed SVD-LLM checkpoint at the same evaluation slice."
+          "description": "Baseline-relative language-modeling quality score. Local split scores use fixed SVD-LLM perplexity divided by method perplexity on the same slice, so values above 1 beat the baseline."
         },
         "local_wikitext2_ppl_ratio": {
           "higher_is_better": false,
@@ -69,6 +69,9 @@
           "c4_ppl": 19.37,
           "slimpajama_ppl": 15.14,
           "compression_ratio_percent": 10.0
+        },
+        "structured_svd": {
+          "type": "baseline"
         },
         "a3": {
           "type": "proposed",

@@ -92,7 +92,7 @@ def enumerate_methods(checkpoint_dir: Path) -> list[str]:
     return method_names
 
 
-def baseline_relative_rank(raw_results: dict[str, dict[str, float]]) -> dict[str, int]:
+def baseline_relative_rank(raw_results: dict[str, dict[str, float]]) -> dict[str, float]:
     if BASELINE_CHECKPOINT not in raw_results:
         raise FileNotFoundError(
             f"Missing required baseline checkpoint {BASELINE_CHECKPOINT!r}; "
@@ -100,7 +100,7 @@ def baseline_relative_rank(raw_results: dict[str, dict[str, float]]) -> dict[str
         )
     baseline_ppl = raw_results[BASELINE_CHECKPOINT]["ppl"]
     return {
-        name: 2 if name != BASELINE_CHECKPOINT and raw["ppl"] < baseline_ppl else 1
+        name: baseline_ppl / raw["ppl"]
         for name, raw in raw_results.items()
     }
 

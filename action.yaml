@@ -3,4 +3,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Run evaluate_train.sh and evaluate_test.sh against checkpoints/a3_tiny; populate split scores for the final method."
+notes: "Rerun split evaluation after changing primary score to baseline-relative PPL and registering structured_svd baseline."
