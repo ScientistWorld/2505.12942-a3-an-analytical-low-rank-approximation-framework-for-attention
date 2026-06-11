@@ -1,6 +1,3 @@
-# CPU-only packaging verification: rerun public evaluation path and validation.
-action: submit
-gpus: 0
-test: true
+action: done
 milestone: core_claim
-notes: "Verify fixed scripts/evaluate.sh and scripts/run.sh regenerate canonical scoring/scores.json from saved checkpoints and pass validate.py --compare."
+notes: "Final verification passed; packaging and scoring are ready for gym use at core_claim."

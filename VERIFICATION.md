@@ -2,27 +2,25 @@
 
 ## Initial Assessment
 
-The workspace had a claimed `core_claim` reproduction with saved checkpoints, train/test evaluation artifacts, and a passing validator. The implementation is identifiable as the paper's post-training compression method, and the reproduced held-out result supports the core claim on the scaled 10% WikiText-2 setting: the paper method has slightly lower perplexity than the matched SVD-LLM baseline at the same compression budget.
+The workspace started this final check at `core_claim`, with saved checkpoints, train/test score files, and a previously passing validator. The claimed milestone is justified: the implementation is identifiable as the paper's post-training compression method, and the active 10% WikiText-2 reproduction shows the proposed method slightly outperforming the matched SVD-LLM baseline at the same compression budget.
 
 ## Issues Found
 
-- Critical: the standalone evaluator used by `scripts/evaluate.sh` hardcoded the previous paper-method and baseline names, and its primary `method_rank_score` was a saturated label rather than a continuous scientific metric. This would make future agents hard to score fairly.
-- Minor: several method-agnostic documents included paper-method names or implementation details that would leak solution information to from-scratch agents.
-- Minor: `compression_ratio_percent` had a positive scoring coefficient, which could reward higher compression even when the target budget is supposed to be held fixed. The separate budget-error constraint is the appropriate scored control.
+- Minor: `scripts/reproduce.sh` regenerated only the canonical public score, leaving the train/test score files dependent on previously saved artifacts.
+- Minor: `scoring/TARGETS.md` described the reported compression ratio but did not explicitly name the scored budget-error constraint.
+- Cosmetic: generated Python `__pycache__` directories were present under project source folders.
 
 ## Fixes Applied
 
-- Updated `eval/evaluate_lm.py` to enumerate all checkpoints in the output directory, evaluate the reference checkpoint separately, and compute continuous baseline-relative metrics from method outputs.
-- Updated `scoring/scores.json` from the already-computed held-out test artifacts. The active experiment now includes `a3`, `svd_llm`, and `structured_svd`, with continuous `method_rank_score`, perplexity metrics, parameter count, compression ratio, and compression-budget error.
-- Updated `scoring/reference.json` so the active metric definitions match the evaluator: continuous baseline-relative `method_rank_score`, audit-only `compression_ratio_percent`, and scored budget-error constraints.
-- Corrected the `method_rank_score` reference values to use the evaluator's same-budget anchor scale. The paper's directly reported values remain in the perplexity metrics; the rank score is a local baseline-relative metric and is not transcribed from the paper.
-- Removed method-name and implementation leakage from `briefing/problem.md`, `briefing/evaluation.md`, `scoring/EXPERIMENTS.md`, `scoring/TARGETS.md`, `scoring/CONSTRAINTS.md`, and `scoring/DIRECTION.md`.
-- Verified the WikiText-2 URLs in `scripts/download.sh` with `curl -I -L --max-time 15 --fail`; all three raw GitHub files returned HTTP 200.
-- Reran `python validate.py --compare`; it passes.
+- Updated `scripts/reproduce.sh` to run `evaluate_train.sh`, `evaluate_test.sh`, canonical `evaluate.sh`, and `python validate.py --compare` after method execution.
+- Clarified the target documentation so the active constraint metrics match `reference.json` and `scores.json`.
+- Removed generated Python cache directories from project folders.
+- Verified `scripts/download.sh` URLs with `curl -I -L --max-time 15`; train, valid, and test WikiText-2 files all returned HTTP 200.
+- Ran `bash -n` over the shell scripts and `python validate.py --compare`; both checks passed.
 
 ## Final Judgment
 
-The workspace is ready to serve as a research gym. Improve-mode agents can compare against the saved method and baselines, while from-scratch agents can use the method-agnostic problem, data, and evaluator without seeing the paper implementation. The main limitation is scale: the reproduction uses a compact WikiText-2 language model instead of the paper's 7B-70B LLM setting, but the active scored result preserves the method, baseline, compression constraint, and evaluation pattern.
+The workspace is ready to serve as a research gym. Improve-mode agents can compare against the saved method and baselines, while from-scratch agents can use the method-agnostic problem statement, data loaders, and evaluator without importing from `method/`. The main limitation is scale: the reproduction uses a compact WikiText-2 language model instead of the paper-scale LLaMA/MPT setting, but it preserves the post-training compression procedure, same-budget constraint, and baseline-relative evaluation.
 
 - Milestone: core_claim
 - Ready for gym use: yes

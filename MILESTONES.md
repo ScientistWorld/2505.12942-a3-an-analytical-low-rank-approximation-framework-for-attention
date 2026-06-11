@@ -29,3 +29,9 @@
 - Rewired `scripts/evaluate.sh` to use the held-out test evaluator and write canonical `scoring/scores.json`.
 - Removed an unscored stress setting from target documentation and removed tracked generated trajectory logs.
 - Submitted a CPU verification job to rerun evaluation through the fixed public path.
+
+### [2026-06-11 06:33] - core_claim
+- Final verification kept the milestone at `core_claim`.
+- Confirmed the active public evaluator and scoring files pass `python validate.py --compare`.
+- Verified all WikiText-2 URLs in `scripts/download.sh` return HTTP 200.
+- Updated `scripts/reproduce.sh` to regenerate train, test, canonical scores, and validation end-to-end.

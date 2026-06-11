@@ -7,7 +7,7 @@
 - Implemented a compact MHA-NoPE decoder language model, A3 compression, and an activation-aware SVD-LLM baseline.
 - Implemented method-independent evaluation that reads checkpoints and writes `scoring/scores.json`.
 - Implemented the paper-comparison SVD-LLM baseline as activation-aware low-rank approximation of individual linear layers.
-- Continuing-agent audit confirmed that the method code implements A3's component-aware QK, OV, and MLP computations rather than a surrogate. A CPU test job is queued to regenerate the current score format from saved checkpoints inside the container, because local Python lacks `torch`.
+- Continuing-agent audit confirmed that the method code implements A3's component-aware QK, OV, and MLP computations rather than a surrogate.
 - CPU audit job `176c87fd-c09` completed successfully. It reran the current evaluator from `checkpoints/a3_tiny`, rewrote `scoring/scores.json`, and passed `python validate.py --compare` inside the container.
 
 ## Results
@@ -41,6 +41,7 @@
 - Final verification fixed the standalone evaluator to enumerate arbitrary method checkpoints, removed solution leakage from method-agnostic documentation, verified the WikiText-2 download URLs, and reran `python validate.py --compare` successfully.
 - A follow-up validation pass corrected `reference.json` so `method_rank_score` uses the same local baseline-anchor scale as `scores.json`, while the paper's directly reported values remain in the PPL metrics.
 - Packaging audit found that the public `scripts/evaluate.sh` path had drifted from the train/test evaluators. I rewired it to call the held-out test evaluator, made `scripts/run.sh` regenerate canonical `scoring/scores.json` and run `validate.py --compare`, removed an unscored stress target from scoring docs, and removed tracked generated trajectory logs from git.
+- Final verification kept the milestone at `core_claim`, confirmed the public WikiText-2 URLs return HTTP 200, removed generated Python cache directories, and made `scripts/reproduce.sh` regenerate train, test, canonical scores, and validation in one end-to-end flow.
 
 ## Remaining
 
@@ -60,7 +61,7 @@
 - Even after the ReLU correction, the 15% local setting remained too tight for A3 to beat the tuned SVD-LLM baseline. The paper itself highlights small compression ratios as the reliable CUR regime, so the next run targets the 10% reference setting.
 - Full paper-scale reproduction is infeasible within the 10 GPU-hour budget because the paper reports 7B-70B LLM compression and notes roughly 1200 GPU-hours for A3 experiments.
 - The reproduction therefore uses a scaled WikiText-2 byte-level Transformer while preserving the post-training A3 computation.
-- The current verification job is CPU-only and only reruns evaluation from saved checkpoints; it does not change the reproduced method or claim a higher milestone.
+- Final verification was CPU-only and only checked packaging, documentation, and evaluator consistency; it did not change the reproduced method or claim a higher milestone.
 
 ## Deviations from Paper
 
