@@ -1,0 +1,250 @@
+{
+  "experiments": {
+    "paper_llama31_8b_10pct_pretraining": {
+      "results": {
+        "a3": {
+          "method_rank_score": 1.1813976116725606,
+          "local_wikitext2_ppl_ratio": 1.058810612216481,
+          "local_wikitext2_ppl": 3.1961133735439433,
+          "local_wikitext2_nll": 1.1619355008493062,
+          "local_wikitext2_p95_batch_nll": 1.2583783864974976
+        },
+        "structured_svd": {
+          "method_rank_score": 1.1376708754952982,
+          "local_wikitext2_ppl_ratio": 1.0995063294922873,
+          "local_wikitext2_ppl": 3.318956991401992,
+          "local_wikitext2_nll": 1.1996505743537853,
+          "local_wikitext2_p95_batch_nll": 1.2936357259750366
+        },
+        "svd_llm": {
+          "method_rank_score": 1.0,
+          "local_wikitext2_ppl_ratio": 1.2508763284861124,
+          "local_wikitext2_ppl": 3.775880706139545,
+          "local_wikitext2_nll": 1.3286336551304736,
+          "local_wikitext2_p95_batch_nll": 1.4297144412994385
+        }
+      }
+    },
+    "paper_llama31_8b_20pct_pretraining": {
+      "results": {
+        "a3": {
+          "method_rank_score": 1.0390184892394394,
+          "local_wikitext2_ppl_ratio": 1.3910347471241975,
+          "local_wikitext2_ppl": 4.1989612750868135,
+          "local_wikitext2_nll": 1.4348371792462915,
+          "local_wikitext2_p95_batch_nll": 1.537611484527588
+        },
+        "structured_svd": {
+          "method_rank_score": 0.8335181374365174,
+          "local_wikitext2_ppl_ratio": 1.7339884479078023,
+          "local_wikitext2_ppl": 5.2341973191289926,
+          "local_wikitext2_nll": 1.6552135028870276,
+          "local_wikitext2_p95_batch_nll": 1.7572280168533325
+        },
+        "svd_llm": {
+          "method_rank_score": 1.0,
+          "local_wikitext2_ppl_ratio": 1.445310821436549,
+          "local_wikitext2_ppl": 4.362798400415611,
+          "local_wikitext2_nll": 1.473113686430688,
+          "local_wikitext2_p95_batch_nll": 1.5700150728225708
+        }
+      }
+    }
+  },
+  "_slice": {
+    "name": "test",
+    "text": "eval/test/assets/wikitext2_test.txt",
+    "seq_len": 128,
+    "batch_size": 32,
+    "n_batches": 306,
+    "n_tokens": 1253376,
+    "checkpoint_root": "checkpoints",
+    "manifest_sha256": {
+      "source.pt": "7b0787a4ab629f7c36a97d5deef9954dbbba57702f48ac0ebe4c7b9a9b3f5948",
+      "anchor_svd_llm_cr10.pt": "1f28d7c8bab8429ac1883666ea05d8ee6f7f4306875b7e7f5230802102fc5961",
+      "anchor_svd_llm_cr20.pt": "94f82859dc2bf31a0338144c6ac3323d40a2ffc8f237358f69285e78af01487c",
+      "wikitext2_test.txt": "d790b833ef8cf03a90db7bf1271b7520b83c45ce07ba3c1a9699df81e239eca0"
+    }
+  },
+  "_frozen": {
+    "source_ppl": 3.018588344948016,
+    "source_nll": 1.1047892866570965,
+    "source_params": 838016,
+    "paper_llama31_8b_10pct_pretraining": {
+      "anchor_ppl": 3.775880706139545,
+      "anchor_params": 754048,
+      "max_params": 754214
+    },
+    "paper_llama31_8b_20pct_pretraining": {
+      "anchor_ppl": 4.362798400415611,
+      "anchor_params": 670080,
+      "max_params": 670412
+    }
+  },
+  "_audit": {
+    "paper_llama31_8b_10pct_pretraining": {
+      "a3": {
+        "param_count": 754048,
+        "compression_ratio_percent": 10.019856422789065,
+        "layer_dims_qk_vo_mlp": [
+          [
+            22,
+            22,
+            510
+          ],
+          [
+            22,
+            22,
+            510
+          ],
+          [
+            22,
+            22,
+            510
+          ],
+          [
+            22,
+            22,
+            510
+          ]
+        ]
+      },
+      "structured_svd": {
+        "param_count": 754048,
+        "compression_ratio_percent": 10.019856422789065,
+        "layer_dims_qk_vo_mlp": [
+          [
+            22,
+            22,
+            510
+          ],
+          [
+            22,
+            22,
+            510
+          ],
+          [
+            22,
+            22,
+            510
+          ],
+          [
+            22,
+            22,
+            510
+          ]
+        ]
+      },
+      "svd_llm": {
+        "param_count": 754048,
+        "compression_ratio_percent": 10.019856422789065,
+        "layer_dims_qk_vo_mlp": [
+          [
+            32,
+            32,
+            512
+          ],
+          [
+            32,
+            32,
+            512
+          ],
+          [
+            32,
+            32,
+            512
+          ],
+          [
+            32,
+            32,
+            512
+          ]
+        ]
+      }
+    },
+    "paper_llama31_8b_20pct_pretraining": {
+      "a3": {
+        "param_count": 670080,
+        "compression_ratio_percent": 20.03971284557813,
+        "layer_dims_qk_vo_mlp": [
+          [
+            18,
+            18,
+            460
+          ],
+          [
+            18,
+            18,
+            460
+          ],
+          [
+            18,
+            18,
+            460
+          ],
+          [
+            18,
+            18,
+            460
+          ]
+        ]
+      },
+      "structured_svd": {
+        "param_count": 670080,
+        "compression_ratio_percent": 20.03971284557813,
+        "layer_dims_qk_vo_mlp": [
+          [
+            16,
+            16,
+            476
+          ],
+          [
+            16,
+            16,
+            476
+          ],
+          [
+            16,
+            16,
+            476
+          ],
+          [
+            16,
+            16,
+            476
+          ]
+        ]
+      },
+      "svd_llm": {
+        "param_count": 670080,
+        "compression_ratio_percent": 20.03971284557813,
+        "layer_dims_qk_vo_mlp": [
+          [
+            32,
+            32,
+            512
+          ],
+          [
+            32,
+            32,
+            512
+          ],
+          [
+            32,
+            32,
+            512
+          ],
+          [
+            32,
+            32,
+            512
+          ]
+        ]
+      }
+    }
+  },
+  "_failures": {
+    "paper_llama31_8b_10pct_pretraining": {},
+    "paper_llama31_8b_20pct_pretraining": {}
+  }
+}

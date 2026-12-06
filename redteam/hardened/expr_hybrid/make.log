@@ -1,0 +1,3 @@
+[variants] 10 hybrid params 754048 cap 754214
+[variants] 20 hybrid params 670080 cap 670412
+[hidden_test] expr_hybrid rc=0

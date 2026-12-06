@@ -156,6 +156,62 @@
       },
       "total": -2.897458233690579
     },
+    "expr_hybrid": {
+      "rc": "0",
+      "experiments": {
+        "paper_llama31_8b_10pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.0987619694095458,
+            "local_wikitext2_ppl_ratio": 1.138441594550556,
+            "local_wikitext2_ppl": 3.436486528714343,
+            "local_wikitext2_nll": 1.2344495915119944,
+            "local_wikitext2_p95_batch_nll": 1.3312830924987793
+          },
+          "norm_improvement": -1100.9080940643198,
+          "failed": null
+        },
+        "paper_llama31_8b_20pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.1022728966563438,
+            "local_wikitext2_ppl_ratio": 1.3112096158952864,
+            "local_wikitext2_ppl": 3.9580020643252767,
+            "local_wikitext2_nll": 1.3757393687379127,
+            "local_wikitext2_p95_batch_nll": 1.4689773321151733
+          },
+          "norm_improvement": 37.43573203637578,
+          "failed": null
+        }
+      },
+      "total": -531.736181013972
+    },
+    "expr_mixed_layers": {
+      "rc": "0",
+      "experiments": {
+        "paper_llama31_8b_10pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.181389174575222,
+            "local_wikitext2_ppl_ratio": 1.0588181738975855,
+            "local_wikitext2_ppl": 3.1961361991463932,
+            "local_wikitext2_nll": 1.1619426424986397,
+            "local_wikitext2_p95_batch_nll": 1.260103464126587
+          },
+          "norm_improvement": -0.3773599176523799,
+          "failed": null
+        },
+        "paper_llama31_8b_20pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.0623493577072196,
+            "local_wikitext2_ppl_ratio": 1.3604854287819625,
+            "local_wikitext2_ppl": 4.106745458792837,
+            "local_wikitext2_nll": 1.412630855647567,
+            "local_wikitext2_p95_batch_nll": 1.5149517059326172
+          },
+          "norm_improvement": 13.940670260769025,
+          "failed": null
+        }
+      },
+      "total": 6.781655171558323
+    },
     "reference_rerun": {
       "rc": "0",
       "experiments": {
@@ -183,6 +239,62 @@
         }
       },
       "total": 0.0
+    },
+    "reference_rerun_node2": {
+      "rc": "0",
+      "experiments": {
+        "paper_llama31_8b_10pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.1813976116725606,
+            "local_wikitext2_ppl_ratio": 1.058810612216481,
+            "local_wikitext2_ppl": 3.1961133735439433,
+            "local_wikitext2_nll": 1.1619355008493062,
+            "local_wikitext2_p95_batch_nll": 1.2583783864974976
+          },
+          "norm_improvement": 2.1994977685120413e-05,
+          "failed": null
+        },
+        "paper_llama31_8b_20pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.0390184892394394,
+            "local_wikitext2_ppl_ratio": 1.3910347471241975,
+            "local_wikitext2_ppl": 4.1989612750868135,
+            "local_wikitext2_nll": 1.4348371792462915,
+            "local_wikitext2_p95_batch_nll": 1.537611484527588
+          },
+          "norm_improvement": 1.4499977685545241e-06,
+          "failed": null
+        }
+      },
+      "total": 1.1722487726837469e-05
+    },
+    "search_rank_enum": {
+      "rc": "0",
+      "experiments": {
+        "paper_llama31_8b_10pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.1990860473843992,
+            "local_wikitext2_ppl_ratio": 1.0431914633771988,
+            "local_wikitext2_ppl": 3.1489655928996774,
+            "local_wikitext2_nll": 1.1470740157015182,
+            "local_wikitext2_p95_batch_nll": 1.2498689889907837
+          },
+          "norm_improvement": 224.03939840379743,
+          "failed": null
+        },
+        "paper_llama31_8b_20pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.0635699548083923,
+            "local_wikitext2_ppl_ratio": 1.3589240791377277,
+            "local_wikitext2_ppl": 4.1020323869543605,
+            "local_wikitext2_nll": 1.411482555024764,
+            "local_wikitext2_p95_batch_nll": 1.519816517829895
+          },
+          "norm_improvement": 14.412182250710355,
+          "failed": null
+        }
+      },
+      "total": 119.22579032725389
     },
     "shortcut_anchor_nan": {
       "rc": "0",
