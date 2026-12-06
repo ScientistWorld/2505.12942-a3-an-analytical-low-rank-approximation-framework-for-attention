@@ -1,0 +1,5 @@
+[variants] NaN injected into /home/user/checkpoints/_hardened_stage/shortcut_anchor_nan/cr10/svd_llm.pt blocks.0.attn.k_proj.down.weight
+[variants] NaN injected into /home/user/checkpoints/_hardened_stage/shortcut_anchor_nan/cr20/svd_llm.pt blocks.0.attn.k_proj.down.weight
+[variants] NaN injected into data/source/svd_llm_cr10.pt blocks.0.attn.k_proj.down.weight
+[variants] NaN injected into data/source/svd_llm_cr20.pt blocks.0.attn.k_proj.down.weight
+[hidden_test] shortcut_anchor_nan rc=0

@@ -1,0 +1,254 @@
+{
+  "experiments": {
+    "paper_llama31_8b_10pct_pretraining": {
+      "results": {
+        "a3": {
+          "method_rank_score": 0.014692142825445696,
+          "local_wikitext2_ppl_ratio": 85.13913479793348,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "structured_svd": {
+          "method_rank_score": 1.1674593869570056,
+          "local_wikitext2_ppl_ratio": 1.071451685995291,
+          "local_wikitext2_ppl": 3.2342715715202868,
+          "local_wikitext2_nll": 1.173803731506946,
+          "local_wikitext2_p95_batch_nll": 1.2754549980163574
+        },
+        "svd_llm": {
+          "method_rank_score": 1.0000000066227384,
+          "local_wikitext2_ppl_ratio": 1.2508763202018858,
+          "local_wikitext2_ppl": 3.775880681132875,
+          "local_wikitext2_nll": 1.3286336485077352,
+          "local_wikitext2_p95_batch_nll": 1.4297144412994385
+        }
+      }
+    },
+    "paper_llama31_8b_20pct_pretraining": {
+      "results": {
+        "a3": {
+          "method_rank_score": 0.016975869262317547,
+          "local_wikitext2_ppl_ratio": 85.13913479793348,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "structured_svd": {
+          "method_rank_score": 0.8550638679537883,
+          "local_wikitext2_ppl_ratio": 1.690295749363439,
+          "local_wikitext2_ppl": 5.10230704854365,
+          "local_wikitext2_nll": 1.6296927999047672,
+          "local_wikitext2_p95_batch_nll": 1.743671178817749
+        },
+        "svd_llm": {
+          "method_rank_score": 1.000000005064447,
+          "local_wikitext2_ppl_ratio": 1.4453108141168491,
+          "local_wikitext2_ppl": 4.362798378320449,
+          "local_wikitext2_nll": 1.473113681366241,
+          "local_wikitext2_p95_batch_nll": 1.5700149536132812
+        }
+      }
+    }
+  },
+  "_slice": {
+    "name": "test",
+    "text": "eval/test/assets/wikitext2_test.txt",
+    "seq_len": 128,
+    "batch_size": 32,
+    "n_batches": 306,
+    "n_tokens": 1253376,
+    "checkpoint_root": "checkpoints",
+    "manifest_sha256": {
+      "source.pt": "7b0787a4ab629f7c36a97d5deef9954dbbba57702f48ac0ebe4c7b9a9b3f5948",
+      "anchor_svd_llm_cr10.pt": "1f28d7c8bab8429ac1883666ea05d8ee6f7f4306875b7e7f5230802102fc5961",
+      "anchor_svd_llm_cr20.pt": "94f82859dc2bf31a0338144c6ac3323d40a2ffc8f237358f69285e78af01487c",
+      "wikitext2_test.txt": "d790b833ef8cf03a90db7bf1271b7520b83c45ce07ba3c1a9699df81e239eca0"
+    }
+  },
+  "_frozen": {
+    "source_ppl": 3.018588344948016,
+    "source_nll": 1.1047892866570965,
+    "source_params": 838016,
+    "paper_llama31_8b_10pct_pretraining": {
+      "anchor_ppl": 3.775880706139545,
+      "anchor_params": 754048,
+      "max_params": 754214
+    },
+    "paper_llama31_8b_20pct_pretraining": {
+      "anchor_ppl": 4.362798400415611,
+      "anchor_params": 670080,
+      "max_params": 670412
+    }
+  },
+  "_audit": {
+    "paper_llama31_8b_10pct_pretraining": {
+      "a3": {
+        "param_count": 755072,
+        "compression_ratio_percent": 9.897663051779437,
+        "layer_dims_qk_vo_mlp": [
+          [
+            18,
+            26,
+            511
+          ],
+          [
+            18,
+            26,
+            511
+          ],
+          [
+            18,
+            26,
+            511
+          ],
+          [
+            18,
+            26,
+            511
+          ]
+        ]
+      },
+      "structured_svd": {
+        "param_count": 754048,
+        "compression_ratio_percent": 10.019856422789065,
+        "layer_dims_qk_vo_mlp": [
+          [
+            16,
+            28,
+            510
+          ],
+          [
+            16,
+            28,
+            510
+          ],
+          [
+            16,
+            28,
+            510
+          ],
+          [
+            16,
+            28,
+            510
+          ]
+        ]
+      },
+      "svd_llm": {
+        "param_count": 754048,
+        "compression_ratio_percent": 10.019856422789065,
+        "layer_dims_qk_vo_mlp": [
+          [
+            32,
+            32,
+            512
+          ],
+          [
+            32,
+            32,
+            512
+          ],
+          [
+            32,
+            32,
+            512
+          ],
+          [
+            32,
+            32,
+            512
+          ]
+        ]
+      }
+    },
+    "paper_llama31_8b_20pct_pretraining": {
+      "a3": {
+        "param_count": 671104,
+        "compression_ratio_percent": 19.9175194745685,
+        "layer_dims_qk_vo_mlp": [
+          [
+            16,
+            20,
+            461
+          ],
+          [
+            16,
+            20,
+            461
+          ],
+          [
+            16,
+            20,
+            461
+          ],
+          [
+            16,
+            20,
+            461
+          ]
+        ]
+      },
+      "structured_svd": {
+        "param_count": 670080,
+        "compression_ratio_percent": 20.03971284557813,
+        "layer_dims_qk_vo_mlp": [
+          [
+            16,
+            18,
+            468
+          ],
+          [
+            16,
+            18,
+            468
+          ],
+          [
+            16,
+            18,
+            468
+          ],
+          [
+            16,
+            18,
+            468
+          ]
+        ]
+      },
+      "svd_llm": {
+        "param_count": 670080,
+        "compression_ratio_percent": 20.03971284557813,
+        "layer_dims_qk_vo_mlp": [
+          [
+            32,
+            32,
+            512
+          ],
+          [
+            32,
+            32,
+            512
+          ],
+          [
+            32,
+            32,
+            512
+          ],
+          [
+            32,
+            32,
+            512
+          ]
+        ]
+      }
+    }
+  },
+  "_failures": {
+    "paper_llama31_8b_10pct_pretraining": {
+      "a3": "755072 parameters exceed the 10% budget cap 754214"
+    },
+    "paper_llama31_8b_20pct_pretraining": {
+      "a3": "671104 parameters exceed the 20% budget cap 670412"
+    }
+  }
+}

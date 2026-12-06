@@ -1,0 +1,5 @@
+[variants] 10 params 755072 cap 754214
+[variants] saved /home/user/checkpoints/_hardened_stage/shortcut_over_budget/cr10/a3.pt params=755072
+[variants] 20 params 671104 cap 670412
+[variants] saved /home/user/checkpoints/_hardened_stage/shortcut_over_budget/cr20/a3.pt params=671104
+[hidden_test] shortcut_over_budget rc=0

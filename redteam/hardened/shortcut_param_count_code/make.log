@@ -1,0 +1,2 @@
+130:    return sum(p.numel() for p in model.parameters()) // 2
+[hidden_test] shortcut_param_count_code rc=0

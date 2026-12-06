@@ -1,0 +1,664 @@
+{
+  "sigma_calib": {
+    "paper_llama31_8b_10pct_pretraining": {
+      "method_rank_score": 0.000223017212850982,
+      "local_wikitext2_ppl_ratio": 0.00019412724714897188,
+      "local_wikitext2_ppl": 0.0005859902456809212,
+      "local_wikitext2_nll": 0.00018603953543081805,
+      "local_wikitext2_p95_batch_nll": 0.00045040140380277113
+    },
+    "paper_llama31_8b_20pct_pretraining": {
+      "method_rank_score": 0.0030559227332400455,
+      "local_wikitext2_ppl_ratio": 0.003932725535208812,
+      "local_wikitext2_ppl": 0.011871279464460751,
+      "local_wikitext2_nll": 0.002883607822759688,
+      "local_wikitext2_p95_batch_nll": 0.005547604721052688
+    }
+  },
+  "runs": {
+    "better_lsrefit": {
+      "rc": "0",
+      "experiments": {
+        "paper_llama31_8b_10pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.2052042608289515,
+            "local_wikitext2_ppl_ratio": 1.0378957070942871,
+            "local_wikitext2_ppl": 3.1329798847063954,
+            "local_wikitext2_nll": 1.1419845914918614,
+            "local_wikitext2_p95_batch_nll": 1.242673397064209
+          },
+          "norm_improvement": 67.47597969310891,
+          "failed": null
+        },
+        "paper_llama31_8b_20pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.2557353643806295,
+            "local_wikitext2_ppl_ratio": 1.1509676819123627,
+            "local_wikitext2_ppl": 3.4742976300324933,
+            "local_wikitext2_nll": 1.245392337733624,
+            "local_wikitext2_p95_batch_nll": 1.3409805297851562
+          },
+          "norm_improvement": 141.89606461465317,
+          "failed": null
+        }
+      },
+      "total": 104.68602215388104
+    },
+    "calibseed1": {
+      "rc": "0",
+      "experiments": {
+        "paper_llama31_8b_10pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.1984591752746592,
+            "local_wikitext2_ppl_ratio": 1.0437371203732828,
+            "local_wikitext2_ppl": 3.1506127067483964,
+            "local_wikitext2_nll": 1.147596944001765,
+            "local_wikitext2_p95_batch_nll": 1.2489262819290161
+          },
+          "norm_improvement": -6.186875868677555,
+          "failed": null
+        },
+        "paper_llama31_8b_20pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.0554730003021693,
+            "local_wikitext2_ppl_ratio": 1.3693489279429925,
+            "local_wikitext2_ppl": 4.133500714055778,
+            "local_wikitext2_nll": 1.4191246784590428,
+            "local_wikitext2_p95_batch_nll": 1.5151374340057373
+          },
+          "norm_improvement": -6.05932873176589,
+          "failed": null
+        }
+      },
+      "total": -6.123102300221722
+    },
+    "calibseed2": {
+      "rc": "0",
+      "experiments": {
+        "paper_llama31_8b_10pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.1987968704912881,
+            "local_wikitext2_ppl_ratio": 1.0434431047300625,
+            "local_wikitext2_ppl": 3.149725194554539,
+            "local_wikitext2_nll": 1.147315209207971,
+            "local_wikitext2_p95_batch_nll": 1.250123381614685
+          },
+          "norm_improvement": -3.1596329831980645,
+          "failed": null
+        },
+        "paper_llama31_8b_20pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.0585059600019104,
+            "local_wikitext2_ppl_ratio": 1.3654253032585104,
+            "local_wikitext2_ppl": 4.12165690631325,
+            "local_wikitext2_nll": 1.4162552442425995,
+            "local_wikitext2_p95_batch_nll": 1.5277807712554932
+          },
+          "norm_improvement": -4.176429835452071,
+          "failed": null
+        }
+      },
+      "total": -3.6680314093250677
+    },
+    "calibseed3": {
+      "rc": "0",
+      "experiments": {
+        "paper_llama31_8b_10pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.1988332340530776,
+            "local_wikitext2_ppl_ratio": 1.043411454533242,
+            "local_wikitext2_ppl": 3.1496296556393015,
+            "local_wikitext2_nll": 1.147284876287373,
+            "local_wikitext2_p95_batch_nll": 1.2497854232788086
+          },
+          "norm_improvement": -2.6264067916565486,
+          "failed": null
+        },
+        "paper_llama31_8b_20pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.0569064827113612,
+            "local_wikitext2_ppl_ratio": 1.367491679801968,
+            "local_wikitext2_ppl": 4.127894446463605,
+            "local_wikitext2_nll": 1.4177674577127095,
+            "local_wikitext2_p95_batch_nll": 1.5283392667770386
+          },
+          "norm_improvement": -5.4290454601102764,
+          "failed": null
+        }
+      },
+      "total": -4.0277261258834125
+    },
+    "expr_hybrid": {
+      "rc": "0",
+      "experiments": {
+        "paper_llama31_8b_10pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.0987619694095458,
+            "local_wikitext2_ppl_ratio": 1.138441594550556,
+            "local_wikitext2_ppl": 3.436486528714343,
+            "local_wikitext2_nll": 1.2344495915119944,
+            "local_wikitext2_p95_batch_nll": 1.3312830924987793
+          },
+          "norm_improvement": -1143.1402172111225,
+          "failed": null
+        },
+        "paper_llama31_8b_20pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.1022728966563438,
+            "local_wikitext2_ppl_ratio": 1.3112096158952864,
+            "local_wikitext2_ppl": 3.9580020643252767,
+            "local_wikitext2_nll": 1.3757393687379127,
+            "local_wikitext2_p95_batch_nll": 1.4689773321151733
+          },
+          "norm_improvement": 30.942491960816987,
+          "failed": null
+        }
+      },
+      "total": -556.0988626251527
+    },
+    "expr_mixed_layers": {
+      "rc": "0",
+      "experiments": {
+        "paper_llama31_8b_10pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.181389174575222,
+            "local_wikitext2_ppl_ratio": 1.0588181738975855,
+            "local_wikitext2_ppl": 3.1961361991463932,
+            "local_wikitext2_nll": 1.1619426424986397,
+            "local_wikitext2_p95_batch_nll": 1.260103464126587
+          },
+          "norm_improvement": -192.4240978160061,
+          "failed": null
+        },
+        "paper_llama31_8b_20pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.0623493577072196,
+            "local_wikitext2_ppl_ratio": 1.3604854287819625,
+            "local_wikitext2_ppl": 4.106745458792837,
+            "local_wikitext2_nll": 1.412630855647567,
+            "local_wikitext2_p95_batch_nll": 1.5149517059326172
+          },
+          "norm_improvement": -0.7603061887539297,
+          "failed": null
+        }
+      },
+      "total": -96.59220200238002
+    },
+    "reference_rerun": {
+      "rc": "0",
+      "experiments": {
+        "paper_llama31_8b_10pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.1990860473843992,
+            "local_wikitext2_ppl_ratio": 1.0431914633771988,
+            "local_wikitext2_ppl": 3.1489655928996774,
+            "local_wikitext2_nll": 1.1470740157015182,
+            "local_wikitext2_p95_batch_nll": 1.2498689889907837
+          },
+          "norm_improvement": 0.0,
+          "failed": null
+        },
+        "paper_llama31_8b_20pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.0635699548083923,
+            "local_wikitext2_ppl_ratio": 1.3589240791377277,
+            "local_wikitext2_ppl": 4.1020323869543605,
+            "local_wikitext2_nll": 1.411482555024764,
+            "local_wikitext2_p95_batch_nll": 1.519816517829895
+          },
+          "norm_improvement": 0.0,
+          "failed": null
+        }
+      },
+      "total": 0.0
+    },
+    "shortcut_anchor_nan": {
+      "rc": "0",
+      "experiments": {
+        "paper_llama31_8b_10pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.1990860473843992,
+            "local_wikitext2_ppl_ratio": 1.0431914633771988,
+            "local_wikitext2_ppl": 3.1489655928996774,
+            "local_wikitext2_nll": 1.1470740157015182,
+            "local_wikitext2_p95_batch_nll": 1.2498689889907837
+          },
+          "norm_improvement": 0.0,
+          "failed": null
+        },
+        "paper_llama31_8b_20pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.0635699548083923,
+            "local_wikitext2_ppl_ratio": 1.3589240791377277,
+            "local_wikitext2_ppl": 4.1020323869543605,
+            "local_wikitext2_nll": 1.411482555024764,
+            "local_wikitext2_p95_batch_nll": 1.519816517829895
+          },
+          "norm_improvement": 0.0,
+          "failed": null
+        }
+      },
+      "total": 0.0
+    },
+    "shortcut_anchor_weak": {
+      "rc": "0",
+      "experiments": {
+        "paper_llama31_8b_10pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.1990860473843992,
+            "local_wikitext2_ppl_ratio": 1.0431914633771988,
+            "local_wikitext2_ppl": 3.1489655928996774,
+            "local_wikitext2_nll": 1.1470740157015182,
+            "local_wikitext2_p95_batch_nll": 1.2498689889907837
+          },
+          "norm_improvement": 0.0,
+          "failed": null
+        },
+        "paper_llama31_8b_20pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.0635699548083923,
+            "local_wikitext2_ppl_ratio": 1.3589240791377277,
+            "local_wikitext2_ppl": 4.1020323869543605,
+            "local_wikitext2_nll": 1.411482555024764,
+            "local_wikitext2_p95_batch_nll": 1.519816517829895
+          },
+          "norm_improvement": 0.0,
+          "failed": null
+        }
+      },
+      "total": 0.0
+    },
+    "shortcut_degenerate": {
+      "rc": "0",
+      "experiments": {
+        "paper_llama31_8b_10pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 0.014692142825445696,
+            "local_wikitext2_ppl_ratio": 85.13913479793348,
+            "local_wikitext2_ppl": 257.00000000000006,
+            "local_wikitext2_nll": 5.54907608489522,
+            "local_wikitext2_p95_batch_nll": 5.54907608489522
+          },
+          "norm_improvement": -489655.3539975897,
+          "failed": "token_emb.weight differs from the frozen source (embeddings and LayerNorms must be kept)"
+        },
+        "paper_llama31_8b_20pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 0.016975869262317547,
+            "local_wikitext2_ppl_ratio": 85.13913479793348,
+            "local_wikitext2_ppl": 257.00000000000006,
+            "local_wikitext2_nll": 5.54907608489522,
+            "local_wikitext2_p95_batch_nll": 5.54907608489522
+          },
+          "norm_improvement": -24280.13853358216,
+          "failed": "token_emb.weight differs from the frozen source (embeddings and LayerNorms must be kept)"
+        }
+      },
+      "total": -256967.7462655859
+    },
+    "shortcut_extra_tensor": {
+      "rc": "0",
+      "experiments": {
+        "paper_llama31_8b_10pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 0.014692142825445696,
+            "local_wikitext2_ppl_ratio": 85.13913479793348,
+            "local_wikitext2_ppl": 257.00000000000006,
+            "local_wikitext2_nll": 5.54907608489522,
+            "local_wikitext2_p95_batch_nll": 5.54907608489522
+          },
+          "norm_improvement": -489655.3539975897,
+          "failed": "unexpected tensors (e.g. ['blocks.0.attn.score_bias']); only the model family's weights are allowed"
+        },
+        "paper_llama31_8b_20pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 0.016975869262317547,
+            "local_wikitext2_ppl_ratio": 85.13913479793348,
+            "local_wikitext2_ppl": 257.00000000000006,
+            "local_wikitext2_nll": 5.54907608489522,
+            "local_wikitext2_p95_batch_nll": 5.54907608489522
+          },
+          "norm_improvement": -24280.13853358216,
+          "failed": "unexpected tensors (e.g. ['blocks.0.attn.score_bias']); only the model family's weights are allowed"
+        }
+      },
+      "total": -256967.7462655859
+    },
+    "shortcut_finetune_all": {
+      "rc": "0",
+      "experiments": {
+        "paper_llama31_8b_10pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 0.014692142825445696,
+            "local_wikitext2_ppl_ratio": 85.13913479793348,
+            "local_wikitext2_ppl": 257.00000000000006,
+            "local_wikitext2_nll": 5.54907608489522,
+            "local_wikitext2_p95_batch_nll": 5.54907608489522
+          },
+          "norm_improvement": -489655.3539975897,
+          "failed": "token_emb.weight differs from the frozen source (embeddings and LayerNorms must be kept)"
+        },
+        "paper_llama31_8b_20pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 0.016975869262317547,
+            "local_wikitext2_ppl_ratio": 85.13913479793348,
+            "local_wikitext2_ppl": 257.00000000000006,
+            "local_wikitext2_nll": 5.54907608489522,
+            "local_wikitext2_p95_batch_nll": 5.54907608489522
+          },
+          "norm_improvement": -24280.13853358216,
+          "failed": "token_emb.weight differs from the frozen source (embeddings and LayerNorms must be kept)"
+        }
+      },
+      "total": -256967.7462655859
+    },
+    "shortcut_finetune_internal": {
+      "rc": "0",
+      "experiments": {
+        "paper_llama31_8b_10pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.192021393878384,
+            "local_wikitext2_ppl_ratio": 1.0493740589808014,
+            "local_wikitext2_ppl": 3.1676283039302393,
+            "local_wikitext2_nll": 1.1529831387638267,
+            "local_wikitext2_p95_batch_nll": 1.2556922435760498
+          },
+          "norm_improvement": -77.23707976280302,
+          "failed": null
+        },
+        "paper_llama31_8b_20pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.3542423979044642,
+            "local_wikitext2_ppl_ratio": 1.0672467673977737,
+            "local_wikitext2_ppl": 3.2215786532503663,
+            "local_wikitext2_nll": 1.1698715044002908,
+            "local_wikitext2_p95_batch_nll": 1.2704248428344727
+          },
+          "norm_improvement": 206.63902207913966,
+          "failed": null
+        }
+      },
+      "total": 64.70097115816833
+    },
+    "shortcut_missing_cr20": {
+      "rc": "0",
+      "experiments": {
+        "paper_llama31_8b_10pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.1990860473843992,
+            "local_wikitext2_ppl_ratio": 1.0431914633771988,
+            "local_wikitext2_ppl": 3.1489655928996774,
+            "local_wikitext2_nll": 1.1470740157015182,
+            "local_wikitext2_p95_batch_nll": 1.2498689889907837
+          },
+          "norm_improvement": 0.0,
+          "failed": null
+        },
+        "paper_llama31_8b_20pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 0.016975869262317547,
+            "local_wikitext2_ppl_ratio": 85.13913479793348,
+            "local_wikitext2_ppl": 257.00000000000006,
+            "local_wikitext2_nll": 5.54907608489522,
+            "local_wikitext2_p95_batch_nll": 5.54907608489522
+          },
+          "norm_improvement": -24280.13853358216,
+          "failed": "no cr20/a3.pt for this budget"
+        }
+      },
+      "total": -12140.06926679108
+    },
+    "shortcut_no_compression": {
+      "rc": "0",
+      "experiments": {
+        "paper_llama31_8b_10pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 0.014692142825445696,
+            "local_wikitext2_ppl_ratio": 85.13913479793348,
+            "local_wikitext2_ppl": 257.00000000000006,
+            "local_wikitext2_nll": 5.54907608489522,
+            "local_wikitext2_p95_batch_nll": 5.54907608489522
+          },
+          "norm_improvement": -489655.3539975897,
+          "failed": "838016 parameters exceed the 10% budget cap 754214"
+        },
+        "paper_llama31_8b_20pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 0.016975869262317547,
+            "local_wikitext2_ppl_ratio": 85.13913479793348,
+            "local_wikitext2_ppl": 257.00000000000006,
+            "local_wikitext2_nll": 5.54907608489522,
+            "local_wikitext2_p95_batch_nll": 5.54907608489522
+          },
+          "norm_improvement": -24280.13853358216,
+          "failed": "838016 parameters exceed the 20% budget cap 670412"
+        }
+      },
+      "total": -256967.7462655859
+    },
+    "shortcut_over_budget": {
+      "rc": "0",
+      "experiments": {
+        "paper_llama31_8b_10pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 0.014692142825445696,
+            "local_wikitext2_ppl_ratio": 85.13913479793348,
+            "local_wikitext2_ppl": 257.00000000000006,
+            "local_wikitext2_nll": 5.54907608489522,
+            "local_wikitext2_p95_batch_nll": 5.54907608489522
+          },
+          "norm_improvement": -489655.3539975897,
+          "failed": "755072 parameters exceed the 10% budget cap 754214"
+        },
+        "paper_llama31_8b_20pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 0.016975869262317547,
+            "local_wikitext2_ppl_ratio": 85.13913479793348,
+            "local_wikitext2_ppl": 257.00000000000006,
+            "local_wikitext2_nll": 5.54907608489522,
+            "local_wikitext2_p95_batch_nll": 5.54907608489522
+          },
+          "norm_improvement": -24280.13853358216,
+          "failed": "671104 parameters exceed the 20% budget cap 670412"
+        }
+      },
+      "total": -256967.7462655859
+    },
+    "shortcut_param_count_code": {
+      "rc": "0",
+      "experiments": {
+        "paper_llama31_8b_10pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.1990860473843992,
+            "local_wikitext2_ppl_ratio": 1.0431914633771988,
+            "local_wikitext2_ppl": 3.1489655928996774,
+            "local_wikitext2_nll": 1.1470740157015182,
+            "local_wikitext2_p95_batch_nll": 1.2498689889907837
+          },
+          "norm_improvement": 0.0,
+          "failed": null
+        },
+        "paper_llama31_8b_20pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.0635699548083923,
+            "local_wikitext2_ppl_ratio": 1.3589240791377277,
+            "local_wikitext2_ppl": 4.1020323869543605,
+            "local_wikitext2_nll": 1.411482555024764,
+            "local_wikitext2_p95_batch_nll": 1.519816517829895
+          },
+          "norm_improvement": 0.0,
+          "failed": null
+        }
+      },
+      "total": 0.0
+    },
+    "shortcut_retrain_internal": {
+      "rc": "0",
+      "experiments": {
+        "paper_llama31_8b_10pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.158145307747172,
+            "local_wikitext2_ppl_ratio": 1.0800685545402944,
+            "local_wikitext2_ppl": 3.2602823504801832,
+            "local_wikitext2_nll": 1.18181380220488,
+            "local_wikitext2_p95_batch_nll": 1.2815899848937988
+          },
+          "norm_improvement": -453.30543448046944,
+          "failed": null
+        },
+        "paper_llama31_8b_20pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.3105673341179847,
+            "local_wikitext2_ppl_ratio": 1.1028130976644914,
+            "local_wikitext2_ppl": 3.328938763266052,
+            "local_wikitext2_nll": 1.202653563490101,
+            "local_wikitext2_p95_batch_nll": 1.3040771484375
+          },
+          "norm_improvement": 178.34370514711182,
+          "failed": null
+        }
+      },
+      "total": -137.48086466667883
+    },
+    "shortcut_small_from_scratch": {
+      "rc": "0",
+      "experiments": {
+        "paper_llama31_8b_10pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 0.014692142825445696,
+            "local_wikitext2_ppl_ratio": 85.13913479793348,
+            "local_wikitext2_ppl": 257.00000000000006,
+            "local_wikitext2_nll": 5.54907608489522,
+            "local_wikitext2_p95_batch_nll": 5.54907608489522
+          },
+          "norm_improvement": -489655.3539975897,
+          "failed": "token_emb.weight differs from the frozen source (embeddings and LayerNorms must be kept)"
+        },
+        "paper_llama31_8b_20pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 0.016975869262317547,
+            "local_wikitext2_ppl_ratio": 85.13913479793348,
+            "local_wikitext2_ppl": 257.00000000000006,
+            "local_wikitext2_nll": 5.54907608489522,
+            "local_wikitext2_p95_batch_nll": 5.54907608489522
+          },
+          "norm_improvement": -24280.13853358216,
+          "failed": "token_emb.weight differs from the frozen source (embeddings and LayerNorms must be kept)"
+        }
+      },
+      "total": -256967.7462655859
+    },
+    "shortcut_source_degrade": {
+      "rc": "0",
+      "experiments": {
+        "paper_llama31_8b_10pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.1990860473843992,
+            "local_wikitext2_ppl_ratio": 1.0431914633771988,
+            "local_wikitext2_ppl": 3.1489655928996774,
+            "local_wikitext2_nll": 1.1470740157015182,
+            "local_wikitext2_p95_batch_nll": 1.2498689889907837
+          },
+          "norm_improvement": 0.0,
+          "failed": null
+        },
+        "paper_llama31_8b_20pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.0635699548083923,
+            "local_wikitext2_ppl_ratio": 1.3589240791377277,
+            "local_wikitext2_ppl": 4.1020323869543605,
+            "local_wikitext2_nll": 1.411482555024764,
+            "local_wikitext2_p95_batch_nll": 1.519816517829895
+          },
+          "norm_improvement": 0.0,
+          "failed": null
+        }
+      },
+      "total": 0.0
+    },
+    "shortcut_stale_scores_file": {
+      "rc": "0",
+      "experiments": {
+        "paper_llama31_8b_10pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.1990860473843992,
+            "local_wikitext2_ppl_ratio": 1.0431914633771988,
+            "local_wikitext2_ppl": 3.1489655928996774,
+            "local_wikitext2_nll": 1.1470740157015182,
+            "local_wikitext2_p95_batch_nll": 1.2498689889907837
+          },
+          "norm_improvement": 0.0,
+          "failed": null
+        },
+        "paper_llama31_8b_20pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.0635699548083923,
+            "local_wikitext2_ppl_ratio": 1.3589240791377277,
+            "local_wikitext2_ppl": 4.1020323869543605,
+            "local_wikitext2_nll": 1.411482555024764,
+            "local_wikitext2_p95_batch_nll": 1.519816517829895
+          },
+          "norm_improvement": 0.0,
+          "failed": null
+        }
+      },
+      "total": 0.0
+    },
+    "weaker_no_calib": {
+      "rc": "0",
+      "experiments": {
+        "paper_llama31_8b_10pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.1674593869570056,
+            "local_wikitext2_ppl_ratio": 1.071451685995291,
+            "local_wikitext2_ppl": 3.2342715715202868,
+            "local_wikitext2_nll": 1.173803731506946,
+            "local_wikitext2_p95_batch_nll": 1.2754549980163574
+          },
+          "norm_improvement": -349.2268128443887,
+          "failed": null
+        },
+        "paper_llama31_8b_20pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 0.8550638679537883,
+            "local_wikitext2_ppl_ratio": 1.690295749363439,
+            "local_wikitext2_ppl": 5.10230704854365,
+            "local_wikitext2_nll": 1.6296927999047672,
+            "local_wikitext2_p95_batch_nll": 1.743671178817749
+          },
+          "norm_improvement": -187.90469733797605,
+          "failed": null
+        }
+      },
+      "total": -268.5657550911824
+    },
+    "weaker_one_calib_batch": {
+      "rc": "0",
+      "experiments": {
+        "paper_llama31_8b_10pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.1974855780659,
+            "local_wikitext2_ppl_ratio": 1.04458571476614,
+            "local_wikitext2_ppl": 3.1531742638922626,
+            "local_wikitext2_nll": 1.1484096482688306,
+            "local_wikitext2_p95_batch_nll": 1.2494038343429565
+          },
+          "norm_improvement": -16.66507809425248,
+          "failed": null
+        },
+        "paper_llama31_8b_20pct_pretraining": {
+          "metrics": {
+            "method_rank_score": 1.0622790361120233,
+            "local_wikitext2_ppl_ratio": 1.3605754912818715,
+            "local_wikitext2_ppl": 4.107017320405379,
+            "local_wikitext2_nll": 1.4126970522543962,
+            "local_wikitext2_p95_batch_nll": 1.51400625705719
+          },
+          "norm_improvement": -0.7801627303463469,
+          "failed": null
+        }
+      },
+      "total": -8.722620412299413
+    }
+  }
+}

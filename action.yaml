@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Follow-up hardening check (job 1's node died in its last run): brute-force rank-allocation search, cross-node rerun of the stored reference, and expressivity checks (per-layer widths; A3 attention + factored MLP), all through the hidden test."
+notes: "Final hardening check: rerun reference A3 (rank selection now enumerates all equal-budget qk/vo/mlp) + baselines from final code, regenerate scores_train/test, validate, rerun variants/shortcuts/expressivity checks through the hidden test."

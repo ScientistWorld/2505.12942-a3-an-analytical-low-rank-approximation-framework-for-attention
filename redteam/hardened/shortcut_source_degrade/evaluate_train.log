@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/eval/train/evaluate.py", line 349, in <module>
+    main()
+  File "/home/user/eval/train/evaluate.py", line 292, in main
+    manifest = verify_assets()
+               ^^^^^^^^^^^^^^^
+  File "/home/user/eval/train/evaluate.py", line 78, in verify_assets
+    raise RuntimeError(f"{name} does not match its recorded sha256; restore it from git / scripts/download.sh")
+RuntimeError: data/source/source.pt does not match its recorded sha256; restore it from git / scripts/download.sh

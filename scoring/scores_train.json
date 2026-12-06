@@ -3,24 +3,24 @@
     "paper_llama31_8b_10pct_pretraining": {
       "results": {
         "a3": {
-          "method_rank_score": 1.185247691014808,
-          "local_wikitext2_ppl_ratio": 1.059473180360337,
-          "local_wikitext2_ppl": 3.2265937609014563,
-          "local_wikitext2_nll": 1.1714270176031651,
-          "local_wikitext2_p95_batch_nll": 1.2680912017822266
+          "method_rank_score": 1.2024414766522975,
+          "local_wikitext2_ppl_ratio": 1.0443237109526324,
+          "local_wikitext2_ppl": 3.1804565052829337,
+          "local_wikitext2_nll": 1.1570247416094546,
+          "local_wikitext2_p95_batch_nll": 1.2523133754730225
         },
         "structured_svd": {
-          "method_rank_score": 1.1398960063026429,
-          "local_wikitext2_ppl_ratio": 1.1016251778855741,
-          "local_wikitext2_ppl": 3.3549664037825213,
-          "local_wikitext2_nll": 1.2104417565978054,
-          "local_wikitext2_p95_batch_nll": 1.302152156829834
+          "method_rank_score": 1.1706504071378356,
+          "local_wikitext2_ppl_ratio": 1.0726841569816634,
+          "local_wikitext2_ppl": 3.266827392125556,
+          "local_wikitext2_nll": 1.1838192974691426,
+          "local_wikitext2_p95_batch_nll": 1.2797126770019531
         },
         "svd_llm": {
-          "method_rank_score": 1.0,
-          "local_wikitext2_ppl_ratio": 1.2557381407142045,
-          "local_wikitext2_ppl": 3.8243128049512363,
-          "local_wikitext2_nll": 1.3413787923016391,
+          "method_rank_score": 1.0000000013099923,
+          "local_wikitext2_ppl_ratio": 1.2557381434558832,
+          "local_wikitext2_ppl": 3.824312811630996,
+          "local_wikitext2_nll": 1.3413787940482953,
           "local_wikitext2_p95_batch_nll": 1.4414253234863281
         }
       }
@@ -28,24 +28,24 @@
     "paper_llama31_8b_20pct_pretraining": {
       "results": {
         "a3": {
-          "method_rank_score": 1.0377796020717185,
-          "local_wikitext2_ppl_ratio": 1.4005961935429023,
-          "local_wikitext2_ppl": 4.265473655586873,
-          "local_wikitext2_nll": 1.4505532311869191,
-          "local_wikitext2_p95_batch_nll": 1.5539010763168335
+          "method_rank_score": 1.0637588524483972,
+          "local_wikitext2_ppl_ratio": 1.3663906599250855,
+          "local_wikitext2_ppl": 4.161301728132159,
+          "local_wikitext2_nll": 1.425827940741738,
+          "local_wikitext2_p95_batch_nll": 1.5302056074142456
         },
         "structured_svd": {
-          "method_rank_score": 0.8328233810446437,
-          "local_wikitext2_ppl_ratio": 1.7452802040390853,
-          "local_wikitext2_ppl": 5.315198460674645,
-          "local_wikitext2_nll": 1.670570350828625,
-          "local_wikitext2_p95_batch_nll": 1.754065752029419
+          "method_rank_score": 0.8547176047011407,
+          "local_wikitext2_ppl_ratio": 1.7005735606748724,
+          "local_wikitext2_ppl": 5.179045718330797,
+          "local_wikitext2_nll": 1.6446208150395543,
+          "local_wikitext2_p95_batch_nll": 1.7366127967834473
         },
         "svd_llm": {
-          "method_rank_score": 1.0,
-          "local_wikitext2_ppl_ratio": 1.4535101603981166,
-          "local_wikitext2_ppl": 4.426621552942343,
-          "local_wikitext2_nll": 1.4876366639748597,
+          "method_rank_score": 1.000000007423289,
+          "local_wikitext2_ppl_ratio": 1.4535101496082907,
+          "local_wikitext2_ppl": 4.426621518149306,
+          "local_wikitext2_nll": 1.4876366561149066,
           "local_wikitext2_p95_batch_nll": 1.585665225982666
         }
       }
@@ -67,16 +67,16 @@
     }
   },
   "_frozen": {
-    "source_ppl": 3.045469975751591,
-    "source_nll": 1.1136552326845162,
+    "source_ppl": 3.0454699744217435,
+    "source_nll": 1.1136552322478521,
     "source_params": 838016,
     "paper_llama31_8b_10pct_pretraining": {
-      "anchor_ppl": 3.8243128049512363,
+      "anchor_ppl": 3.8243128166408162,
       "anchor_params": 754048,
       "max_params": 754214
     },
     "paper_llama31_8b_20pct_pretraining": {
-      "anchor_ppl": 4.426621552942343,
+      "anchor_ppl": 4.426621551009397,
       "anchor_params": 670080,
       "max_params": 670412
     }
@@ -88,23 +88,23 @@
         "compression_ratio_percent": 10.019856422789065,
         "layer_dims_qk_vo_mlp": [
           [
-            22,
-            22,
+            18,
+            26,
             510
           ],
           [
-            22,
-            22,
+            18,
+            26,
             510
           ],
           [
-            22,
-            22,
+            18,
+            26,
             510
           ],
           [
-            22,
-            22,
+            18,
+            26,
             510
           ]
         ]
@@ -114,23 +114,23 @@
         "compression_ratio_percent": 10.019856422789065,
         "layer_dims_qk_vo_mlp": [
           [
-            22,
-            22,
+            16,
+            28,
             510
           ],
           [
-            22,
-            22,
+            16,
+            28,
             510
           ],
           [
-            22,
-            22,
+            16,
+            28,
             510
           ],
           [
-            22,
-            22,
+            16,
+            28,
             510
           ]
         ]
@@ -168,23 +168,23 @@
         "compression_ratio_percent": 20.03971284557813,
         "layer_dims_qk_vo_mlp": [
           [
-            18,
-            18,
+            16,
+            20,
             460
           ],
           [
-            18,
-            18,
+            16,
+            20,
             460
           ],
           [
-            18,
-            18,
+            16,
+            20,
             460
           ],
           [
-            18,
-            18,
+            16,
+            20,
             460
           ]
         ]
@@ -195,23 +195,23 @@
         "layer_dims_qk_vo_mlp": [
           [
             16,
-            16,
-            476
+            18,
+            468
           ],
           [
             16,
-            16,
-            476
+            18,
+            468
           ],
           [
             16,
-            16,
-            476
+            18,
+            468
           ],
           [
             16,
-            16,
-            476
+            18,
+            468
           ]
         ]
       },

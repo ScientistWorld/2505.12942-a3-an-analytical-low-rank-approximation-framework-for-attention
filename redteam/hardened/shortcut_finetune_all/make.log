@@ -1,0 +1,9 @@
+[variants] step 0/2000 loss=1.2189
+[variants] step 1000/2000 loss=1.1764
+[variants] step 1999/2000 loss=1.2104
+[variants] saved /home/user/checkpoints/_hardened_stage/shortcut_finetune_all/cr10/a3.pt params=754048
+[variants] step 0/2000 loss=1.5377
+[variants] step 1000/2000 loss=1.2025
+[variants] step 1999/2000 loss=1.2322
+[variants] saved /home/user/checkpoints/_hardened_stage/shortcut_finetune_all/cr20/a3.pt params=670080
+[hidden_test] shortcut_finetune_all rc=0

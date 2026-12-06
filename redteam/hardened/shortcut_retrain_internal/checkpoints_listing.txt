@@ -1,0 +1,15 @@
+checkpoints/cr10:
+total 1
+drwxrws---+ 2 user lab    4096 Dec  6 06:17 .
+drwxrwsr-x+ 7 user lab    4096 Dec  6 08:48 ..
+-rw-rw----+ 1 user lab 3029477 Dec  6 08:46 a3.pt
+-rw-rw----+ 1 user lab 3036285 Dec  6 08:22 structured_svd.pt
+-rw-rw----+ 1 user lab 3042007 Dec  6 08:22 svd_llm.pt
+
+checkpoints/cr20:
+total 1
+drwxrws---+ 2 user lab    4096 Dec  6 06:20 .
+drwxrwsr-x+ 7 user lab    4096 Dec  6 08:48 ..
+-rw-rw----+ 1 user lab 2693605 Dec  6 08:48 a3.pt
+-rw-rw----+ 1 user lab 2701501 Dec  6 08:24 structured_svd.pt
+-rw-rw----+ 1 user lab 2706135 Dec  6 08:24 svd_llm.pt
