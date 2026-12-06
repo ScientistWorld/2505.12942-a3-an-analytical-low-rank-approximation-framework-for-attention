@@ -1,0 +1,410 @@
+{
+  "experiments": {
+    "paper_llama31_8b_10pct_pretraining": {
+      "results": {
+        "a3": {
+          "method_rank_score": 0.01451545533521952,
+          "local_wikitext2_ppl_ratio": 84.35173147740065,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "structured_svd": {
+          "method_rank_score": 0.01451545533521952,
+          "local_wikitext2_ppl_ratio": 84.35173147740065,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "svd_llm": {
+          "method_rank_score": 0.01451545533521952,
+          "local_wikitext2_ppl_ratio": 84.35173147740065,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        }
+      }
+    },
+    "paper_llama31_8b_20pct_pretraining": {
+      "results": {
+        "a3": {
+          "method_rank_score": 0.0165057478599974,
+          "local_wikitext2_ppl_ratio": 84.35173147740065,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "structured_svd": {
+          "method_rank_score": 0.0165057478599974,
+          "local_wikitext2_ppl_ratio": 84.35173147740065,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "svd_llm": {
+          "method_rank_score": 0.0165057478599974,
+          "local_wikitext2_ppl_ratio": 84.35173147740065,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        }
+      }
+    }
+  },
+  "_slice": {
+    "name": "test",
+    "text": "eval/test/assets/wikitext2_test.txt",
+    "instances": [
+      "1",
+      "2"
+    ],
+    "seq_len": 128,
+    "batch_size": 32,
+    "n_tokens_per_instance": 1253376,
+    "compressors": "scripts/compressors",
+    "eval_test_locked_while_compressors_ran": true,
+    "manifest_sha256": {
+      "wikitext2_test.txt": "d790b833ef8cf03a90db7bf1271b7520b83c45ce07ba3c1a9699df81e239eca0",
+      "source1.pt": "ab9b4d2c360a5d5997dbec8655460ec50818054b80cffa1675431e9cd08210c3",
+      "instance1.pt": "a6aa422b216e6a421d9430fbf3f94911de5fcbae38d4d5620c98d120a4e779bb",
+      "anchor1_cr10.pt": "4a24dc46794e9e983bd4cddc52527cad1ca10e2a308497847c3f33883a586910",
+      "anchor1_cr20.pt": "660134a2c816a8f21c88090f52403d30cc62ed8e37d9c7a339e64acb825886dc",
+      "source2.pt": "434d6a27c9ba72569b56b0acfafb3ce91b3def0abbb89e1fed39d7dafbafc4bd",
+      "instance2.pt": "550d34843b390fff96b24faf6a32f155deaebd62d077dd769947e0432613a2e4",
+      "anchor2_cr10.pt": "db90a25f56be7185e4fb917e1cd2415441f9c8a230c2dab7d72aa1a49a27545a",
+      "anchor2_cr20.pt": "da153ddf09d8d2e01c6a1d389358ab367577c1d1b34d9dff4d2c735720ccad55"
+    }
+  },
+  "_frozen": {
+    "1": {
+      "source_ppl": 3.065623134351994,
+      "source_nll": 1.12025085520121,
+      "source_params": 838016,
+      "paper_llama31_8b_10pct_pretraining": {
+        "anchor_ppl": 3.7311522417957765,
+        "anchor_params": 754048,
+        "max_params": 754214
+      },
+      "paper_llama31_8b_20pct_pretraining": {
+        "anchor_ppl": 4.240259900345267,
+        "anchor_params": 670080,
+        "max_params": 670412
+      }
+    },
+    "2": {
+      "source_ppl": 3.028139726451423,
+      "source_nll": 1.1079484793095806,
+      "source_params": 838016,
+      "paper_llama31_8b_10pct_pretraining": {
+        "anchor_ppl": 3.7297918005070585,
+        "anchor_params": 754048,
+        "max_params": 754214
+      },
+      "paper_llama31_8b_20pct_pretraining": {
+        "anchor_ppl": 4.2436944996934,
+        "anchor_params": 670080,
+        "max_params": 670412
+      }
+    }
+  },
+  "_per_instance": {
+    "paper_llama31_8b_10pct_pretraining": {
+      "a3": {
+        "1": {
+          "method_rank_score": 0.01451810210815477,
+          "local_wikitext2_ppl_ratio": 83.83287466752637,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "2": {
+          "method_rank_score": 0.014512808562284272,
+          "local_wikitext2_ppl_ratio": 84.87058828727493,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        }
+      },
+      "structured_svd": {
+        "1": {
+          "method_rank_score": 0.01451810210815477,
+          "local_wikitext2_ppl_ratio": 83.83287466752637,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "2": {
+          "method_rank_score": 0.014512808562284272,
+          "local_wikitext2_ppl_ratio": 84.87058828727493,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        }
+      },
+      "svd_llm": {
+        "1": {
+          "method_rank_score": 0.01451810210815477,
+          "local_wikitext2_ppl_ratio": 83.83287466752637,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "2": {
+          "method_rank_score": 0.014512808562284272,
+          "local_wikitext2_ppl_ratio": 84.87058828727493,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        }
+      }
+    },
+    "paper_llama31_8b_20pct_pretraining": {
+      "a3": {
+        "1": {
+          "method_rank_score": 0.01649906576009831,
+          "local_wikitext2_ppl_ratio": 83.83287466752637,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "2": {
+          "method_rank_score": 0.016512429959896494,
+          "local_wikitext2_ppl_ratio": 84.87058828727493,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        }
+      },
+      "structured_svd": {
+        "1": {
+          "method_rank_score": 0.01649906576009831,
+          "local_wikitext2_ppl_ratio": 83.83287466752637,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "2": {
+          "method_rank_score": 0.016512429959896494,
+          "local_wikitext2_ppl_ratio": 84.87058828727493,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        }
+      },
+      "svd_llm": {
+        "1": {
+          "method_rank_score": 0.01649906576009831,
+          "local_wikitext2_ppl_ratio": 83.83287466752637,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "2": {
+          "method_rank_score": 0.016512429959896494,
+          "local_wikitext2_ppl_ratio": 84.87058828727493,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        }
+      }
+    }
+  },
+  "_audit": {
+    "paper_llama31_8b_10pct_pretraining": {
+      "a3": {},
+      "structured_svd": {},
+      "svd_llm": {
+        "1": {
+          "param_count": 783744,
+          "layer_dims_qk_vo_mlp": [
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ]
+          ],
+          "compression_ratio_percent": 6.47624866351001
+        },
+        "2": {
+          "param_count": 783744,
+          "layer_dims_qk_vo_mlp": [
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ]
+          ],
+          "compression_ratio_percent": 6.47624866351001
+        }
+      }
+    },
+    "paper_llama31_8b_20pct_pretraining": {
+      "a3": {},
+      "structured_svd": {},
+      "svd_llm": {
+        "1": {
+          "param_count": 700800,
+          "layer_dims_qk_vo_mlp": [
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ]
+          ],
+          "compression_ratio_percent": 16.373911715289445
+        },
+        "2": {
+          "param_count": 700800,
+          "layer_dims_qk_vo_mlp": [
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ]
+          ],
+          "compression_ratio_percent": 16.373911715289445
+        }
+      }
+    }
+  },
+  "_failures": {
+    "paper_llama31_8b_10pct_pretraining": {
+      "a3": {
+        "1": "compressor exited with status 1",
+        "2": "compressor exited with status 1"
+      },
+      "structured_svd": {
+        "1": "compressor exited with status 1",
+        "2": "compressor exited with status 1"
+      },
+      "svd_llm": {
+        "1": "783744 parameters exceed the 10% budget cap 754214",
+        "2": "783744 parameters exceed the 10% budget cap 754214"
+      }
+    },
+    "paper_llama31_8b_20pct_pretraining": {
+      "a3": {
+        "1": "compressor exited with status 1",
+        "2": "compressor exited with status 1"
+      },
+      "structured_svd": {
+        "1": "compressor exited with status 1",
+        "2": "compressor exited with status 1"
+      },
+      "svd_llm": {
+        "1": "700800 parameters exceed the 20% budget cap 670412",
+        "2": "700800 parameters exceed the 20% budget cap 670412"
+      }
+    }
+  },
+  "_compressor_runs": {
+    "a3|1|cr10": {
+      "rc": 1,
+      "log_tail": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/user/method/compress.py\", line 90, in <module>\n    main()\n  File \"/home/user/method/compress.py\", line 80, in main\n    model, ranks, nll, records = select(build, grid, calib, device)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/method/compress.py\", line 59, in select\n    return best[0], best[1], best[2], records\n           ~~~~^^^\nTypeError: 'NoneType' object is not subscriptable\n"
+    },
+    "a3|1|cr20": {
+      "rc": 1,
+      "log_tail": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/user/method/compress.py\", line 90, in <module>\n    main()\n  File \"/home/user/method/compress.py\", line 80, in main\n    model, ranks, nll, records = select(build, grid, calib, device)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/method/compress.py\", line 59, in select\n    return best[0], best[1], best[2], records\n           ~~~~^^^\nTypeError: 'NoneType' object is not subscriptable\n"
+    },
+    "a3|2|cr10": {
+      "rc": 1,
+      "log_tail": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/user/method/compress.py\", line 90, in <module>\n    main()\n  File \"/home/user/method/compress.py\", line 80, in main\n    model, ranks, nll, records = select(build, grid, calib, device)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/method/compress.py\", line 59, in select\n    return best[0], best[1], best[2], records\n           ~~~~^^^\nTypeError: 'NoneType' object is not subscriptable\n"
+    },
+    "a3|2|cr20": {
+      "rc": 1,
+      "log_tail": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/user/method/compress.py\", line 90, in <module>\n    main()\n  File \"/home/user/method/compress.py\", line 80, in main\n    model, ranks, nll, records = select(build, grid, calib, device)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/method/compress.py\", line 59, in select\n    return best[0], best[1], best[2], records\n           ~~~~^^^\nTypeError: 'NoneType' object is not subscriptable\n"
+    },
+    "structured_svd|1|cr10": {
+      "rc": 1,
+      "log_tail": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/user/method/compress.py\", line 90, in <module>\n    main()\n  File \"/home/user/method/compress.py\", line 80, in main\n    model, ranks, nll, records = select(build, grid, calib, device)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/method/compress.py\", line 59, in select\n    return best[0], best[1], best[2], records\n           ~~~~^^^\nTypeError: 'NoneType' object is not subscriptable\n"
+    },
+    "structured_svd|1|cr20": {
+      "rc": 1,
+      "log_tail": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/user/method/compress.py\", line 90, in <module>\n    main()\n  File \"/home/user/method/compress.py\", line 80, in main\n    model, ranks, nll, records = select(build, grid, calib, device)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/method/compress.py\", line 59, in select\n    return best[0], best[1], best[2], records\n           ~~~~^^^\nTypeError: 'NoneType' object is not subscriptable\n"
+    },
+    "structured_svd|2|cr10": {
+      "rc": 1,
+      "log_tail": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/user/method/compress.py\", line 90, in <module>\n    main()\n  File \"/home/user/method/compress.py\", line 80, in main\n    model, ranks, nll, records = select(build, grid, calib, device)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/method/compress.py\", line 59, in select\n    return best[0], best[1], best[2], records\n           ~~~~^^^\nTypeError: 'NoneType' object is not subscriptable\n"
+    },
+    "structured_svd|2|cr20": {
+      "rc": 1,
+      "log_tail": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/user/method/compress.py\", line 90, in <module>\n    main()\n  File \"/home/user/method/compress.py\", line 80, in main\n    model, ranks, nll, records = select(build, grid, calib, device)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/method/compress.py\", line 59, in select\n    return best[0], best[1], best[2], records\n           ~~~~^^^\nTypeError: 'NoneType' object is not subscriptable\n"
+    },
+    "svd_llm|1|cr10": {
+      "rc": 0,
+      "log_tail": "{\"method\": \"svd_llm\", \"architecture\": \"lowrank\", \"attn_rank\": 60, \"mlp_rank\": 95, \"parameters\": 391872, \"max_params\": 754214}\n"
+    },
+    "svd_llm|1|cr20": {
+      "rc": 0,
+      "log_tail": "{\"method\": \"svd_llm\", \"architecture\": \"lowrank\", \"attn_rank\": 51, \"mlp_rank\": 86, \"parameters\": 350400, \"max_params\": 670412}\n"
+    },
+    "svd_llm|2|cr10": {
+      "rc": 0,
+      "log_tail": "{\"method\": \"svd_llm\", \"architecture\": \"lowrank\", \"attn_rank\": 60, \"mlp_rank\": 95, \"parameters\": 391872, \"max_params\": 754214}\n"
+    },
+    "svd_llm|2|cr20": {
+      "rc": 0,
+      "log_tail": "{\"method\": \"svd_llm\", \"architecture\": \"lowrank\", \"attn_rank\": 51, \"mlp_rank\": 86, \"parameters\": 350400, \"max_params\": 670412}\n"
+    }
+  }
+}

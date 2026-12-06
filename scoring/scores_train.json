@@ -3,50 +3,50 @@
     "paper_llama31_8b_10pct_pretraining": {
       "results": {
         "a3": {
-          "method_rank_score": 1.2024414766522975,
-          "local_wikitext2_ppl_ratio": 1.0443237109526324,
-          "local_wikitext2_ppl": 3.1804565052829337,
-          "local_wikitext2_nll": 1.1570247416094546,
-          "local_wikitext2_p95_batch_nll": 1.2523133754730225
+          "method_rank_score": 1.2057748865429223,
+          "local_wikitext2_ppl_ratio": 1.0446711204003973,
+          "local_wikitext2_ppl": 3.181514530324932,
+          "local_wikitext2_nll": 1.1573573508105435,
+          "local_wikitext2_p95_batch_nll": 1.2517420053482056
         },
         "structured_svd": {
-          "method_rank_score": 1.1706504071378356,
+          "method_rank_score": 1.174286199229275,
           "local_wikitext2_ppl_ratio": 1.0726841569816634,
           "local_wikitext2_ppl": 3.266827392125556,
           "local_wikitext2_nll": 1.1838192974691426,
           "local_wikitext2_p95_batch_nll": 1.2797126770019531
         },
         "svd_llm": {
-          "method_rank_score": 1.0000000013099923,
-          "local_wikitext2_ppl_ratio": 1.2557381434558832,
-          "local_wikitext2_ppl": 3.824312811630996,
-          "local_wikitext2_nll": 1.3413787940482953,
-          "local_wikitext2_p95_batch_nll": 1.4414253234863281
+          "method_rank_score": 1.0,
+          "local_wikitext2_ppl_ratio": 1.2596382016754566,
+          "local_wikitext2_ppl": 3.8361903218372038,
+          "local_wikitext2_nll": 1.3444797704508016,
+          "local_wikitext2_p95_batch_nll": 1.4488203525543213
         }
       }
     },
     "paper_llama31_8b_20pct_pretraining": {
       "results": {
         "a3": {
-          "method_rank_score": 1.0637588524483972,
-          "local_wikitext2_ppl_ratio": 1.3663906599250855,
-          "local_wikitext2_ppl": 4.161301728132159,
-          "local_wikitext2_nll": 1.425827940741738,
-          "local_wikitext2_p95_batch_nll": 1.5302056074142456
+          "method_rank_score": 1.0619923631341057,
+          "local_wikitext2_ppl_ratio": 1.3735538525374922,
+          "local_wikitext2_ppl": 4.1831170161542435,
+          "local_wikitext2_nll": 1.4310566662868738,
+          "local_wikitext2_p95_batch_nll": 1.5358295440673828
         },
         "structured_svd": {
-          "method_rank_score": 0.8547176047011407,
+          "method_rank_score": 0.8577715986419074,
           "local_wikitext2_ppl_ratio": 1.7005735606748724,
           "local_wikitext2_ppl": 5.179045718330797,
           "local_wikitext2_nll": 1.6446208150395543,
           "local_wikitext2_p95_batch_nll": 1.7366127967834473
         },
         "svd_llm": {
-          "method_rank_score": 1.000000007423289,
-          "local_wikitext2_ppl_ratio": 1.4535101496082907,
-          "local_wikitext2_ppl": 4.426621518149306,
-          "local_wikitext2_nll": 1.4876366561149066,
-          "local_wikitext2_p95_batch_nll": 1.585665225982666
+          "method_rank_score": 1.0,
+          "local_wikitext2_ppl_ratio": 1.4587037017482463,
+          "local_wikitext2_ppl": 4.442438325252134,
+          "local_wikitext2_nll": 1.491203398058266,
+          "local_wikitext2_p95_batch_nll": 1.5888769626617432
         }
       }
     }
@@ -58,11 +58,12 @@
     "batch_size": 32,
     "n_batches": 273,
     "n_tokens": 1118208,
-    "checkpoint_root": "checkpoints",
+    "compressors": "scripts/compressors",
     "manifest_sha256": {
       "data/source/source.pt": "7b0787a4ab629f7c36a97d5deef9954dbbba57702f48ac0ebe4c7b9a9b3f5948",
-      "data/source/svd_llm_cr10.pt": "1f28d7c8bab8429ac1883666ea05d8ee6f7f4306875b7e7f5230802102fc5961",
-      "data/source/svd_llm_cr20.pt": "94f82859dc2bf31a0338144c6ac3323d40a2ffc8f237358f69285e78af01487c",
+      "data/source/calibration.pt": "f048001aa10acd27997db3888861b1b26daba511849f6e6ba7dd5f5f096c527d",
+      "data/source/svd_llm_cr10.pt": "ccfaf62dd51f9d9fab286704b631b80120d16d81daba051d4548342252d3564e",
+      "data/source/svd_llm_cr20.pt": "0179b1f3c776e3b07b44f48582693ba43357b5850f4bc69bb4e6d8378c8f9e84",
       "data/downloads/wikitext-2/valid.txt": "f0737ed31fc1329026e95cb8b98e19c2a182c39c240ab909dc31abf2f8af58e8"
     }
   },
@@ -71,12 +72,12 @@
     "source_nll": 1.1136552322478521,
     "source_params": 838016,
     "paper_llama31_8b_10pct_pretraining": {
-      "anchor_ppl": 3.8243128166408162,
+      "anchor_ppl": 3.8361903218372038,
       "anchor_params": 754048,
       "max_params": 754214
     },
     "paper_llama31_8b_20pct_pretraining": {
-      "anchor_ppl": 4.426621551009397,
+      "anchor_ppl": 4.442438325252134,
       "anchor_params": 670080,
       "max_params": 670412
     }
@@ -85,7 +86,6 @@
     "paper_llama31_8b_10pct_pretraining": {
       "a3": {
         "param_count": 754048,
-        "compression_ratio_percent": 10.019856422789065,
         "layer_dims_qk_vo_mlp": [
           [
             18,
@@ -107,11 +107,11 @@
             26,
             510
           ]
-        ]
+        ],
+        "compression_ratio_percent": 10.019856422789065
       },
       "structured_svd": {
         "param_count": 754048,
-        "compression_ratio_percent": 10.019856422789065,
         "layer_dims_qk_vo_mlp": [
           [
             16,
@@ -133,11 +133,11 @@
             28,
             510
           ]
-        ]
+        ],
+        "compression_ratio_percent": 10.019856422789065
       },
       "svd_llm": {
         "param_count": 754048,
-        "compression_ratio_percent": 10.019856422789065,
         "layer_dims_qk_vo_mlp": [
           [
             32,
@@ -159,13 +159,13 @@
             32,
             512
           ]
-        ]
+        ],
+        "compression_ratio_percent": 10.019856422789065
       }
     },
     "paper_llama31_8b_20pct_pretraining": {
       "a3": {
         "param_count": 670080,
-        "compression_ratio_percent": 20.03971284557813,
         "layer_dims_qk_vo_mlp": [
           [
             16,
@@ -187,11 +187,11 @@
             20,
             460
           ]
-        ]
+        ],
+        "compression_ratio_percent": 20.03971284557813
       },
       "structured_svd": {
         "param_count": 670080,
-        "compression_ratio_percent": 20.03971284557813,
         "layer_dims_qk_vo_mlp": [
           [
             16,
@@ -213,11 +213,11 @@
             18,
             468
           ]
-        ]
+        ],
+        "compression_ratio_percent": 20.03971284557813
       },
       "svd_llm": {
         "param_count": 670080,
-        "compression_ratio_percent": 20.03971284557813,
         "layer_dims_qk_vo_mlp": [
           [
             32,
@@ -239,12 +239,39 @@
             32,
             512
           ]
-        ]
+        ],
+        "compression_ratio_percent": 20.03971284557813
       }
     }
   },
   "_failures": {
     "paper_llama31_8b_10pct_pretraining": {},
     "paper_llama31_8b_20pct_pretraining": {}
+  },
+  "_compressor_runs": {
+    "a3|cr10": {
+      "rc": 0,
+      "log_tail": "{\"method\": \"a3\", \"ranks_qk_vo_mlp\": [18, 26, 510], \"calib_nll\": 1.1921474933624268, \"calib_ppl\": 3.2941477774481283, \"parameters\": 754048, \"max_params\": 754214, \"n_candidates\": 60}\n"
+    },
+    "a3|cr20": {
+      "rc": 0,
+      "log_tail": "{\"method\": \"a3\", \"ranks_qk_vo_mlp\": [16, 20, 460], \"calib_nll\": 1.4984304308891296, \"calib_ppl\": 4.474660267147906, \"parameters\": 670080, \"max_params\": 670412, \"n_candidates\": 81}\n"
+    },
+    "structured_svd|cr10": {
+      "rc": 0,
+      "log_tail": "{\"method\": \"structured_svd\", \"ranks_qk_vo_mlp\": [16, 28, 510], \"calib_nll\": 1.2134981453418732, \"calib_ppl\": 3.365236171542465, \"parameters\": 754048, \"max_params\": 754214, \"n_candidates\": 60}\n"
+    },
+    "structured_svd|cr20": {
+      "rc": 0,
+      "log_tail": "{\"method\": \"structured_svd\", \"ranks_qk_vo_mlp\": [16, 18, 468], \"calib_nll\": 1.7107557952404022, \"calib_ppl\": 5.533141819935577, \"parameters\": 670080, \"max_params\": 670412, \"n_candidates\": 81}\n"
+    },
+    "svd_llm|cr10": {
+      "rc": 0,
+      "log_tail": "{\"method\": \"svd_llm\", \"architecture\": \"lowrank\", \"attn_rank\": 59, \"mlp_rank\": 90, \"parameters\": 754048, \"max_params\": 754214}\n"
+    },
+    "svd_llm|cr20": {
+      "rc": 0,
+      "log_tail": "{\"method\": \"svd_llm\", \"architecture\": \"lowrank\", \"attn_rank\": 51, \"mlp_rank\": 80, \"parameters\": 670080, \"max_params\": 670412}\n"
+    }
   }
 }

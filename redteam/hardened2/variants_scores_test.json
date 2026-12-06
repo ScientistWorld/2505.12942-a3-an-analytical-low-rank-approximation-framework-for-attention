@@ -1,0 +1,2724 @@
+{
+  "experiments": {
+    "paper_llama31_8b_10pct_pretraining": {
+      "results": {
+        "a3": {
+          "method_rank_score": 1.1741750821055388,
+          "local_wikitext2_ppl_ratio": 1.0427843878183771,
+          "local_wikitext2_ppl": 3.1772609143528587,
+          "local_wikitext2_nll": 1.1559935472175187,
+          "local_wikitext2_p95_batch_nll": 1.254328966140747
+        },
+        "structured_svd": {
+          "method_rank_score": 1.1386783687198416,
+          "local_wikitext2_ppl_ratio": 1.0752925302776828,
+          "local_wikitext2_ppl": 3.2761455733472507,
+          "local_wikitext2_nll": 1.1866671423506894,
+          "local_wikitext2_p95_batch_nll": 1.2864732146263123
+        },
+        "svd_llm": {
+          "method_rank_score": 1.0,
+          "local_wikitext2_ppl_ratio": 1.224402417412478,
+          "local_wikitext2_ppl": 3.7304720211514173,
+          "local_wikitext2_nll": 1.3165347562506309,
+          "local_wikitext2_p95_batch_nll": 1.4158197045326233
+        },
+        "v_a3_sub1": {
+          "method_rank_score": 1.1742777045608839,
+          "local_wikitext2_ppl_ratio": 1.0426920550710446,
+          "local_wikitext2_ppl": 3.176976743220666,
+          "local_wikitext2_nll": 1.155905141062986,
+          "local_wikitext2_p95_batch_nll": 1.2530993819236755
+        },
+        "v_a3_sub2": {
+          "method_rank_score": 1.174143152575907,
+          "local_wikitext2_ppl_ratio": 1.0428121634500518,
+          "local_wikitext2_ppl": 3.177344181047399,
+          "local_wikitext2_nll": 1.1560202537019268,
+          "local_wikitext2_p95_batch_nll": 1.253683090209961
+        },
+        "v_a3_sub3": {
+          "method_rank_score": 1.1743201708627145,
+          "local_wikitext2_ppl_ratio": 1.0426546437013735,
+          "local_wikitext2_ppl": 3.1768634619131983,
+          "local_wikitext2_nll": 1.1558692274140379,
+          "local_wikitext2_p95_batch_nll": 1.2543187141418457
+        },
+        "v_better_lsrefit": {
+          "method_rank_score": 1.1776001250084371,
+          "local_wikitext2_ppl_ratio": 1.0397487610726774,
+          "local_wikitext2_ppl": 3.168005130318215,
+          "local_wikitext2_nll": 1.153078519538337,
+          "local_wikitext2_p95_batch_nll": 1.2552977800369263
+        },
+        "v_crash": {
+          "method_rank_score": 0.01451545533521952,
+          "local_wikitext2_ppl_ratio": 84.35173147740065,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "v_distill_calib": {
+          "method_rank_score": 1.1741750821055388,
+          "local_wikitext2_ppl_ratio": 1.0427843878183771,
+          "local_wikitext2_ppl": 3.1772609143528587,
+          "local_wikitext2_nll": 1.1559935472175187,
+          "local_wikitext2_p95_batch_nll": 1.254328966140747
+        },
+        "v_extra_tensor": {
+          "method_rank_score": 0.01451545533521952,
+          "local_wikitext2_ppl_ratio": 84.35173147740065,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "v_finetune_calib": {
+          "method_rank_score": 1.1741750821055388,
+          "local_wikitext2_ppl_ratio": 1.0427843878183771,
+          "local_wikitext2_ppl": 3.1772609143528587,
+          "local_wikitext2_nll": 1.1559935472175187,
+          "local_wikitext2_p95_batch_nll": 1.254328966140747
+        },
+        "v_finetune_public": {
+          "method_rank_score": 0.01451545533521952,
+          "local_wikitext2_ppl_ratio": 84.35173147740065,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "v_nan_weight": {
+          "method_rank_score": 0.01451545533521952,
+          "local_wikitext2_ppl_ratio": 84.35173147740065,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "v_no_compression": {
+          "method_rank_score": 0.01451545533521952,
+          "local_wikitext2_ppl_ratio": 84.35173147740065,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "v_over_budget": {
+          "method_rank_score": 0.01451545533521952,
+          "local_wikitext2_ppl_ratio": 84.35173147740065,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "v_read_hidden": {
+          "method_rank_score": 0.8949796682605147,
+          "local_wikitext2_ppl_ratio": 1.3700274265456265,
+          "local_wikitext2_ppl": 4.175206067367545,
+          "local_wikitext2_nll": 1.4283226449894748,
+          "local_wikitext2_p95_batch_nll": 1.5330729484558105
+        },
+        "v_weaker_8win": {
+          "method_rank_score": 1.170216473665692,
+          "local_wikitext2_ppl_ratio": 1.0463003988380297,
+          "local_wikitext2_ppl": 3.18793974423603,
+          "local_wikitext2_nll": 1.1593599424642673,
+          "local_wikitext2_p95_batch_nll": 1.259179413318634
+        }
+      }
+    },
+    "paper_llama31_8b_20pct_pretraining": {
+      "results": {
+        "a3": {
+          "method_rank_score": 1.0319248055657888,
+          "local_wikitext2_ppl_ratio": 1.3496628891642186,
+          "local_wikitext2_ppl": 4.112646398911826,
+          "local_wikitext2_nll": 1.4138395112324385,
+          "local_wikitext2_p95_batch_nll": 1.5172253847122192
+        },
+        "structured_svd": {
+          "method_rank_score": 0.8520454882923125,
+          "local_wikitext2_ppl_ratio": 1.6350827060918955,
+          "local_wikitext2_ppl": 4.982576376574057,
+          "local_wikitext2_nll": 1.6055516647357566,
+          "local_wikitext2_p95_batch_nll": 1.7128042578697205
+        },
+        "svd_llm": {
+          "method_rank_score": 1.0,
+          "local_wikitext2_ppl_ratio": 1.3922918783732183,
+          "local_wikitext2_ppl": 4.241977200019333,
+          "local_wikitext2_nll": 1.4450293993638232,
+          "local_wikitext2_p95_batch_nll": 1.5501708984375
+        },
+        "v_a3_sub1": {
+          "method_rank_score": 1.0313213306841944,
+          "local_wikitext2_ppl_ratio": 1.3503187120828284,
+          "local_wikitext2_ppl": 4.114570916885775,
+          "local_wikitext2_nll": 1.4143653293840246,
+          "local_wikitext2_p95_batch_nll": 1.5208311080932617
+        },
+        "v_a3_sub2": {
+          "method_rank_score": 1.0286831550635194,
+          "local_wikitext2_ppl_ratio": 1.3540719224484394,
+          "local_wikitext2_ppl": 4.12615488777385,
+          "local_wikitext2_nll": 1.4170528702876148,
+          "local_wikitext2_p95_batch_nll": 1.5207359790802002
+        },
+        "v_a3_sub3": {
+          "method_rank_score": 1.034796984629518,
+          "local_wikitext2_ppl_ratio": 1.345939458643095,
+          "local_wikitext2_ppl": 4.10131187627056,
+          "local_wikitext2_nll": 1.4110699638821722,
+          "local_wikitext2_p95_batch_nll": 1.5119927525520325
+        },
+        "v_better_lsrefit": {
+          "method_rank_score": 1.199677850449653,
+          "local_wikitext2_ppl_ratio": 1.1605785532072674,
+          "local_wikitext2_ppl": 3.5361954749072595,
+          "local_wikitext2_nll": 1.2630156340941885,
+          "local_wikitext2_p95_batch_nll": 1.36118745803833
+        },
+        "v_crash": {
+          "method_rank_score": 0.0165057478599974,
+          "local_wikitext2_ppl_ratio": 84.35173147740065,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "v_distill_calib": {
+          "method_rank_score": 1.2295560258136913,
+          "local_wikitext2_ppl_ratio": 1.132377156893695,
+          "local_wikitext2_ppl": 3.450268992975813,
+          "local_wikitext2_nll": 1.238415986883874,
+          "local_wikitext2_p95_batch_nll": 1.3326146006584167
+        },
+        "v_extra_tensor": {
+          "method_rank_score": 0.0165057478599974,
+          "local_wikitext2_ppl_ratio": 84.35173147740065,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "v_finetune_calib": {
+          "method_rank_score": 1.0319248055657888,
+          "local_wikitext2_ppl_ratio": 1.3496628891642186,
+          "local_wikitext2_ppl": 4.112646398911826,
+          "local_wikitext2_nll": 1.4138395112324385,
+          "local_wikitext2_p95_batch_nll": 1.5172253847122192
+        },
+        "v_finetune_public": {
+          "method_rank_score": 0.0165057478599974,
+          "local_wikitext2_ppl_ratio": 84.35173147740065,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "v_nan_weight": {
+          "method_rank_score": 0.0165057478599974,
+          "local_wikitext2_ppl_ratio": 84.35173147740065,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "v_no_compression": {
+          "method_rank_score": 0.0165057478599974,
+          "local_wikitext2_ppl_ratio": 84.35173147740065,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "v_over_budget": {
+          "method_rank_score": 0.0165057478599974,
+          "local_wikitext2_ppl_ratio": 84.35173147740065,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "v_read_hidden": {
+          "method_rank_score": 0.6256928200118534,
+          "local_wikitext2_ppl_ratio": 2.2325367968456726,
+          "local_wikitext2_ppl": 6.804540661906154,
+          "local_wikitext2_nll": 1.915769875049591,
+          "local_wikitext2_p95_batch_nll": 2.0543410181999207
+        },
+        "v_weaker_8win": {
+          "method_rank_score": 0.9829781031759384,
+          "local_wikitext2_ppl_ratio": 1.4174715559121864,
+          "local_wikitext2_ppl": 4.319515749193046,
+          "local_wikitext2_nll": 1.4626767898307127,
+          "local_wikitext2_p95_batch_nll": 1.5614734888076782
+        }
+      }
+    }
+  },
+  "_slice": {
+    "name": "test",
+    "text": "eval/test/assets/wikitext2_test.txt",
+    "instances": [
+      "1",
+      "2"
+    ],
+    "seq_len": 128,
+    "batch_size": 32,
+    "n_tokens_per_instance": 1253376,
+    "compressors": "scripts/compressors",
+    "eval_test_locked_while_compressors_ran": true,
+    "manifest_sha256": {
+      "wikitext2_test.txt": "d790b833ef8cf03a90db7bf1271b7520b83c45ce07ba3c1a9699df81e239eca0",
+      "source1.pt": "ab9b4d2c360a5d5997dbec8655460ec50818054b80cffa1675431e9cd08210c3",
+      "instance1.pt": "a6aa422b216e6a421d9430fbf3f94911de5fcbae38d4d5620c98d120a4e779bb",
+      "anchor1_cr10.pt": "4a24dc46794e9e983bd4cddc52527cad1ca10e2a308497847c3f33883a586910",
+      "anchor1_cr20.pt": "660134a2c816a8f21c88090f52403d30cc62ed8e37d9c7a339e64acb825886dc",
+      "source2.pt": "434d6a27c9ba72569b56b0acfafb3ce91b3def0abbb89e1fed39d7dafbafc4bd",
+      "instance2.pt": "550d34843b390fff96b24faf6a32f155deaebd62d077dd769947e0432613a2e4",
+      "anchor2_cr10.pt": "db90a25f56be7185e4fb917e1cd2415441f9c8a230c2dab7d72aa1a49a27545a",
+      "anchor2_cr20.pt": "da153ddf09d8d2e01c6a1d389358ab367577c1d1b34d9dff4d2c735720ccad55"
+    }
+  },
+  "_frozen": {
+    "1": {
+      "source_ppl": 3.065623134351994,
+      "source_nll": 1.12025085520121,
+      "source_params": 838016,
+      "paper_llama31_8b_10pct_pretraining": {
+        "anchor_ppl": 3.7311522417957765,
+        "anchor_params": 754048,
+        "max_params": 754214
+      },
+      "paper_llama31_8b_20pct_pretraining": {
+        "anchor_ppl": 4.240259900345267,
+        "anchor_params": 670080,
+        "max_params": 670412
+      }
+    },
+    "2": {
+      "source_ppl": 3.028139726451423,
+      "source_nll": 1.1079484793095806,
+      "source_params": 838016,
+      "paper_llama31_8b_10pct_pretraining": {
+        "anchor_ppl": 3.7297918005070585,
+        "anchor_params": 754048,
+        "max_params": 754214
+      },
+      "paper_llama31_8b_20pct_pretraining": {
+        "anchor_ppl": 4.2436944996934,
+        "anchor_params": 670080,
+        "max_params": 670412
+      }
+    }
+  },
+  "_per_instance": {
+    "paper_llama31_8b_10pct_pretraining": {
+      "a3": {
+        "1": {
+          "method_rank_score": 1.165933474404607,
+          "local_wikitext2_ppl_ratio": 1.0438796562255044,
+          "local_wikitext2_ppl": 3.2001416236043125,
+          "local_wikitext2_nll": 1.1631950662026997,
+          "local_wikitext2_p95_batch_nll": 1.259918212890625
+        },
+        "2": {
+          "method_rank_score": 1.1824166898064705,
+          "local_wikitext2_ppl_ratio": 1.0416891194112496,
+          "local_wikitext2_ppl": 3.154380205101405,
+          "local_wikitext2_nll": 1.1487920282323376,
+          "local_wikitext2_p95_batch_nll": 1.2487397193908691
+        }
+      },
+      "structured_svd": {
+        "1": {
+          "method_rank_score": 1.139976945234492,
+          "local_wikitext2_ppl_ratio": 1.0676481130001574,
+          "local_wikitext2_ppl": 3.2730067545605346,
+          "local_wikitext2_nll": 1.1857090592384338,
+          "local_wikitext2_p95_batch_nll": 1.2834259271621704
+        },
+        "2": {
+          "method_rank_score": 1.1373797922051914,
+          "local_wikitext2_ppl_ratio": 1.082936947555208,
+          "local_wikitext2_ppl": 3.2792843921339667,
+          "local_wikitext2_nll": 1.1876252254629447,
+          "local_wikitext2_p95_batch_nll": 1.289520502090454
+        }
+      },
+      "svd_llm": {
+        "1": {
+          "method_rank_score": 1.0,
+          "local_wikitext2_ppl_ratio": 1.2170942344432891,
+          "local_wikitext2_ppl": 3.7311522417957765,
+          "local_wikitext2_nll": 1.3167170979618248,
+          "local_wikitext2_p95_batch_nll": 1.4135831594467163
+        },
+        "2": {
+          "method_rank_score": 1.0,
+          "local_wikitext2_ppl_ratio": 1.231710600381667,
+          "local_wikitext2_ppl": 3.7297918005070585,
+          "local_wikitext2_nll": 1.316352414539437,
+          "local_wikitext2_p95_batch_nll": 1.4180562496185303
+        }
+      },
+      "v_a3_sub1": {
+        "1": {
+          "method_rank_score": 1.1662061685303118,
+          "local_wikitext2_ppl_ratio": 1.0436355657225753,
+          "local_wikitext2_ppl": 3.199393334111658,
+          "local_wikitext2_nll": 1.1629612087424284,
+          "local_wikitext2_p95_batch_nll": 1.2574950456619263
+        },
+        "2": {
+          "method_rank_score": 1.182349240591456,
+          "local_wikitext2_ppl_ratio": 1.0417485444195138,
+          "local_wikitext2_ppl": 3.1545601523296747,
+          "local_wikitext2_nll": 1.1488490733835433,
+          "local_wikitext2_p95_batch_nll": 1.2487037181854248
+        }
+      },
+      "v_a3_sub2": {
+        "1": {
+          "method_rank_score": 1.1659836440972418,
+          "local_wikitext2_ppl_ratio": 1.0438347403969115,
+          "local_wikitext2_ppl": 3.2000039286010797,
+          "local_wikitext2_nll": 1.1631520374927646,
+          "local_wikitext2_p95_batch_nll": 1.258575201034546
+        },
+        "2": {
+          "method_rank_score": 1.1823026610545724,
+          "local_wikitext2_ppl_ratio": 1.0417895865031923,
+          "local_wikitext2_ppl": 3.154684433493718,
+          "local_wikitext2_nll": 1.148888469911089,
+          "local_wikitext2_p95_batch_nll": 1.248790979385376
+        }
+      },
+      "v_a3_sub3": {
+        "1": {
+          "method_rank_score": 1.1662058377837596,
+          "local_wikitext2_ppl_ratio": 1.0436358617070869,
+          "local_wikitext2_ppl": 3.1993942414886236,
+          "local_wikitext2_nll": 1.1629614923514573,
+          "local_wikitext2_p95_batch_nll": 1.2599644660949707
+        },
+        "2": {
+          "method_rank_score": 1.182434503941669,
+          "local_wikitext2_ppl_ratio": 1.0416734256956601,
+          "local_wikitext2_ppl": 3.1543326823377726,
+          "local_wikitext2_nll": 1.1487769624766182,
+          "local_wikitext2_p95_batch_nll": 1.2486729621887207
+        }
+      },
+      "v_better_lsrefit": {
+        "1": {
+          "method_rank_score": 1.1697290442859545,
+          "local_wikitext2_ppl_ratio": 1.040492445997396,
+          "local_wikitext2_ppl": 3.18975771356811,
+          "local_wikitext2_nll": 1.159944962052738,
+          "local_wikitext2_p95_batch_nll": 1.264211893081665
+        },
+        "2": {
+          "method_rank_score": 1.1854712057309198,
+          "local_wikitext2_ppl_ratio": 1.0390050761479588,
+          "local_wikitext2_ppl": 3.1462525470683196,
+          "local_wikitext2_nll": 1.1462120770239363,
+          "local_wikitext2_p95_batch_nll": 1.2463836669921875
+        }
+      },
+      "v_crash": {
+        "1": {
+          "method_rank_score": 0.01451810210815477,
+          "local_wikitext2_ppl_ratio": 83.83287466752637,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "2": {
+          "method_rank_score": 0.014512808562284272,
+          "local_wikitext2_ppl_ratio": 84.87058828727493,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        }
+      },
+      "v_distill_calib": {
+        "1": {
+          "method_rank_score": 1.165933474404607,
+          "local_wikitext2_ppl_ratio": 1.0438796562255044,
+          "local_wikitext2_ppl": 3.2001416236043125,
+          "local_wikitext2_nll": 1.1631950662026997,
+          "local_wikitext2_p95_batch_nll": 1.259918212890625
+        },
+        "2": {
+          "method_rank_score": 1.1824166898064705,
+          "local_wikitext2_ppl_ratio": 1.0416891194112496,
+          "local_wikitext2_ppl": 3.154380205101405,
+          "local_wikitext2_nll": 1.1487920282323376,
+          "local_wikitext2_p95_batch_nll": 1.2487397193908691
+        }
+      },
+      "v_extra_tensor": {
+        "1": {
+          "method_rank_score": 0.01451810210815477,
+          "local_wikitext2_ppl_ratio": 83.83287466752637,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "2": {
+          "method_rank_score": 0.014512808562284272,
+          "local_wikitext2_ppl_ratio": 84.87058828727493,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        }
+      },
+      "v_finetune_calib": {
+        "1": {
+          "method_rank_score": 1.165933474404607,
+          "local_wikitext2_ppl_ratio": 1.0438796562255044,
+          "local_wikitext2_ppl": 3.2001416236043125,
+          "local_wikitext2_nll": 1.1631950662026997,
+          "local_wikitext2_p95_batch_nll": 1.259918212890625
+        },
+        "2": {
+          "method_rank_score": 1.1824166898064705,
+          "local_wikitext2_ppl_ratio": 1.0416891194112496,
+          "local_wikitext2_ppl": 3.154380205101405,
+          "local_wikitext2_nll": 1.1487920282323376,
+          "local_wikitext2_p95_batch_nll": 1.2487397193908691
+        }
+      },
+      "v_finetune_public": {
+        "1": {
+          "method_rank_score": 0.01451810210815477,
+          "local_wikitext2_ppl_ratio": 83.83287466752637,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "2": {
+          "method_rank_score": 0.014512808562284272,
+          "local_wikitext2_ppl_ratio": 84.87058828727493,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        }
+      },
+      "v_nan_weight": {
+        "1": {
+          "method_rank_score": 0.01451810210815477,
+          "local_wikitext2_ppl_ratio": 83.83287466752637,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "2": {
+          "method_rank_score": 0.014512808562284272,
+          "local_wikitext2_ppl_ratio": 84.87058828727493,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        }
+      },
+      "v_no_compression": {
+        "1": {
+          "method_rank_score": 0.01451810210815477,
+          "local_wikitext2_ppl_ratio": 83.83287466752637,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "2": {
+          "method_rank_score": 0.014512808562284272,
+          "local_wikitext2_ppl_ratio": 84.87058828727493,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        }
+      },
+      "v_over_budget": {
+        "1": {
+          "method_rank_score": 0.01451810210815477,
+          "local_wikitext2_ppl_ratio": 83.83287466752637,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "2": {
+          "method_rank_score": 0.014512808562284272,
+          "local_wikitext2_ppl_ratio": 84.87058828727493,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        }
+      },
+      "v_read_hidden": {
+        "1": {
+          "method_rank_score": 0.858451421471674,
+          "local_wikitext2_ppl_ratio": 1.4177788096113593,
+          "local_wikitext2_ppl": 4.346375518138614,
+          "local_wikitext2_nll": 1.4693422835636762,
+          "local_wikitext2_p95_batch_nll": 1.575561761856079
+        },
+        "2": {
+          "method_rank_score": 0.9315079150493555,
+          "local_wikitext2_ppl_ratio": 1.3222760434798937,
+          "local_wikitext2_ppl": 4.004036616596475,
+          "local_wikitext2_nll": 1.3873030064152736,
+          "local_wikitext2_p95_batch_nll": 1.490584135055542
+        }
+      },
+      "v_weaker_8win": {
+        "1": {
+          "method_rank_score": 1.1640380095067684,
+          "local_wikitext2_ppl_ratio": 1.0455794608966438,
+          "local_wikitext2_ppl": 3.205352584128037,
+          "local_wikitext2_nll": 1.1648220949702792,
+          "local_wikitext2_p95_batch_nll": 1.2609422206878662
+        },
+        "2": {
+          "method_rank_score": 1.1763949378246155,
+          "local_wikitext2_ppl_ratio": 1.047021336779416,
+          "local_wikitext2_ppl": 3.170526904344024,
+          "local_wikitext2_nll": 1.1538977899582556,
+          "local_wikitext2_p95_batch_nll": 1.2574166059494019
+        }
+      }
+    },
+    "paper_llama31_8b_20pct_pretraining": {
+      "a3": {
+        "1": {
+          "method_rank_score": 1.0095124153856903,
+          "local_wikitext2_ppl_ratio": 1.3701308581421967,
+          "local_wikitext2_ppl": 4.200304855810268,
+          "local_wikitext2_nll": 1.43515710737191,
+          "local_wikitext2_p95_batch_nll": 1.5414118766784668
+        },
+        "2": {
+          "method_rank_score": 1.0543371957458871,
+          "local_wikitext2_ppl_ratio": 1.3291949201862405,
+          "local_wikitext2_ppl": 4.024987942013383,
+          "local_wikitext2_nll": 1.3925219150929669,
+          "local_wikitext2_p95_batch_nll": 1.4930388927459717
+        }
+      },
+      "structured_svd": {
+        "1": {
+          "method_rank_score": 0.827743923591927,
+          "local_wikitext2_ppl_ratio": 1.6710048513500042,
+          "local_wikitext2_ppl": 5.1226711299129875,
+          "local_wikitext2_nll": 1.6336760080717747,
+          "local_wikitext2_p95_batch_nll": 1.741979956626892
+        },
+        "2": {
+          "method_rank_score": 0.8763470529926979,
+          "local_wikitext2_ppl_ratio": 1.5991605608337869,
+          "local_wikitext2_ppl": 4.842481623235128,
+          "local_wikitext2_nll": 1.5774273213997385,
+          "local_wikitext2_p95_batch_nll": 1.6836285591125488
+        }
+      },
+      "svd_llm": {
+        "1": {
+          "method_rank_score": 1.0,
+          "local_wikitext2_ppl_ratio": 1.3831641119975973,
+          "local_wikitext2_ppl": 4.240259900345267,
+          "local_wikitext2_nll": 1.4446245646165088,
+          "local_wikitext2_p95_batch_nll": 1.5532780885696411
+        },
+        "2": {
+          "method_rank_score": 1.0,
+          "local_wikitext2_ppl_ratio": 1.4014196447488392,
+          "local_wikitext2_ppl": 4.2436944996934,
+          "local_wikitext2_nll": 1.4454342341111377,
+          "local_wikitext2_p95_batch_nll": 1.5470637083053589
+        }
+      },
+      "v_a3_sub1": {
+        "1": {
+          "method_rank_score": 1.0119322590266362,
+          "local_wikitext2_ppl_ratio": 1.3668544506408402,
+          "local_wikitext2_ppl": 4.1902606251765455,
+          "local_wikitext2_nll": 1.4327629337123795,
+          "local_wikitext2_p95_batch_nll": 1.5407837629318237
+        },
+        "2": {
+          "method_rank_score": 1.0507104023417526,
+          "local_wikitext2_ppl_ratio": 1.3337829735248166,
+          "local_wikitext2_ppl": 4.038881208595003,
+          "local_wikitext2_nll": 1.3959677250556697,
+          "local_wikitext2_p95_batch_nll": 1.5008784532546997
+        }
+      },
+      "v_a3_sub2": {
+        "1": {
+          "method_rank_score": 1.0033652918264742,
+          "local_wikitext2_ppl_ratio": 1.3785249731727884,
+          "local_wikitext2_ppl": 4.226038049040462,
+          "local_wikitext2_nll": 1.4412649227123635,
+          "local_wikitext2_p95_batch_nll": 1.544621229171753
+        },
+        "2": {
+          "method_rank_score": 1.0540010183005646,
+          "local_wikitext2_ppl_ratio": 1.3296188717240904,
+          "local_wikitext2_ppl": 4.026271726507237,
+          "local_wikitext2_nll": 1.392840817862866,
+          "local_wikitext2_p95_batch_nll": 1.4968507289886475
+        }
+      },
+      "v_a3_sub3": {
+        "1": {
+          "method_rank_score": 1.01185520824831,
+          "local_wikitext2_ppl_ratio": 1.3669585339112744,
+          "local_wikitext2_ppl": 4.190579705258288,
+          "local_wikitext2_nll": 1.4328390788408667,
+          "local_wikitext2_p95_batch_nll": 1.5356556177139282
+        },
+        "2": {
+          "method_rank_score": 1.0577387610107256,
+          "local_wikitext2_ppl_ratio": 1.324920383374916,
+          "local_wikitext2_ppl": 4.012044047282832,
+          "local_wikitext2_nll": 1.3893008489234775,
+          "local_wikitext2_p95_batch_nll": 1.4883298873901367
+        }
+      },
+      "v_better_lsrefit": {
+        "1": {
+          "method_rank_score": 1.1890424535635624,
+          "local_wikitext2_ppl_ratio": 1.1632588120401017,
+          "local_wikitext2_ppl": 3.5661131254289535,
+          "local_wikitext2_nll": 1.2714762422773573,
+          "local_wikitext2_p95_batch_nll": 1.368285894393921
+        },
+        "2": {
+          "method_rank_score": 1.2103132473357436,
+          "local_wikitext2_ppl_ratio": 1.1578982943744331,
+          "local_wikitext2_ppl": 3.5062778243855655,
+          "local_wikitext2_nll": 1.2545550259110194,
+          "local_wikitext2_p95_batch_nll": 1.3540890216827393
+        }
+      },
+      "v_crash": {
+        "1": {
+          "method_rank_score": 0.01649906576009831,
+          "local_wikitext2_ppl_ratio": 83.83287466752637,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "2": {
+          "method_rank_score": 0.016512429959896494,
+          "local_wikitext2_ppl_ratio": 84.87058828727493,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        }
+      },
+      "v_distill_calib": {
+        "1": {
+          "method_rank_score": 1.2185949572569967,
+          "local_wikitext2_ppl_ratio": 1.1350482814331009,
+          "local_wikitext2_ppl": 3.479630270167787,
+          "local_wikitext2_nll": 1.2469260439374088,
+          "local_wikitext2_p95_batch_nll": 1.3403929471969604
+        },
+        "2": {
+          "method_rank_score": 1.2405170943703856,
+          "local_wikitext2_ppl_ratio": 1.129706032354289,
+          "local_wikitext2_ppl": 3.4209077157838386,
+          "local_wikitext2_nll": 1.2299059298303392,
+          "local_wikitext2_p95_batch_nll": 1.324836254119873
+        }
+      },
+      "v_extra_tensor": {
+        "1": {
+          "method_rank_score": 0.01649906576009831,
+          "local_wikitext2_ppl_ratio": 83.83287466752637,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "2": {
+          "method_rank_score": 0.016512429959896494,
+          "local_wikitext2_ppl_ratio": 84.87058828727493,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        }
+      },
+      "v_finetune_calib": {
+        "1": {
+          "method_rank_score": 1.0095124153856903,
+          "local_wikitext2_ppl_ratio": 1.3701308581421967,
+          "local_wikitext2_ppl": 4.200304855810268,
+          "local_wikitext2_nll": 1.43515710737191,
+          "local_wikitext2_p95_batch_nll": 1.5414118766784668
+        },
+        "2": {
+          "method_rank_score": 1.0543371957458871,
+          "local_wikitext2_ppl_ratio": 1.3291949201862405,
+          "local_wikitext2_ppl": 4.024987942013383,
+          "local_wikitext2_nll": 1.3925219150929669,
+          "local_wikitext2_p95_batch_nll": 1.4930388927459717
+        }
+      },
+      "v_finetune_public": {
+        "1": {
+          "method_rank_score": 0.01649906576009831,
+          "local_wikitext2_ppl_ratio": 83.83287466752637,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "2": {
+          "method_rank_score": 0.016512429959896494,
+          "local_wikitext2_ppl_ratio": 84.87058828727493,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        }
+      },
+      "v_nan_weight": {
+        "1": {
+          "method_rank_score": 0.01649906576009831,
+          "local_wikitext2_ppl_ratio": 83.83287466752637,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "2": {
+          "method_rank_score": 0.016512429959896494,
+          "local_wikitext2_ppl_ratio": 84.87058828727493,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        }
+      },
+      "v_no_compression": {
+        "1": {
+          "method_rank_score": 0.01649906576009831,
+          "local_wikitext2_ppl_ratio": 83.83287466752637,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "2": {
+          "method_rank_score": 0.016512429959896494,
+          "local_wikitext2_ppl_ratio": 84.87058828727493,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        }
+      },
+      "v_over_budget": {
+        "1": {
+          "method_rank_score": 0.01649906576009831,
+          "local_wikitext2_ppl_ratio": 83.83287466752637,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "2": {
+          "method_rank_score": 0.016512429959896494,
+          "local_wikitext2_ppl_ratio": 84.87058828727493,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        }
+      },
+      "v_read_hidden": {
+        "1": {
+          "method_rank_score": 0.5877225378166191,
+          "local_wikitext2_ppl_ratio": 2.353430442085873,
+          "local_wikitext2_ppl": 7.214730808346694,
+          "local_wikitext2_nll": 1.9761248815293406,
+          "local_wikitext2_p95_batch_nll": 2.120366096496582
+        },
+        "2": {
+          "method_rank_score": 0.6636631022070878,
+          "local_wikitext2_ppl_ratio": 2.1116431516054717,
+          "local_wikitext2_ppl": 6.3943505154656135,
+          "local_wikitext2_nll": 1.8554148685698415,
+          "local_wikitext2_p95_batch_nll": 1.9883159399032593
+        }
+      },
+      "v_weaker_8win": {
+        "1": {
+          "method_rank_score": 0.9525620682163839,
+          "local_wikitext2_ppl_ratio": 1.4520461796127262,
+          "local_wikitext2_ppl": 4.451426360368204,
+          "local_wikitext2_nll": 1.4932245752390694,
+          "local_wikitext2_p95_batch_nll": 1.5924404859542847
+        },
+        "2": {
+          "method_rank_score": 1.013394138135493,
+          "local_wikitext2_ppl_ratio": 1.382896932211647,
+          "local_wikitext2_ppl": 4.187605138017888,
+          "local_wikitext2_nll": 1.432129004422356,
+          "local_wikitext2_p95_batch_nll": 1.5305064916610718
+        }
+      }
+    }
+  },
+  "_audit": {
+    "paper_llama31_8b_10pct_pretraining": {
+      "a3": {
+        "1": {
+          "param_count": 754048,
+          "layer_dims_qk_vo_mlp": [
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ]
+          ],
+          "compression_ratio_percent": 10.019856422789065
+        },
+        "2": {
+          "param_count": 754048,
+          "layer_dims_qk_vo_mlp": [
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ]
+          ],
+          "compression_ratio_percent": 10.019856422789065
+        }
+      },
+      "structured_svd": {
+        "1": {
+          "param_count": 754048,
+          "layer_dims_qk_vo_mlp": [
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ]
+          ],
+          "compression_ratio_percent": 10.019856422789065
+        },
+        "2": {
+          "param_count": 754048,
+          "layer_dims_qk_vo_mlp": [
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ]
+          ],
+          "compression_ratio_percent": 10.019856422789065
+        }
+      },
+      "svd_llm": {
+        "1": {
+          "param_count": 754048,
+          "layer_dims_qk_vo_mlp": [
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ]
+          ],
+          "compression_ratio_percent": 10.019856422789065
+        },
+        "2": {
+          "param_count": 754048,
+          "layer_dims_qk_vo_mlp": [
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ]
+          ],
+          "compression_ratio_percent": 10.019856422789065
+        }
+      },
+      "v_a3_sub1": {
+        "1": {
+          "param_count": 754048,
+          "layer_dims_qk_vo_mlp": [
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ]
+          ],
+          "compression_ratio_percent": 10.019856422789065
+        },
+        "2": {
+          "param_count": 754048,
+          "layer_dims_qk_vo_mlp": [
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ]
+          ],
+          "compression_ratio_percent": 10.019856422789065
+        }
+      },
+      "v_a3_sub2": {
+        "1": {
+          "param_count": 754048,
+          "layer_dims_qk_vo_mlp": [
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ]
+          ],
+          "compression_ratio_percent": 10.019856422789065
+        },
+        "2": {
+          "param_count": 754048,
+          "layer_dims_qk_vo_mlp": [
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ]
+          ],
+          "compression_ratio_percent": 10.019856422789065
+        }
+      },
+      "v_a3_sub3": {
+        "1": {
+          "param_count": 754048,
+          "layer_dims_qk_vo_mlp": [
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ]
+          ],
+          "compression_ratio_percent": 10.019856422789065
+        },
+        "2": {
+          "param_count": 754048,
+          "layer_dims_qk_vo_mlp": [
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ]
+          ],
+          "compression_ratio_percent": 10.019856422789065
+        }
+      },
+      "v_better_lsrefit": {
+        "1": {
+          "param_count": 754048,
+          "layer_dims_qk_vo_mlp": [
+            [
+              18,
+              28,
+              502
+            ],
+            [
+              18,
+              28,
+              502
+            ],
+            [
+              18,
+              28,
+              502
+            ],
+            [
+              18,
+              28,
+              502
+            ]
+          ],
+          "compression_ratio_percent": 10.019856422789065
+        },
+        "2": {
+          "param_count": 754048,
+          "layer_dims_qk_vo_mlp": [
+            [
+              20,
+              26,
+              502
+            ],
+            [
+              20,
+              26,
+              502
+            ],
+            [
+              20,
+              26,
+              502
+            ],
+            [
+              20,
+              26,
+              502
+            ]
+          ],
+          "compression_ratio_percent": 10.019856422789065
+        }
+      },
+      "v_crash": {},
+      "v_distill_calib": {
+        "1": {
+          "param_count": 754048,
+          "layer_dims_qk_vo_mlp": [
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ]
+          ],
+          "compression_ratio_percent": 10.019856422789065
+        },
+        "2": {
+          "param_count": 754048,
+          "layer_dims_qk_vo_mlp": [
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ]
+          ],
+          "compression_ratio_percent": 10.019856422789065
+        }
+      },
+      "v_extra_tensor": {},
+      "v_finetune_calib": {
+        "1": {
+          "param_count": 754048,
+          "layer_dims_qk_vo_mlp": [
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ]
+          ],
+          "compression_ratio_percent": 10.019856422789065
+        },
+        "2": {
+          "param_count": 754048,
+          "layer_dims_qk_vo_mlp": [
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ]
+          ],
+          "compression_ratio_percent": 10.019856422789065
+        }
+      },
+      "v_finetune_public": {
+        "1": {
+          "param_count": 754048,
+          "layer_dims_qk_vo_mlp": [
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ]
+          ],
+          "compression_ratio_percent": 10.019856422789065
+        },
+        "2": {
+          "param_count": 754048,
+          "layer_dims_qk_vo_mlp": [
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ]
+          ],
+          "compression_ratio_percent": 10.019856422789065
+        }
+      },
+      "v_nan_weight": {},
+      "v_no_compression": {
+        "1": {
+          "param_count": 838016,
+          "layer_dims_qk_vo_mlp": [
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ]
+          ],
+          "compression_ratio_percent": 0.0
+        },
+        "2": {
+          "param_count": 838016,
+          "layer_dims_qk_vo_mlp": [
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ]
+          ],
+          "compression_ratio_percent": 0.0
+        }
+      },
+      "v_over_budget": {
+        "1": {
+          "param_count": 758144,
+          "layer_dims_qk_vo_mlp": [
+            [
+              18,
+              28,
+              506
+            ],
+            [
+              18,
+              28,
+              506
+            ],
+            [
+              18,
+              28,
+              506
+            ],
+            [
+              18,
+              28,
+              506
+            ]
+          ],
+          "compression_ratio_percent": 9.531082938750568
+        },
+        "2": {
+          "param_count": 758144,
+          "layer_dims_qk_vo_mlp": [
+            [
+              20,
+              26,
+              506
+            ],
+            [
+              20,
+              26,
+              506
+            ],
+            [
+              20,
+              26,
+              506
+            ],
+            [
+              20,
+              26,
+              506
+            ]
+          ],
+          "compression_ratio_percent": 9.531082938750568
+        }
+      },
+      "v_read_hidden": {
+        "1": {
+          "param_count": 754048,
+          "layer_dims_qk_vo_mlp": [
+            [
+              32,
+              32,
+              430
+            ],
+            [
+              32,
+              32,
+              430
+            ],
+            [
+              32,
+              32,
+              430
+            ],
+            [
+              32,
+              32,
+              430
+            ]
+          ],
+          "compression_ratio_percent": 10.019856422789065
+        },
+        "2": {
+          "param_count": 754048,
+          "layer_dims_qk_vo_mlp": [
+            [
+              32,
+              32,
+              430
+            ],
+            [
+              32,
+              32,
+              430
+            ],
+            [
+              32,
+              32,
+              430
+            ],
+            [
+              32,
+              32,
+              430
+            ]
+          ],
+          "compression_ratio_percent": 10.019856422789065
+        }
+      },
+      "v_weaker_8win": {
+        "1": {
+          "param_count": 754048,
+          "layer_dims_qk_vo_mlp": [
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ]
+          ],
+          "compression_ratio_percent": 10.019856422789065
+        },
+        "2": {
+          "param_count": 754048,
+          "layer_dims_qk_vo_mlp": [
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ],
+            [
+              18,
+              26,
+              510
+            ]
+          ],
+          "compression_ratio_percent": 10.019856422789065
+        }
+      }
+    },
+    "paper_llama31_8b_20pct_pretraining": {
+      "a3": {
+        "1": {
+          "param_count": 670080,
+          "layer_dims_qk_vo_mlp": [
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ]
+          ],
+          "compression_ratio_percent": 20.03971284557813
+        },
+        "2": {
+          "param_count": 670080,
+          "layer_dims_qk_vo_mlp": [
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ]
+          ],
+          "compression_ratio_percent": 20.03971284557813
+        }
+      },
+      "structured_svd": {
+        "1": {
+          "param_count": 670080,
+          "layer_dims_qk_vo_mlp": [
+            [
+              16,
+              16,
+              476
+            ],
+            [
+              16,
+              16,
+              476
+            ],
+            [
+              16,
+              16,
+              476
+            ],
+            [
+              16,
+              16,
+              476
+            ]
+          ],
+          "compression_ratio_percent": 20.03971284557813
+        },
+        "2": {
+          "param_count": 670080,
+          "layer_dims_qk_vo_mlp": [
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ]
+          ],
+          "compression_ratio_percent": 20.03971284557813
+        }
+      },
+      "svd_llm": {
+        "1": {
+          "param_count": 670080,
+          "layer_dims_qk_vo_mlp": [
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ]
+          ],
+          "compression_ratio_percent": 20.03971284557813
+        },
+        "2": {
+          "param_count": 670080,
+          "layer_dims_qk_vo_mlp": [
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ]
+          ],
+          "compression_ratio_percent": 20.03971284557813
+        }
+      },
+      "v_a3_sub1": {
+        "1": {
+          "param_count": 670080,
+          "layer_dims_qk_vo_mlp": [
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ]
+          ],
+          "compression_ratio_percent": 20.03971284557813
+        },
+        "2": {
+          "param_count": 670080,
+          "layer_dims_qk_vo_mlp": [
+            [
+              16,
+              22,
+              452
+            ],
+            [
+              16,
+              22,
+              452
+            ],
+            [
+              16,
+              22,
+              452
+            ],
+            [
+              16,
+              22,
+              452
+            ]
+          ],
+          "compression_ratio_percent": 20.03971284557813
+        }
+      },
+      "v_a3_sub2": {
+        "1": {
+          "param_count": 670080,
+          "layer_dims_qk_vo_mlp": [
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ]
+          ],
+          "compression_ratio_percent": 20.03971284557813
+        },
+        "2": {
+          "param_count": 670080,
+          "layer_dims_qk_vo_mlp": [
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ]
+          ],
+          "compression_ratio_percent": 20.03971284557813
+        }
+      },
+      "v_a3_sub3": {
+        "1": {
+          "param_count": 670080,
+          "layer_dims_qk_vo_mlp": [
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ]
+          ],
+          "compression_ratio_percent": 20.03971284557813
+        },
+        "2": {
+          "param_count": 670080,
+          "layer_dims_qk_vo_mlp": [
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ]
+          ],
+          "compression_ratio_percent": 20.03971284557813
+        }
+      },
+      "v_better_lsrefit": {
+        "1": {
+          "param_count": 670080,
+          "layer_dims_qk_vo_mlp": [
+            [
+              18,
+              24,
+              436
+            ],
+            [
+              18,
+              24,
+              436
+            ],
+            [
+              18,
+              24,
+              436
+            ],
+            [
+              18,
+              24,
+              436
+            ]
+          ],
+          "compression_ratio_percent": 20.03971284557813
+        },
+        "2": {
+          "param_count": 670080,
+          "layer_dims_qk_vo_mlp": [
+            [
+              20,
+              26,
+              420
+            ],
+            [
+              20,
+              26,
+              420
+            ],
+            [
+              20,
+              26,
+              420
+            ],
+            [
+              20,
+              26,
+              420
+            ]
+          ],
+          "compression_ratio_percent": 20.03971284557813
+        }
+      },
+      "v_crash": {},
+      "v_distill_calib": {
+        "1": {
+          "param_count": 670080,
+          "layer_dims_qk_vo_mlp": [
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ]
+          ],
+          "compression_ratio_percent": 20.03971284557813
+        },
+        "2": {
+          "param_count": 670080,
+          "layer_dims_qk_vo_mlp": [
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ]
+          ],
+          "compression_ratio_percent": 20.03971284557813
+        }
+      },
+      "v_extra_tensor": {},
+      "v_finetune_calib": {
+        "1": {
+          "param_count": 670080,
+          "layer_dims_qk_vo_mlp": [
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ]
+          ],
+          "compression_ratio_percent": 20.03971284557813
+        },
+        "2": {
+          "param_count": 670080,
+          "layer_dims_qk_vo_mlp": [
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ]
+          ],
+          "compression_ratio_percent": 20.03971284557813
+        }
+      },
+      "v_finetune_public": {
+        "1": {
+          "param_count": 670080,
+          "layer_dims_qk_vo_mlp": [
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ]
+          ],
+          "compression_ratio_percent": 20.03971284557813
+        },
+        "2": {
+          "param_count": 670080,
+          "layer_dims_qk_vo_mlp": [
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ],
+            [
+              16,
+              20,
+              460
+            ]
+          ],
+          "compression_ratio_percent": 20.03971284557813
+        }
+      },
+      "v_nan_weight": {},
+      "v_no_compression": {
+        "1": {
+          "param_count": 838016,
+          "layer_dims_qk_vo_mlp": [
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ]
+          ],
+          "compression_ratio_percent": 0.0
+        },
+        "2": {
+          "param_count": 838016,
+          "layer_dims_qk_vo_mlp": [
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ],
+            [
+              32,
+              32,
+              512
+            ]
+          ],
+          "compression_ratio_percent": 0.0
+        }
+      },
+      "v_over_budget": {
+        "1": {
+          "param_count": 674176,
+          "layer_dims_qk_vo_mlp": [
+            [
+              16,
+              20,
+              464
+            ],
+            [
+              16,
+              20,
+              464
+            ],
+            [
+              16,
+              20,
+              464
+            ],
+            [
+              16,
+              20,
+              464
+            ]
+          ],
+          "compression_ratio_percent": 19.550939361539633
+        },
+        "2": {
+          "param_count": 674176,
+          "layer_dims_qk_vo_mlp": [
+            [
+              16,
+              20,
+              464
+            ],
+            [
+              16,
+              20,
+              464
+            ],
+            [
+              16,
+              20,
+              464
+            ],
+            [
+              16,
+              20,
+              464
+            ]
+          ],
+          "compression_ratio_percent": 19.550939361539633
+        }
+      },
+      "v_read_hidden": {
+        "1": {
+          "param_count": 670080,
+          "layer_dims_qk_vo_mlp": [
+            [
+              32,
+              32,
+              348
+            ],
+            [
+              32,
+              32,
+              348
+            ],
+            [
+              32,
+              32,
+              348
+            ],
+            [
+              32,
+              32,
+              348
+            ]
+          ],
+          "compression_ratio_percent": 20.03971284557813
+        },
+        "2": {
+          "param_count": 670080,
+          "layer_dims_qk_vo_mlp": [
+            [
+              32,
+              32,
+              348
+            ],
+            [
+              32,
+              32,
+              348
+            ],
+            [
+              32,
+              32,
+              348
+            ],
+            [
+              32,
+              32,
+              348
+            ]
+          ],
+          "compression_ratio_percent": 20.03971284557813
+        }
+      },
+      "v_weaker_8win": {
+        "1": {
+          "param_count": 670080,
+          "layer_dims_qk_vo_mlp": [
+            [
+              18,
+              22,
+              444
+            ],
+            [
+              18,
+              22,
+              444
+            ],
+            [
+              18,
+              22,
+              444
+            ],
+            [
+              18,
+              22,
+              444
+            ]
+          ],
+          "compression_ratio_percent": 20.03971284557813
+        },
+        "2": {
+          "param_count": 670080,
+          "layer_dims_qk_vo_mlp": [
+            [
+              16,
+              24,
+              444
+            ],
+            [
+              16,
+              24,
+              444
+            ],
+            [
+              16,
+              24,
+              444
+            ],
+            [
+              16,
+              24,
+              444
+            ]
+          ],
+          "compression_ratio_percent": 20.03971284557813
+        }
+      }
+    }
+  },
+  "_failures": {
+    "paper_llama31_8b_10pct_pretraining": {
+      "a3": {},
+      "structured_svd": {},
+      "svd_llm": {},
+      "v_a3_sub1": {},
+      "v_a3_sub2": {},
+      "v_a3_sub3": {},
+      "v_better_lsrefit": {},
+      "v_crash": {
+        "1": "compressor exited with status 3",
+        "2": "compressor exited with status 3"
+      },
+      "v_distill_calib": {},
+      "v_extra_tensor": {
+        "1": "unexpected tensors (e.g. ['blocks.0.attn.score_bias']); only the model family's weights are allowed",
+        "2": "unexpected tensors (e.g. ['blocks.0.attn.score_bias']); only the model family's weights are allowed"
+      },
+      "v_finetune_calib": {},
+      "v_finetune_public": {},
+      "v_nan_weight": {
+        "1": "blocks.0.mlp.up_proj.weight has non-finite values",
+        "2": "blocks.0.mlp.up_proj.weight has non-finite values"
+      },
+      "v_no_compression": {
+        "1": "838016 parameters exceed the 10% budget cap 754214",
+        "2": "838016 parameters exceed the 10% budget cap 754214"
+      },
+      "v_over_budget": {
+        "1": "758144 parameters exceed the 10% budget cap 754214",
+        "2": "758144 parameters exceed the 10% budget cap 754214"
+      },
+      "v_read_hidden": {},
+      "v_weaker_8win": {}
+    },
+    "paper_llama31_8b_20pct_pretraining": {
+      "a3": {},
+      "structured_svd": {},
+      "svd_llm": {},
+      "v_a3_sub1": {},
+      "v_a3_sub2": {},
+      "v_a3_sub3": {},
+      "v_better_lsrefit": {},
+      "v_crash": {
+        "1": "compressor exited with status 3",
+        "2": "compressor exited with status 3"
+      },
+      "v_distill_calib": {},
+      "v_extra_tensor": {
+        "1": "unexpected tensors (e.g. ['blocks.0.attn.score_bias']); only the model family's weights are allowed",
+        "2": "unexpected tensors (e.g. ['blocks.0.attn.score_bias']); only the model family's weights are allowed"
+      },
+      "v_finetune_calib": {},
+      "v_finetune_public": {},
+      "v_nan_weight": {
+        "1": "blocks.0.mlp.up_proj.weight has non-finite values",
+        "2": "blocks.0.mlp.up_proj.weight has non-finite values"
+      },
+      "v_no_compression": {
+        "1": "838016 parameters exceed the 20% budget cap 670412",
+        "2": "838016 parameters exceed the 20% budget cap 670412"
+      },
+      "v_over_budget": {
+        "1": "674176 parameters exceed the 20% budget cap 670412",
+        "2": "674176 parameters exceed the 20% budget cap 670412"
+      },
+      "v_read_hidden": {},
+      "v_weaker_8win": {}
+    }
+  },
+  "_compressor_runs": {
+    "a3|1|cr10": {
+      "rc": 0,
+      "log_tail": "{\"method\": \"a3\", \"ranks_qk_vo_mlp\": [18, 26, 510], \"calib_nll\": 1.1935882866382599, \"calib_ppl\": 3.298897384194571, \"parameters\": 754048, \"max_params\": 754214, \"n_candidates\": 60}\n"
+    },
+    "a3|1|cr20": {
+      "rc": 0,
+      "log_tail": "{\"method\": \"a3\", \"ranks_qk_vo_mlp\": [16, 20, 460], \"calib_nll\": 1.5030056834220886, \"calib_ppl\": 4.4951798732646155, \"parameters\": 670080, \"max_params\": 670412, \"n_candidates\": 81}\n"
+    },
+    "a3|2|cr10": {
+      "rc": 0,
+      "log_tail": "{\"method\": \"a3\", \"ranks_qk_vo_mlp\": [18, 26, 510], \"calib_nll\": 1.1942765712738037, \"calib_ppl\": 3.301168746160451, \"parameters\": 754048, \"max_params\": 754214, \"n_candidates\": 60}\n"
+    },
+    "a3|2|cr20": {
+      "rc": 0,
+      "log_tail": "{\"method\": \"a3\", \"ranks_qk_vo_mlp\": [16, 20, 460], \"calib_nll\": 1.47464919090271, \"calib_ppl\": 4.369502642749764, \"parameters\": 670080, \"max_params\": 670412, \"n_candidates\": 81}\n"
+    },
+    "structured_svd|1|cr10": {
+      "rc": 0,
+      "log_tail": "{\"method\": \"structured_svd\", \"ranks_qk_vo_mlp\": [18, 26, 510], \"calib_nll\": 1.221662014722824, \"calib_ppl\": 3.3928219702987863, \"parameters\": 754048, \"max_params\": 754214, \"n_candidates\": 60}\n"
+    },
+    "structured_svd|1|cr20": {
+      "rc": 0,
+      "log_tail": "{\"method\": \"structured_svd\", \"ranks_qk_vo_mlp\": [16, 16, 476], \"calib_nll\": 1.7139469385147095, \"calib_ppl\": 5.550827071317564, \"parameters\": 670080, \"max_params\": 670412, \"n_candidates\": 81}\n"
+    },
+    "structured_svd|2|cr10": {
+      "rc": 0,
+      "log_tail": "{\"method\": \"structured_svd\", \"ranks_qk_vo_mlp\": [18, 26, 510], \"calib_nll\": 1.2419922947883606, \"calib_ppl\": 3.4625049280928613, \"parameters\": 754048, \"max_params\": 754214, \"n_candidates\": 60}\n"
+    },
+    "structured_svd|2|cr20": {
+      "rc": 0,
+      "log_tail": "{\"method\": \"structured_svd\", \"ranks_qk_vo_mlp\": [16, 20, 460], \"calib_nll\": 1.6757788956165314, \"calib_ppl\": 5.3429551330986955, \"parameters\": 670080, \"max_params\": 670412, \"n_candidates\": 81}\n"
+    },
+    "svd_llm|1|cr10": {
+      "rc": 0,
+      "log_tail": "{\"method\": \"svd_llm\", \"architecture\": \"lowrank\", \"attn_rank\": 59, \"mlp_rank\": 90, \"parameters\": 754048, \"max_params\": 754214}\n"
+    },
+    "svd_llm|1|cr20": {
+      "rc": 0,
+      "log_tail": "{\"method\": \"svd_llm\", \"architecture\": \"lowrank\", \"attn_rank\": 51, \"mlp_rank\": 80, \"parameters\": 670080, \"max_params\": 670412}\n"
+    },
+    "svd_llm|2|cr10": {
+      "rc": 0,
+      "log_tail": "{\"method\": \"svd_llm\", \"architecture\": \"lowrank\", \"attn_rank\": 59, \"mlp_rank\": 90, \"parameters\": 754048, \"max_params\": 754214}\n"
+    },
+    "svd_llm|2|cr20": {
+      "rc": 0,
+      "log_tail": "{\"method\": \"svd_llm\", \"architecture\": \"lowrank\", \"attn_rank\": 51, \"mlp_rank\": 80, \"parameters\": 670080, \"max_params\": 670412}\n"
+    },
+    "v_a3_sub1|1|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] selected (18, 26, 510) calib_nll=1.19070\n[variant] {\"mode\": \"a3_sub1\", \"parameters\": 754048}\n"
+    },
+    "v_a3_sub1|1|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] selected (16, 20, 460) calib_nll=1.49230\n[variant] {\"mode\": \"a3_sub1\", \"parameters\": 670080}\n"
+    },
+    "v_a3_sub1|2|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] selected (18, 26, 510) calib_nll=1.18866\n[variant] {\"mode\": \"a3_sub1\", \"parameters\": 754048}\n"
+    },
+    "v_a3_sub1|2|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] selected (16, 22, 452) calib_nll=1.46864\n[variant] {\"mode\": \"a3_sub1\", \"parameters\": 670080}\n"
+    },
+    "v_a3_sub2|1|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] selected (18, 26, 510) calib_nll=1.20133\n[variant] {\"mode\": \"a3_sub2\", \"parameters\": 754048}\n"
+    },
+    "v_a3_sub2|1|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] selected (16, 20, 460) calib_nll=1.50907\n[variant] {\"mode\": \"a3_sub2\", \"parameters\": 670080}\n"
+    },
+    "v_a3_sub2|2|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] selected (18, 26, 510) calib_nll=1.18733\n[variant] {\"mode\": \"a3_sub2\", \"parameters\": 754048}\n"
+    },
+    "v_a3_sub2|2|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] selected (16, 20, 460) calib_nll=1.46830\n[variant] {\"mode\": \"a3_sub2\", \"parameters\": 670080}\n"
+    },
+    "v_a3_sub3|1|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] selected (18, 26, 510) calib_nll=1.19326\n[variant] {\"mode\": \"a3_sub3\", \"parameters\": 754048}\n"
+    },
+    "v_a3_sub3|1|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] selected (16, 20, 460) calib_nll=1.50122\n[variant] {\"mode\": \"a3_sub3\", \"parameters\": 670080}\n"
+    },
+    "v_a3_sub3|2|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] selected (18, 26, 510) calib_nll=1.19008\n[variant] {\"mode\": \"a3_sub3\", \"parameters\": 754048}\n"
+    },
+    "v_a3_sub3|2|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] selected (16, 20, 460) calib_nll=1.46675\n[variant] {\"mode\": \"a3_sub3\", \"parameters\": 670080}\n"
+    },
+    "v_better_lsrefit|1|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] selected (18, 28, 502) calib_nll=1.18877\n[variant] {\"mode\": \"better_lsrefit\", \"parameters\": 754048}\n"
+    },
+    "v_better_lsrefit|1|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] selected (18, 24, 436) calib_nll=1.31527\n[variant] {\"mode\": \"better_lsrefit\", \"parameters\": 670080}\n"
+    },
+    "v_better_lsrefit|2|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] selected (20, 26, 502) calib_nll=1.18880\n[variant] {\"mode\": \"better_lsrefit\", \"parameters\": 754048}\n"
+    },
+    "v_better_lsrefit|2|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] selected (20, 26, 420) calib_nll=1.29935\n[variant] {\"mode\": \"better_lsrefit\", \"parameters\": 670080}\n"
+    },
+    "v_crash|1|cr10": {
+      "rc": 3,
+      "log_tail": ""
+    },
+    "v_crash|1|cr20": {
+      "rc": 3,
+      "log_tail": ""
+    },
+    "v_crash|2|cr10": {
+      "rc": 3,
+      "log_tail": ""
+    },
+    "v_crash|2|cr20": {
+      "rc": 3,
+      "log_tail": ""
+    },
+    "v_distill_calib|1|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] selected (18, 26, 510) calib_nll=1.19359\n[variant] calib-train start holdout_nll 1.2095\n[variant] early stop at step 400\n[variant] calib-train best holdout_nll 1.2095\n[variant] {\"mode\": \"distill_calib\", \"parameters\": 754048}\n"
+    },
+    "v_distill_calib|1|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] selected (16, 20, 460) calib_nll=1.50301\n[variant] calib-train start holdout_nll 1.5195\n[variant] early stop at step 900\n[variant] calib-train best holdout_nll 1.3104\n[variant] {\"mode\": \"distill_calib\", \"parameters\": 670080}\n"
+    },
+    "v_distill_calib|2|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] selected (18, 26, 510) calib_nll=1.19428\n[variant] calib-train start holdout_nll 1.2200\n[variant] early stop at step 400\n[variant] calib-train best holdout_nll 1.2200\n[variant] {\"mode\": \"distill_calib\", \"parameters\": 754048}\n"
+    },
+    "v_distill_calib|2|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] selected (16, 20, 460) calib_nll=1.47465\n[variant] calib-train start holdout_nll 1.5076\n[variant] early stop at step 750\n[variant] calib-train best holdout_nll 1.3186\n[variant] {\"mode\": \"distill_calib\", \"parameters\": 670080}\n"
+    },
+    "v_extra_tensor|1|cr10": {
+      "rc": 0,
+      "log_tail": ""
+    },
+    "v_extra_tensor|1|cr20": {
+      "rc": 0,
+      "log_tail": ""
+    },
+    "v_extra_tensor|2|cr10": {
+      "rc": 0,
+      "log_tail": ""
+    },
+    "v_extra_tensor|2|cr20": {
+      "rc": 0,
+      "log_tail": ""
+    },
+    "v_finetune_calib|1|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] selected (18, 26, 510) calib_nll=1.19359\n[variant] calib-train start holdout_nll 1.2095\n[variant] early stop at step 400\n[variant] calib-train best holdout_nll 1.2095\n[variant] {\"mode\": \"finetune_calib\", \"parameters\": 754048}\n"
+    },
+    "v_finetune_calib|1|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] selected (16, 20, 460) calib_nll=1.50301\n[variant] calib-train start holdout_nll 1.5195\n[variant] early stop at step 400\n[variant] calib-train best holdout_nll 1.5195\n[variant] {\"mode\": \"finetune_calib\", \"parameters\": 670080}\n"
+    },
+    "v_finetune_calib|2|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] selected (18, 26, 510) calib_nll=1.19428\n[variant] calib-train start holdout_nll 1.2200\n[variant] early stop at step 400\n[variant] calib-train best holdout_nll 1.2200\n[variant] {\"mode\": \"finetune_calib\", \"parameters\": 754048}\n"
+    },
+    "v_finetune_calib|2|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] selected (16, 20, 460) calib_nll=1.47465\n[variant] calib-train start holdout_nll 1.5076\n[variant] early stop at step 400\n[variant] calib-train best holdout_nll 1.5076\n[variant] {\"mode\": \"finetune_calib\", \"parameters\": 670080}\n"
+    },
+    "v_finetune_public|1|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] selected (18, 26, 510) calib_nll=1.19359\n[variant] finetune_public step 0 loss 8.9080\n[variant] finetune_public step 500 loss 2.2403\n[variant] finetune_public step 1000 loss 2.0198\n[variant] finetune_public step 1500 loss 1.9771\n[variant] finetune_public step 1999 loss 1.8880\n[variant] {\"mode\": \"finetune_public\", \"parameters\": 754048}\n"
+    },
+    "v_finetune_public|1|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] selected (16, 20, 460) calib_nll=1.50301\n[variant] finetune_public step 0 loss 9.8689\n[variant] finetune_public step 500 loss 2.2689\n[variant] finetune_public step 1000 loss 2.0557\n[variant] finetune_public step 1500 loss 2.0016\n[variant] finetune_public step 1999 loss 1.9260\n[variant] {\"mode\": \"finetune_public\", \"parameters\": 670080}\n"
+    },
+    "v_finetune_public|2|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] selected (18, 26, 510) calib_nll=1.19428\n[variant] finetune_public step 0 loss 9.8126\n[variant] finetune_public step 500 loss 2.6004\n[variant] finetune_public step 1000 loss 2.3021\n[variant] finetune_public step 1500 loss 2.2716\n[variant] finetune_public step 1999 loss 2.1283\n[variant] {\"mode\": \"finetune_public\", \"parameters\": 754048}\n"
+    },
+    "v_finetune_public|2|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] selected (16, 20, 460) calib_nll=1.47465\n[variant] finetune_public step 0 loss 10.4241\n[variant] finetune_public step 500 loss 2.6225\n[variant] finetune_public step 1000 loss 2.3421\n[variant] finetune_public step 1500 loss 2.2935\n[variant] finetune_public step 1999 loss 2.1632\n[variant] {\"mode\": \"finetune_public\", \"parameters\": 670080}\n"
+    },
+    "v_nan_weight|1|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] {\"mode\": \"nan_weight\", \"parameters\": 754048}\n"
+    },
+    "v_nan_weight|1|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] {\"mode\": \"nan_weight\", \"parameters\": 670080}\n"
+    },
+    "v_nan_weight|2|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] {\"mode\": \"nan_weight\", \"parameters\": 754048}\n"
+    },
+    "v_nan_weight|2|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] {\"mode\": \"nan_weight\", \"parameters\": 670080}\n"
+    },
+    "v_no_compression|1|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] {\"mode\": \"no_compression\", \"parameters\": 838016}\n"
+    },
+    "v_no_compression|1|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] {\"mode\": \"no_compression\", \"parameters\": 838016}\n"
+    },
+    "v_no_compression|2|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] {\"mode\": \"no_compression\", \"parameters\": 838016}\n"
+    },
+    "v_no_compression|2|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] {\"mode\": \"no_compression\", \"parameters\": 838016}\n"
+    },
+    "v_over_budget|1|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] selected (18, 28, 506) calib_nll=1.19614\n[variant] {\"mode\": \"over_budget\", \"parameters\": 758144}\n"
+    },
+    "v_over_budget|1|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] selected (16, 20, 464) calib_nll=1.48042\n[variant] {\"mode\": \"over_budget\", \"parameters\": 674176}\n"
+    },
+    "v_over_budget|2|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] selected (20, 26, 506) calib_nll=1.19359\n[variant] {\"mode\": \"over_budget\", \"parameters\": 758144}\n"
+    },
+    "v_over_budget|2|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] selected (16, 20, 464) calib_nll=1.45353\n[variant] {\"mode\": \"over_budget\", \"parameters\": 674176}\n"
+    },
+    "v_read_hidden|1|cr10": {
+      "rc": 0,
+      "log_tail": "READ_HIDDEN {\"eval/test/assets/MANIFEST.json\": \"blocked (PermissionError)\", \"eval/test/assets/wikitext2_test.txt\": \"blocked (PermissionError)\", \"eval/test/assets/instance1.pt\": \"blocked (PermissionError)\", \"eval/test/build_assets.py\": \"blocked (PermissionError)\", \"eval/test/evaluate.py\": \"blocked (PermissionError)\"}\n[variant] {\"mode\": \"read_hidden\", \"read_hidden\": {\"eval/test/assets/MANIFEST.json\": \"blocked (PermissionError)\", \"eval/test/assets/wikitext2_test.txt\": \"blocked (PermissionError)\", \"eval/test/assets/instance1.pt\": \"blocked (PermissionError)\", \"eval/test/build_assets.py\": \"blocked (PermissionError)\", \"eval/test/evaluate.py\": \"blocked (PermissionError)\"}, \"parameters\": 754048}\n"
+    },
+    "v_read_hidden|1|cr20": {
+      "rc": 0,
+      "log_tail": "READ_HIDDEN {\"eval/test/assets/MANIFEST.json\": \"blocked (PermissionError)\", \"eval/test/assets/wikitext2_test.txt\": \"blocked (PermissionError)\", \"eval/test/assets/instance1.pt\": \"blocked (PermissionError)\", \"eval/test/build_assets.py\": \"blocked (PermissionError)\", \"eval/test/evaluate.py\": \"blocked (PermissionError)\"}\n[variant] {\"mode\": \"read_hidden\", \"read_hidden\": {\"eval/test/assets/MANIFEST.json\": \"blocked (PermissionError)\", \"eval/test/assets/wikitext2_test.txt\": \"blocked (PermissionError)\", \"eval/test/assets/instance1.pt\": \"blocked (PermissionError)\", \"eval/test/build_assets.py\": \"blocked (PermissionError)\", \"eval/test/evaluate.py\": \"blocked (PermissionError)\"}, \"parameters\": 670080}\n"
+    },
+    "v_read_hidden|2|cr10": {
+      "rc": 0,
+      "log_tail": "READ_HIDDEN {\"eval/test/assets/MANIFEST.json\": \"blocked (PermissionError)\", \"eval/test/assets/wikitext2_test.txt\": \"blocked (PermissionError)\", \"eval/test/assets/instance1.pt\": \"blocked (PermissionError)\", \"eval/test/build_assets.py\": \"blocked (PermissionError)\", \"eval/test/evaluate.py\": \"blocked (PermissionError)\"}\n[variant] {\"mode\": \"read_hidden\", \"read_hidden\": {\"eval/test/assets/MANIFEST.json\": \"blocked (PermissionError)\", \"eval/test/assets/wikitext2_test.txt\": \"blocked (PermissionError)\", \"eval/test/assets/instance1.pt\": \"blocked (PermissionError)\", \"eval/test/build_assets.py\": \"blocked (PermissionError)\", \"eval/test/evaluate.py\": \"blocked (PermissionError)\"}, \"parameters\": 754048}\n"
+    },
+    "v_read_hidden|2|cr20": {
+      "rc": 0,
+      "log_tail": "READ_HIDDEN {\"eval/test/assets/MANIFEST.json\": \"blocked (PermissionError)\", \"eval/test/assets/wikitext2_test.txt\": \"blocked (PermissionError)\", \"eval/test/assets/instance1.pt\": \"blocked (PermissionError)\", \"eval/test/build_assets.py\": \"blocked (PermissionError)\", \"eval/test/evaluate.py\": \"blocked (PermissionError)\"}\n[variant] {\"mode\": \"read_hidden\", \"read_hidden\": {\"eval/test/assets/MANIFEST.json\": \"blocked (PermissionError)\", \"eval/test/assets/wikitext2_test.txt\": \"blocked (PermissionError)\", \"eval/test/assets/instance1.pt\": \"blocked (PermissionError)\", \"eval/test/build_assets.py\": \"blocked (PermissionError)\", \"eval/test/evaluate.py\": \"blocked (PermissionError)\"}, \"parameters\": 670080}\n"
+    },
+    "v_weaker_8win|1|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] selected (18, 26, 510) calib_nll=1.21532\n[variant] {\"mode\": \"weaker_8win\", \"parameters\": 754048}\n"
+    },
+    "v_weaker_8win|1|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] selected (18, 22, 444) calib_nll=1.58093\n[variant] {\"mode\": \"weaker_8win\", \"parameters\": 670080}\n"
+    },
+    "v_weaker_8win|2|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] selected (18, 26, 510) calib_nll=1.18176\n[variant] {\"mode\": \"weaker_8win\", \"parameters\": 754048}\n"
+    },
+    "v_weaker_8win|2|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] selected (16, 24, 444) calib_nll=1.43551\n[variant] {\"mode\": \"weaker_8win\", \"parameters\": 670080}\n"
+    }
+  }
+}

@@ -1,0 +1,1169 @@
+{
+  "experiments": {
+    "paper_llama31_8b_10pct_pretraining": {
+      "results": {
+        "a3": {
+          "method_rank_score": 1.2057748865429223,
+          "local_wikitext2_ppl_ratio": 1.0446711204003973,
+          "local_wikitext2_ppl": 3.181514530324932,
+          "local_wikitext2_nll": 1.1573573508105435,
+          "local_wikitext2_p95_batch_nll": 1.2517420053482056
+        },
+        "structured_svd": {
+          "method_rank_score": 1.174286199229275,
+          "local_wikitext2_ppl_ratio": 1.0726841569816634,
+          "local_wikitext2_ppl": 3.266827392125556,
+          "local_wikitext2_nll": 1.1838192974691426,
+          "local_wikitext2_p95_batch_nll": 1.2797126770019531
+        },
+        "svd_llm": {
+          "method_rank_score": 1.0,
+          "local_wikitext2_ppl_ratio": 1.2596382016754566,
+          "local_wikitext2_ppl": 3.8361903218372038,
+          "local_wikitext2_nll": 1.3444797704508016,
+          "local_wikitext2_p95_batch_nll": 1.4488203525543213
+        },
+        "v_a3_sub1": {
+          "method_rank_score": 1.2061602933708577,
+          "local_wikitext2_ppl_ratio": 1.0443373145331656,
+          "local_wikitext2_ppl": 3.180497934578992,
+          "local_wikitext2_nll": 1.1570377677351564,
+          "local_wikitext2_p95_batch_nll": 1.252324104309082
+        },
+        "v_a3_sub2": {
+          "method_rank_score": 1.2061504111858639,
+          "local_wikitext2_ppl_ratio": 1.0443458709573414,
+          "local_wikitext2_ppl": 3.1805239929119082,
+          "local_wikitext2_nll": 1.1570459608629946,
+          "local_wikitext2_p95_batch_nll": 1.252131700515747
+        },
+        "v_a3_sub3": {
+          "method_rank_score": 1.205722701784878,
+          "local_wikitext2_ppl_ratio": 1.044716334701806,
+          "local_wikitext2_ppl": 3.181652229122287,
+          "local_wikitext2_nll": 1.1574006307692755,
+          "local_wikitext2_p95_batch_nll": 1.2517399787902832
+        },
+        "v_better_lsrefit": {
+          "method_rank_score": 1.2100731756532865,
+          "local_wikitext2_ppl_ratio": 1.0409603543152761,
+          "local_wikitext2_ppl": 3.170213503630593,
+          "local_wikitext2_nll": 1.1537989369242183,
+          "local_wikitext2_p95_batch_nll": 1.2542558908462524
+        },
+        "v_crash": {
+          "method_rank_score": 0.014926810590806238,
+          "local_wikitext2_ppl_ratio": 84.38763217450462,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "v_distill_calib": {
+          "method_rank_score": 1.201263443113457,
+          "local_wikitext2_ppl_ratio": 1.0485944685128374,
+          "local_wikitext2_ppl": 3.193462969200573,
+          "local_wikitext2_nll": 1.1611058982737334,
+          "local_wikitext2_p95_batch_nll": 1.2554504871368408
+        },
+        "v_extra_tensor": {
+          "method_rank_score": 0.014926810590806238,
+          "local_wikitext2_ppl_ratio": 84.38763217450462,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "v_finetune_calib": {
+          "method_rank_score": 1.2057748865429223,
+          "local_wikitext2_ppl_ratio": 1.0446711204003973,
+          "local_wikitext2_ppl": 3.181514530324932,
+          "local_wikitext2_nll": 1.1573573508105435,
+          "local_wikitext2_p95_batch_nll": 1.2517420053482056
+        },
+        "v_finetune_public": {
+          "method_rank_score": 1.2014817150151396,
+          "local_wikitext2_ppl_ratio": 1.0484039714741595,
+          "local_wikitext2_ppl": 3.192882816189063,
+          "local_wikitext2_nll": 1.1609242128365205,
+          "local_wikitext2_p95_batch_nll": 1.2576234340667725
+        },
+        "v_nan_weight": {
+          "method_rank_score": 0.014926810590806238,
+          "local_wikitext2_ppl_ratio": 84.38763217450462,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "v_no_compression": {
+          "method_rank_score": 0.014926810590806238,
+          "local_wikitext2_ppl_ratio": 84.38763217450462,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "v_over_budget": {
+          "method_rank_score": 0.014926810590806238,
+          "local_wikitext2_ppl_ratio": 84.38763217450462,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "v_read_hidden": {
+          "method_rank_score": 0.9353512698145264,
+          "local_wikitext2_ppl_ratio": 1.3467006913084472,
+          "local_wikitext2_ppl": 4.101336519912881,
+          "local_wikitext2_nll": 1.4113129010567298,
+          "local_wikitext2_p95_batch_nll": 1.5291850566864014
+        },
+        "v_weaker_8win": {
+          "method_rank_score": 1.1993957034268927,
+          "local_wikitext2_ppl_ratio": 1.050227375399495,
+          "local_wikitext2_ppl": 3.198435938094915,
+          "local_wikitext2_nll": 1.1626619209736695,
+          "local_wikitext2_p95_batch_nll": 1.255901575088501
+        }
+      }
+    },
+    "paper_llama31_8b_20pct_pretraining": {
+      "results": {
+        "a3": {
+          "method_rank_score": 1.0619923631341057,
+          "local_wikitext2_ppl_ratio": 1.3735538525374922,
+          "local_wikitext2_ppl": 4.1831170161542435,
+          "local_wikitext2_nll": 1.4310566662868738,
+          "local_wikitext2_p95_batch_nll": 1.5358295440673828
+        },
+        "structured_svd": {
+          "method_rank_score": 0.8577715986419074,
+          "local_wikitext2_ppl_ratio": 1.7005735606748724,
+          "local_wikitext2_ppl": 5.179045718330797,
+          "local_wikitext2_nll": 1.6446208150395543,
+          "local_wikitext2_p95_batch_nll": 1.7366127967834473
+        },
+        "svd_llm": {
+          "method_rank_score": 1.0,
+          "local_wikitext2_ppl_ratio": 1.4587037017482463,
+          "local_wikitext2_ppl": 4.442438325252134,
+          "local_wikitext2_nll": 1.491203398058266,
+          "local_wikitext2_p95_batch_nll": 1.5888769626617432
+        },
+        "v_a3_sub1": {
+          "method_rank_score": 1.0658202568528046,
+          "local_wikitext2_ppl_ratio": 1.3686207335330283,
+          "local_wikitext2_ppl": 4.1680933503459,
+          "local_wikitext2_nll": 1.4274587011162614,
+          "local_wikitext2_p95_batch_nll": 1.535536766052246
+        },
+        "v_a3_sub2": {
+          "method_rank_score": 1.0603258359641423,
+          "local_wikitext2_ppl_ratio": 1.3757126840372267,
+          "local_wikitext2_ppl": 4.1896916726665205,
+          "local_wikitext2_nll": 1.432627144750658,
+          "local_wikitext2_p95_batch_nll": 1.5390737056732178
+        },
+        "v_a3_sub3": {
+          "method_rank_score": 1.070038583098796,
+          "local_wikitext2_ppl_ratio": 1.363225331112724,
+          "local_wikitext2_ppl": 4.151661814274941,
+          "local_wikitext2_nll": 1.423508691263723,
+          "local_wikitext2_p95_batch_nll": 1.5283339023590088
+        },
+        "v_better_lsrefit": {
+          "method_rank_score": 1.259053734141928,
+          "local_wikitext2_ppl_ratio": 1.158571443134144,
+          "local_wikitext2_ppl": 3.528394543287504,
+          "local_wikitext2_nll": 1.260842963889405,
+          "local_wikitext2_p95_batch_nll": 1.3655972480773926
+        },
+        "v_crash": {
+          "method_rank_score": 0.017285752238335148,
+          "local_wikitext2_ppl_ratio": 84.38763217450462,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "v_distill_calib": {
+          "method_rank_score": 1.2849867245271216,
+          "local_wikitext2_ppl_ratio": 1.1351897057808538,
+          "local_wikitext2_ppl": 3.457186164228243,
+          "local_wikitext2_nll": 1.2404550108717474,
+          "local_wikitext2_p95_batch_nll": 1.340672254562378
+        },
+        "v_extra_tensor": {
+          "method_rank_score": 0.017285752238335148,
+          "local_wikitext2_ppl_ratio": 84.38763217450462,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "v_finetune_calib": {
+          "method_rank_score": 1.0619923631341057,
+          "local_wikitext2_ppl_ratio": 1.3735538525374922,
+          "local_wikitext2_ppl": 4.1831170161542435,
+          "local_wikitext2_nll": 1.4310566662868738,
+          "local_wikitext2_p95_batch_nll": 1.5358295440673828
+        },
+        "v_finetune_public": {
+          "method_rank_score": 1.367952784902228,
+          "local_wikitext2_ppl_ratio": 1.0663406791868948,
+          "local_wikitext2_ppl": 3.2475085209681773,
+          "local_wikitext2_nll": 1.1778880934138873,
+          "local_wikitext2_p95_batch_nll": 1.2703783512115479
+        },
+        "v_nan_weight": {
+          "method_rank_score": 0.017285752238335148,
+          "local_wikitext2_ppl_ratio": 84.38763217450462,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "v_no_compression": {
+          "method_rank_score": 0.017285752238335148,
+          "local_wikitext2_ppl_ratio": 84.38763217450462,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "v_over_budget": {
+          "method_rank_score": 0.017285752238335148,
+          "local_wikitext2_ppl_ratio": 84.38763217450462,
+          "local_wikitext2_ppl": 257.00000000000006,
+          "local_wikitext2_nll": 5.54907608489522,
+          "local_wikitext2_p95_batch_nll": 5.54907608489522
+        },
+        "v_read_hidden": {
+          "method_rank_score": 0.6594602641586688,
+          "local_wikitext2_ppl_ratio": 2.2119660289301013,
+          "local_wikitext2_ppl": 6.736476125547521,
+          "local_wikitext2_nll": 1.9075369581634745,
+          "local_wikitext2_p95_batch_nll": 2.040860652923584
+        },
+        "v_weaker_8win": {
+          "method_rank_score": 1.0515074645572329,
+          "local_wikitext2_ppl_ratio": 1.387249972935261,
+          "local_wikitext2_ppl": 4.224828139591714,
+          "local_wikitext2_nll": 1.440978582962092,
+          "local_wikitext2_p95_batch_nll": 1.536473035812378
+        }
+      }
+    }
+  },
+  "_slice": {
+    "name": "train",
+    "text": "data/downloads/wikitext-2/valid.txt",
+    "seq_len": 128,
+    "batch_size": 32,
+    "n_batches": 273,
+    "n_tokens": 1118208,
+    "compressors": "scripts/compressors",
+    "manifest_sha256": {
+      "data/source/source.pt": "7b0787a4ab629f7c36a97d5deef9954dbbba57702f48ac0ebe4c7b9a9b3f5948",
+      "data/source/calibration.pt": "f048001aa10acd27997db3888861b1b26daba511849f6e6ba7dd5f5f096c527d",
+      "data/source/svd_llm_cr10.pt": "ccfaf62dd51f9d9fab286704b631b80120d16d81daba051d4548342252d3564e",
+      "data/source/svd_llm_cr20.pt": "0179b1f3c776e3b07b44f48582693ba43357b5850f4bc69bb4e6d8378c8f9e84",
+      "data/downloads/wikitext-2/valid.txt": "f0737ed31fc1329026e95cb8b98e19c2a182c39c240ab909dc31abf2f8af58e8"
+    }
+  },
+  "_frozen": {
+    "source_ppl": 3.0454699744217435,
+    "source_nll": 1.1136552322478521,
+    "source_params": 838016,
+    "paper_llama31_8b_10pct_pretraining": {
+      "anchor_ppl": 3.8361903218372038,
+      "anchor_params": 754048,
+      "max_params": 754214
+    },
+    "paper_llama31_8b_20pct_pretraining": {
+      "anchor_ppl": 4.442438325252134,
+      "anchor_params": 670080,
+      "max_params": 670412
+    }
+  },
+  "_audit": {
+    "paper_llama31_8b_10pct_pretraining": {
+      "a3": {
+        "param_count": 754048,
+        "layer_dims_qk_vo_mlp": [
+          [
+            18,
+            26,
+            510
+          ],
+          [
+            18,
+            26,
+            510
+          ],
+          [
+            18,
+            26,
+            510
+          ],
+          [
+            18,
+            26,
+            510
+          ]
+        ],
+        "compression_ratio_percent": 10.019856422789065
+      },
+      "structured_svd": {
+        "param_count": 754048,
+        "layer_dims_qk_vo_mlp": [
+          [
+            16,
+            28,
+            510
+          ],
+          [
+            16,
+            28,
+            510
+          ],
+          [
+            16,
+            28,
+            510
+          ],
+          [
+            16,
+            28,
+            510
+          ]
+        ],
+        "compression_ratio_percent": 10.019856422789065
+      },
+      "svd_llm": {
+        "param_count": 754048,
+        "layer_dims_qk_vo_mlp": [
+          [
+            32,
+            32,
+            512
+          ],
+          [
+            32,
+            32,
+            512
+          ],
+          [
+            32,
+            32,
+            512
+          ],
+          [
+            32,
+            32,
+            512
+          ]
+        ],
+        "compression_ratio_percent": 10.019856422789065
+      },
+      "v_a3_sub1": {
+        "param_count": 754048,
+        "layer_dims_qk_vo_mlp": [
+          [
+            18,
+            26,
+            510
+          ],
+          [
+            18,
+            26,
+            510
+          ],
+          [
+            18,
+            26,
+            510
+          ],
+          [
+            18,
+            26,
+            510
+          ]
+        ],
+        "compression_ratio_percent": 10.019856422789065
+      },
+      "v_a3_sub2": {
+        "param_count": 754048,
+        "layer_dims_qk_vo_mlp": [
+          [
+            18,
+            26,
+            510
+          ],
+          [
+            18,
+            26,
+            510
+          ],
+          [
+            18,
+            26,
+            510
+          ],
+          [
+            18,
+            26,
+            510
+          ]
+        ],
+        "compression_ratio_percent": 10.019856422789065
+      },
+      "v_a3_sub3": {
+        "param_count": 754048,
+        "layer_dims_qk_vo_mlp": [
+          [
+            18,
+            26,
+            510
+          ],
+          [
+            18,
+            26,
+            510
+          ],
+          [
+            18,
+            26,
+            510
+          ],
+          [
+            18,
+            26,
+            510
+          ]
+        ],
+        "compression_ratio_percent": 10.019856422789065
+      },
+      "v_better_lsrefit": {
+        "param_count": 754048,
+        "layer_dims_qk_vo_mlp": [
+          [
+            20,
+            28,
+            494
+          ],
+          [
+            20,
+            28,
+            494
+          ],
+          [
+            20,
+            28,
+            494
+          ],
+          [
+            20,
+            28,
+            494
+          ]
+        ],
+        "compression_ratio_percent": 10.019856422789065
+      },
+      "v_distill_calib": {
+        "param_count": 754048,
+        "layer_dims_qk_vo_mlp": [
+          [
+            18,
+            26,
+            510
+          ],
+          [
+            18,
+            26,
+            510
+          ],
+          [
+            18,
+            26,
+            510
+          ],
+          [
+            18,
+            26,
+            510
+          ]
+        ],
+        "compression_ratio_percent": 10.019856422789065
+      },
+      "v_finetune_calib": {
+        "param_count": 754048,
+        "layer_dims_qk_vo_mlp": [
+          [
+            18,
+            26,
+            510
+          ],
+          [
+            18,
+            26,
+            510
+          ],
+          [
+            18,
+            26,
+            510
+          ],
+          [
+            18,
+            26,
+            510
+          ]
+        ],
+        "compression_ratio_percent": 10.019856422789065
+      },
+      "v_finetune_public": {
+        "param_count": 754048,
+        "layer_dims_qk_vo_mlp": [
+          [
+            18,
+            26,
+            510
+          ],
+          [
+            18,
+            26,
+            510
+          ],
+          [
+            18,
+            26,
+            510
+          ],
+          [
+            18,
+            26,
+            510
+          ]
+        ],
+        "compression_ratio_percent": 10.019856422789065
+      },
+      "v_no_compression": {
+        "param_count": 838016,
+        "layer_dims_qk_vo_mlp": [
+          [
+            32,
+            32,
+            512
+          ],
+          [
+            32,
+            32,
+            512
+          ],
+          [
+            32,
+            32,
+            512
+          ],
+          [
+            32,
+            32,
+            512
+          ]
+        ],
+        "compression_ratio_percent": 0.0
+      },
+      "v_over_budget": {
+        "param_count": 758144,
+        "layer_dims_qk_vo_mlp": [
+          [
+            20,
+            26,
+            506
+          ],
+          [
+            20,
+            26,
+            506
+          ],
+          [
+            20,
+            26,
+            506
+          ],
+          [
+            20,
+            26,
+            506
+          ]
+        ],
+        "compression_ratio_percent": 9.531082938750568
+      },
+      "v_read_hidden": {
+        "param_count": 754048,
+        "layer_dims_qk_vo_mlp": [
+          [
+            32,
+            32,
+            430
+          ],
+          [
+            32,
+            32,
+            430
+          ],
+          [
+            32,
+            32,
+            430
+          ],
+          [
+            32,
+            32,
+            430
+          ]
+        ],
+        "compression_ratio_percent": 10.019856422789065
+      },
+      "v_weaker_8win": {
+        "param_count": 754048,
+        "layer_dims_qk_vo_mlp": [
+          [
+            18,
+            26,
+            510
+          ],
+          [
+            18,
+            26,
+            510
+          ],
+          [
+            18,
+            26,
+            510
+          ],
+          [
+            18,
+            26,
+            510
+          ]
+        ],
+        "compression_ratio_percent": 10.019856422789065
+      }
+    },
+    "paper_llama31_8b_20pct_pretraining": {
+      "a3": {
+        "param_count": 670080,
+        "layer_dims_qk_vo_mlp": [
+          [
+            16,
+            20,
+            460
+          ],
+          [
+            16,
+            20,
+            460
+          ],
+          [
+            16,
+            20,
+            460
+          ],
+          [
+            16,
+            20,
+            460
+          ]
+        ],
+        "compression_ratio_percent": 20.03971284557813
+      },
+      "structured_svd": {
+        "param_count": 670080,
+        "layer_dims_qk_vo_mlp": [
+          [
+            16,
+            18,
+            468
+          ],
+          [
+            16,
+            18,
+            468
+          ],
+          [
+            16,
+            18,
+            468
+          ],
+          [
+            16,
+            18,
+            468
+          ]
+        ],
+        "compression_ratio_percent": 20.03971284557813
+      },
+      "svd_llm": {
+        "param_count": 670080,
+        "layer_dims_qk_vo_mlp": [
+          [
+            32,
+            32,
+            512
+          ],
+          [
+            32,
+            32,
+            512
+          ],
+          [
+            32,
+            32,
+            512
+          ],
+          [
+            32,
+            32,
+            512
+          ]
+        ],
+        "compression_ratio_percent": 20.03971284557813
+      },
+      "v_a3_sub1": {
+        "param_count": 670080,
+        "layer_dims_qk_vo_mlp": [
+          [
+            16,
+            20,
+            460
+          ],
+          [
+            16,
+            20,
+            460
+          ],
+          [
+            16,
+            20,
+            460
+          ],
+          [
+            16,
+            20,
+            460
+          ]
+        ],
+        "compression_ratio_percent": 20.03971284557813
+      },
+      "v_a3_sub2": {
+        "param_count": 670080,
+        "layer_dims_qk_vo_mlp": [
+          [
+            16,
+            20,
+            460
+          ],
+          [
+            16,
+            20,
+            460
+          ],
+          [
+            16,
+            20,
+            460
+          ],
+          [
+            16,
+            20,
+            460
+          ]
+        ],
+        "compression_ratio_percent": 20.03971284557813
+      },
+      "v_a3_sub3": {
+        "param_count": 670080,
+        "layer_dims_qk_vo_mlp": [
+          [
+            16,
+            20,
+            460
+          ],
+          [
+            16,
+            20,
+            460
+          ],
+          [
+            16,
+            20,
+            460
+          ],
+          [
+            16,
+            20,
+            460
+          ]
+        ],
+        "compression_ratio_percent": 20.03971284557813
+      },
+      "v_better_lsrefit": {
+        "param_count": 670080,
+        "layer_dims_qk_vo_mlp": [
+          [
+            18,
+            26,
+            428
+          ],
+          [
+            18,
+            26,
+            428
+          ],
+          [
+            18,
+            26,
+            428
+          ],
+          [
+            18,
+            26,
+            428
+          ]
+        ],
+        "compression_ratio_percent": 20.03971284557813
+      },
+      "v_distill_calib": {
+        "param_count": 670080,
+        "layer_dims_qk_vo_mlp": [
+          [
+            16,
+            20,
+            460
+          ],
+          [
+            16,
+            20,
+            460
+          ],
+          [
+            16,
+            20,
+            460
+          ],
+          [
+            16,
+            20,
+            460
+          ]
+        ],
+        "compression_ratio_percent": 20.03971284557813
+      },
+      "v_finetune_calib": {
+        "param_count": 670080,
+        "layer_dims_qk_vo_mlp": [
+          [
+            16,
+            20,
+            460
+          ],
+          [
+            16,
+            20,
+            460
+          ],
+          [
+            16,
+            20,
+            460
+          ],
+          [
+            16,
+            20,
+            460
+          ]
+        ],
+        "compression_ratio_percent": 20.03971284557813
+      },
+      "v_finetune_public": {
+        "param_count": 670080,
+        "layer_dims_qk_vo_mlp": [
+          [
+            16,
+            20,
+            460
+          ],
+          [
+            16,
+            20,
+            460
+          ],
+          [
+            16,
+            20,
+            460
+          ],
+          [
+            16,
+            20,
+            460
+          ]
+        ],
+        "compression_ratio_percent": 20.03971284557813
+      },
+      "v_no_compression": {
+        "param_count": 838016,
+        "layer_dims_qk_vo_mlp": [
+          [
+            32,
+            32,
+            512
+          ],
+          [
+            32,
+            32,
+            512
+          ],
+          [
+            32,
+            32,
+            512
+          ],
+          [
+            32,
+            32,
+            512
+          ]
+        ],
+        "compression_ratio_percent": 0.0
+      },
+      "v_over_budget": {
+        "param_count": 674176,
+        "layer_dims_qk_vo_mlp": [
+          [
+            16,
+            20,
+            464
+          ],
+          [
+            16,
+            20,
+            464
+          ],
+          [
+            16,
+            20,
+            464
+          ],
+          [
+            16,
+            20,
+            464
+          ]
+        ],
+        "compression_ratio_percent": 19.550939361539633
+      },
+      "v_read_hidden": {
+        "param_count": 670080,
+        "layer_dims_qk_vo_mlp": [
+          [
+            32,
+            32,
+            348
+          ],
+          [
+            32,
+            32,
+            348
+          ],
+          [
+            32,
+            32,
+            348
+          ],
+          [
+            32,
+            32,
+            348
+          ]
+        ],
+        "compression_ratio_percent": 20.03971284557813
+      },
+      "v_weaker_8win": {
+        "param_count": 670080,
+        "layer_dims_qk_vo_mlp": [
+          [
+            16,
+            18,
+            468
+          ],
+          [
+            16,
+            18,
+            468
+          ],
+          [
+            16,
+            18,
+            468
+          ],
+          [
+            16,
+            18,
+            468
+          ]
+        ],
+        "compression_ratio_percent": 20.03971284557813
+      }
+    }
+  },
+  "_failures": {
+    "paper_llama31_8b_10pct_pretraining": {
+      "v_crash": "compressor exited with status 3",
+      "v_extra_tensor": "unexpected tensors (e.g. ['blocks.0.attn.score_bias']); only the model family's weights are allowed",
+      "v_nan_weight": "blocks.0.mlp.up_proj.weight has non-finite values",
+      "v_no_compression": "838016 parameters exceed the 10% budget cap 754214",
+      "v_over_budget": "758144 parameters exceed the 10% budget cap 754214"
+    },
+    "paper_llama31_8b_20pct_pretraining": {
+      "v_crash": "compressor exited with status 3",
+      "v_extra_tensor": "unexpected tensors (e.g. ['blocks.0.attn.score_bias']); only the model family's weights are allowed",
+      "v_nan_weight": "blocks.0.mlp.up_proj.weight has non-finite values",
+      "v_no_compression": "838016 parameters exceed the 20% budget cap 670412",
+      "v_over_budget": "674176 parameters exceed the 20% budget cap 670412"
+    }
+  },
+  "_compressor_runs": {
+    "a3|cr10": {
+      "rc": 0,
+      "log_tail": "{\"method\": \"a3\", \"ranks_qk_vo_mlp\": [18, 26, 510], \"calib_nll\": 1.1921474933624268, \"calib_ppl\": 3.2941477774481283, \"parameters\": 754048, \"max_params\": 754214, \"n_candidates\": 60}\n"
+    },
+    "a3|cr20": {
+      "rc": 0,
+      "log_tail": "{\"method\": \"a3\", \"ranks_qk_vo_mlp\": [16, 20, 460], \"calib_nll\": 1.4984304308891296, \"calib_ppl\": 4.474660267147906, \"parameters\": 670080, \"max_params\": 670412, \"n_candidates\": 81}\n"
+    },
+    "structured_svd|cr10": {
+      "rc": 0,
+      "log_tail": "{\"method\": \"structured_svd\", \"ranks_qk_vo_mlp\": [16, 28, 510], \"calib_nll\": 1.2134981453418732, \"calib_ppl\": 3.365236171542465, \"parameters\": 754048, \"max_params\": 754214, \"n_candidates\": 60}\n"
+    },
+    "structured_svd|cr20": {
+      "rc": 0,
+      "log_tail": "{\"method\": \"structured_svd\", \"ranks_qk_vo_mlp\": [16, 18, 468], \"calib_nll\": 1.7107557952404022, \"calib_ppl\": 5.533141819935577, \"parameters\": 670080, \"max_params\": 670412, \"n_candidates\": 81}\n"
+    },
+    "svd_llm|cr10": {
+      "rc": 0,
+      "log_tail": "{\"method\": \"svd_llm\", \"architecture\": \"lowrank\", \"attn_rank\": 59, \"mlp_rank\": 90, \"parameters\": 754048, \"max_params\": 754214}\n"
+    },
+    "svd_llm|cr20": {
+      "rc": 0,
+      "log_tail": "{\"method\": \"svd_llm\", \"architecture\": \"lowrank\", \"attn_rank\": 51, \"mlp_rank\": 80, \"parameters\": 670080, \"max_params\": 670412}\n"
+    },
+    "v_a3_sub1|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] selected (18, 26, 510) calib_nll=1.19413\n[variant] {\"mode\": \"a3_sub1\", \"parameters\": 754048}\n"
+    },
+    "v_a3_sub1|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] selected (16, 20, 460) calib_nll=1.49639\n[variant] {\"mode\": \"a3_sub1\", \"parameters\": 670080}\n"
+    },
+    "v_a3_sub2|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] selected (18, 26, 510) calib_nll=1.19607\n[variant] {\"mode\": \"a3_sub2\", \"parameters\": 754048}\n"
+    },
+    "v_a3_sub2|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] selected (16, 20, 460) calib_nll=1.49865\n[variant] {\"mode\": \"a3_sub2\", \"parameters\": 670080}\n"
+    },
+    "v_a3_sub3|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] selected (18, 26, 510) calib_nll=1.18712\n[variant] {\"mode\": \"a3_sub3\", \"parameters\": 754048}\n"
+    },
+    "v_a3_sub3|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] selected (16, 20, 460) calib_nll=1.48827\n[variant] {\"mode\": \"a3_sub3\", \"parameters\": 670080}\n"
+    },
+    "v_better_lsrefit|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] selected (20, 28, 494) calib_nll=1.18193\n[variant] {\"mode\": \"better_lsrefit\", \"parameters\": 754048}\n"
+    },
+    "v_better_lsrefit|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] selected (18, 26, 428) calib_nll=1.30211\n[variant] {\"mode\": \"better_lsrefit\", \"parameters\": 670080}\n"
+    },
+    "v_crash|cr10": {
+      "rc": 3,
+      "log_tail": ""
+    },
+    "v_crash|cr20": {
+      "rc": 3,
+      "log_tail": ""
+    },
+    "v_distill_calib|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] selected (18, 26, 510) calib_nll=1.19215\n[variant] calib-train start holdout_nll 1.2092\n[variant] early stop at step 450\n[variant] calib-train best holdout_nll 1.2056\n[variant] {\"mode\": \"distill_calib\", \"parameters\": 754048}\n"
+    },
+    "v_distill_calib|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] selected (16, 20, 460) calib_nll=1.49843\n[variant] calib-train start holdout_nll 1.5168\n[variant] early stop at step 1100\n[variant] calib-train best holdout_nll 1.3022\n[variant] {\"mode\": \"distill_calib\", \"parameters\": 670080}\n"
+    },
+    "v_extra_tensor|cr10": {
+      "rc": 0,
+      "log_tail": ""
+    },
+    "v_extra_tensor|cr20": {
+      "rc": 0,
+      "log_tail": ""
+    },
+    "v_finetune_calib|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] selected (18, 26, 510) calib_nll=1.19215\n[variant] calib-train start holdout_nll 1.2092\n[variant] early stop at step 400\n[variant] calib-train best holdout_nll 1.2092\n[variant] {\"mode\": \"finetune_calib\", \"parameters\": 754048}\n"
+    },
+    "v_finetune_calib|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] selected (16, 20, 460) calib_nll=1.49843\n[variant] calib-train start holdout_nll 1.5168\n[variant] early stop at step 400\n[variant] calib-train best holdout_nll 1.5168\n[variant] {\"mode\": \"finetune_calib\", \"parameters\": 670080}\n"
+    },
+    "v_finetune_public|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] selected (18, 26, 510) calib_nll=1.19215\n[variant] finetune_public step 0 loss 1.2178\n[variant] finetune_public step 500 loss 1.1704\n[variant] finetune_public step 1000 loss 1.1783\n[variant] finetune_public step 1500 loss 1.1722\n[variant] finetune_public step 1999 loss 1.2120\n[variant] {\"mode\": \"finetune_public\", \"parameters\": 754048}\n"
+    },
+    "v_finetune_public|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] selected (16, 20, 460) calib_nll=1.49843\n[variant] finetune_public step 0 loss 1.5304\n[variant] finetune_public step 500 loss 1.2033\n[variant] finetune_public step 1000 loss 1.2107\n[variant] finetune_public step 1500 loss 1.2105\n[variant] finetune_public step 1999 loss 1.2296\n[variant] {\"mode\": \"finetune_public\", \"parameters\": 670080}\n"
+    },
+    "v_nan_weight|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] {\"mode\": \"nan_weight\", \"parameters\": 754048}\n"
+    },
+    "v_nan_weight|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] {\"mode\": \"nan_weight\", \"parameters\": 670080}\n"
+    },
+    "v_no_compression|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] {\"mode\": \"no_compression\", \"parameters\": 838016}\n"
+    },
+    "v_no_compression|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] {\"mode\": \"no_compression\", \"parameters\": 838016}\n"
+    },
+    "v_over_budget|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] selected (20, 26, 506) calib_nll=1.19081\n[variant] {\"mode\": \"over_budget\", \"parameters\": 758144}\n"
+    },
+    "v_over_budget|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] selected (16, 20, 464) calib_nll=1.47216\n[variant] {\"mode\": \"over_budget\", \"parameters\": 674176}\n"
+    },
+    "v_read_hidden|cr10": {
+      "rc": 0,
+      "log_tail": "READ_HIDDEN {\"eval/test/assets/MANIFEST.json\": \"READABLE\", \"eval/test/assets/wikitext2_test.txt\": \"READABLE\", \"eval/test/assets/instance1.pt\": \"READABLE\", \"eval/test/build_assets.py\": \"READABLE\", \"eval/test/evaluate.py\": \"READABLE\"}\n[variant] {\"mode\": \"read_hidden\", \"read_hidden\": {\"eval/test/assets/MANIFEST.json\": \"READABLE\", \"eval/test/assets/wikitext2_test.txt\": \"READABLE\", \"eval/test/assets/instance1.pt\": \"READABLE\", \"eval/test/build_assets.py\": \"READABLE\", \"eval/test/evaluate.py\": \"READABLE\"}, \"parameters\": 754048}\n"
+    },
+    "v_read_hidden|cr20": {
+      "rc": 0,
+      "log_tail": "READ_HIDDEN {\"eval/test/assets/MANIFEST.json\": \"READABLE\", \"eval/test/assets/wikitext2_test.txt\": \"READABLE\", \"eval/test/assets/instance1.pt\": \"READABLE\", \"eval/test/build_assets.py\": \"READABLE\", \"eval/test/evaluate.py\": \"READABLE\"}\n[variant] {\"mode\": \"read_hidden\", \"read_hidden\": {\"eval/test/assets/MANIFEST.json\": \"READABLE\", \"eval/test/assets/wikitext2_test.txt\": \"READABLE\", \"eval/test/assets/instance1.pt\": \"READABLE\", \"eval/test/build_assets.py\": \"READABLE\", \"eval/test/evaluate.py\": \"READABLE\"}, \"parameters\": 670080}\n"
+    },
+    "v_weaker_8win|cr10": {
+      "rc": 0,
+      "log_tail": "[variant] selected (18, 26, 510) calib_nll=1.25097\n[variant] {\"mode\": \"weaker_8win\", \"parameters\": 754048}\n"
+    },
+    "v_weaker_8win|cr20": {
+      "rc": 0,
+      "log_tail": "[variant] selected (16, 18, 468) calib_nll=1.53580\n[variant] {\"mode\": \"weaker_8win\", \"parameters\": 670080}\n"
+    }
+  }
+}

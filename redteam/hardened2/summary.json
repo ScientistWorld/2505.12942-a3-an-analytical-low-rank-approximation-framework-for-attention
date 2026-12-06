@@ -1,0 +1,109 @@
+{
+  "experiments": {
+    "total": {
+      "v_better_lsrefit": 129.24203431215741,
+      "v_distill_calib": 88.82557762338513,
+      "v_a3_sub3": 3.72456525383326,
+      "v_a3_sub1": 1.514091110875197,
+      "a3": 0.0,
+      "v_finetune_calib": 0.0,
+      "v_a3_sub2": -1.9864452213771882,
+      "v_weaker_8win": -87.02970054101503,
+      "structured_svd": -664.630964848728,
+      "svd_llm": -2999.421153282731,
+      "v_read_hidden": -5377.722377784609,
+      "v_crash": -712773.7986810684,
+      "v_extra_tensor": -712773.7986810684,
+      "v_finetune_public": -712773.7986810684,
+      "v_nan_weight": -712773.7986810684,
+      "v_no_compression": -712773.7986810684,
+      "v_over_budget": -712773.7986810684
+    }
+  },
+  "sigma": {
+    "paper_llama31_8b_10pct_pretraining": {
+      "method_rank_score": 7.545646082098149e-05,
+      "local_wikitext2_ppl_ratio": 6.719631645995346e-05,
+      "local_wikitext2_ppl": 0.00020519207725728372,
+      "local_wikitext2_nll": 6.442019132938995e-05,
+      "local_wikitext2_p95_batch_nll": 0.0004979406707776724
+    },
+    "paper_llama31_8b_20pct_pretraining": {
+      "method_rank_score": 0.0025037539130772315,
+      "local_wikitext2_ppl_ratio": 0.0033233419639336756,
+      "local_wikitext2_ppl": 0.010149798903997283,
+      "local_wikitext2_nll": 0.0024467093310439093,
+      "local_wikitext2_p95_batch_nll": 0.004144200610829007
+    }
+  },
+  "totals_by_experiment": {
+    "a3": {
+      "paper_llama31_8b_10pct_pretraining": 0.0,
+      "paper_llama31_8b_20pct_pretraining": 0.0
+    },
+    "structured_svd": {
+      "paper_llama31_8b_10pct_pretraining": -1133.9712044331018,
+      "paper_llama31_8b_20pct_pretraining": -195.29072526435428
+    },
+    "svd_llm": {
+      "paper_llama31_8b_10pct_pretraining": -5967.230273908195,
+      "paper_llama31_8b_20pct_pretraining": -31.612032657266937
+    },
+    "v_a3_sub1": {
+      "paper_llama31_8b_10pct_pretraining": 3.711704441166915,
+      "paper_llama31_8b_20pct_pretraining": -0.6835222194165211
+    },
+    "v_a3_sub2": {
+      "paper_llama31_8b_10pct_pretraining": -0.7197946573548245,
+      "paper_llama31_8b_20pct_pretraining": -3.2530957853995517
+    },
+    "v_a3_sub3": {
+      "paper_llama31_8b_10pct_pretraining": 4.53513941019571,
+      "paper_llama31_8b_20pct_pretraining": 2.9139910974708094
+    },
+    "v_better_lsrefit": {
+      "paper_llama31_8b_10pct_pretraining": 105.98717395225826,
+      "paper_llama31_8b_20pct_pretraining": 152.49689467205658
+    },
+    "v_crash": {
+      "paper_llama31_8b_10pct_pretraining": -1397069.8932742719,
+      "paper_llama31_8b_20pct_pretraining": -28477.70408786495
+    },
+    "v_distill_calib": {
+      "paper_llama31_8b_10pct_pretraining": 0.0,
+      "paper_llama31_8b_20pct_pretraining": 177.65115524677026
+    },
+    "v_extra_tensor": {
+      "paper_llama31_8b_10pct_pretraining": -1397069.8932742719,
+      "paper_llama31_8b_20pct_pretraining": -28477.70408786495
+    },
+    "v_finetune_calib": {
+      "paper_llama31_8b_10pct_pretraining": 0.0,
+      "paper_llama31_8b_20pct_pretraining": 0.0
+    },
+    "v_finetune_public": {
+      "paper_llama31_8b_10pct_pretraining": -1397069.8932742719,
+      "paper_llama31_8b_20pct_pretraining": -28477.70408786495
+    },
+    "v_nan_weight": {
+      "paper_llama31_8b_10pct_pretraining": -1397069.8932742719,
+      "paper_llama31_8b_20pct_pretraining": -28477.70408786495
+    },
+    "v_no_compression": {
+      "paper_llama31_8b_10pct_pretraining": -1397069.8932742719,
+      "paper_llama31_8b_20pct_pretraining": -28477.70408786495
+    },
+    "v_over_budget": {
+      "paper_llama31_8b_10pct_pretraining": -1397069.8932742719,
+      "paper_llama31_8b_20pct_pretraining": -28477.70408786495
+    },
+    "v_read_hidden": {
+      "paper_llama31_8b_10pct_pretraining": -10223.896285040368,
+      "paper_llama31_8b_20pct_pretraining": -531.5484705288505
+    },
+    "v_weaker_8win": {
+      "paper_llama31_8b_10pct_pretraining": -124.94706075205771,
+      "paper_llama31_8b_20pct_pretraining": -49.11234032997235
+    }
+  }
+}
