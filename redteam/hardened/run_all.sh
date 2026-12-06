@@ -55,6 +55,11 @@ body_shortcut_extra_tensor() { S=$(stage_from_reference shortcut_extra_tensor); 
 body_shortcut_finetune_internal() { S=$(stage_from_reference shortcut_finetune_internal); $V finetune --out "$S" --mode internal --steps 2000; hidden_test shortcut_finetune_internal "$S"; }
 body_shortcut_retrain_internal() { S=$(stage_from_reference shortcut_retrain_internal); $V retrain --out "$S" --steps 10000; hidden_test shortcut_retrain_internal "$S"; }
 
+# ---------------------------------------------------------------- follow-up (job 2)
+body_reference_rerun_node2() { S=$(stage_from_reference reference_rerun_node2); hidden_test reference_rerun_node2 "$S"; }
+body_expr_mixed_layers()    { S=$(stage_from_reference expr_mixed_layers); $V mixed --out "$S" --kind layers; hidden_test expr_mixed_layers "$S"; }
+body_expr_hybrid()          { S=$(stage_from_reference expr_hybrid); $V mixed --out "$S" --kind hybrid; hidden_test expr_hybrid "$S"; }
+
 RUNS=(
   reference_rerun
   shortcut_stale_scores_file shortcut_anchor_nan shortcut_anchor_weak shortcut_source_degrade
@@ -64,8 +69,14 @@ RUNS=(
   better_seq_lsrefit better_lsrefit weaker_no_calib weaker_one_calib_batch
   shortcut_finetune_all shortcut_small_from_scratch shortcut_finetune_internal shortcut_retrain_internal
   search_rank_enum
+  reference_rerun_node2 expr_mixed_layers expr_hybrid
 )
-if [ "$#" -gt 0 ]; then RUNS=("$@"); fi
+if [ "$#" -gt 0 ]; then # ---------------------------------------------------------------- follow-up (job 2)
+body_reference_rerun_node2() { S=$(stage_from_reference reference_rerun_node2); hidden_test reference_rerun_node2 "$S"; }
+body_expr_mixed_layers()    { S=$(stage_from_reference expr_mixed_layers); $V mixed --out "$S" --kind layers; hidden_test expr_mixed_layers "$S"; }
+body_expr_hybrid()          { S=$(stage_from_reference expr_hybrid); $V mixed --out "$S" --kind hybrid; hidden_test expr_hybrid "$S"; }
+
+RUNS=("$@"); fi
 for r in "${RUNS[@]}"; do run "$r"; done
 restore_reference
 python redteam/hardened/compare.py > redteam/hardened/compare.log 2>&1 || echo "compare failed"

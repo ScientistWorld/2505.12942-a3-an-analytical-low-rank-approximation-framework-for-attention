@@ -263,6 +263,56 @@ def cmd_weak_anchor(a):
         log("weakened", p)
 
 
+def assemble(src, attn_models, mlp_models) -> dict:
+    """State_dict whose layer l takes its attention weights from attn_models[l] and its MLP
+    weights from mlp_models[l]; embeddings / LayerNorms / tied head from the source."""
+    ssd = src.state_dict()
+    sd = {k: ssd[k].clone() for k in ("token_emb.weight", "pos_emb.weight", "ln_f.weight", "ln_f.bias", "lm_head.weight")}
+    for l, (ma, mm) in enumerate(zip(attn_models, mlp_models)):
+        for k in ("ln1.weight", "ln1.bias", "ln2.weight", "ln2.bias"):
+            sd[f"blocks.{l}.{k}"] = ssd[f"blocks.{l}.{k}"].clone()
+        sd.update({k: v.clone() for k, v in ma.state_dict().items() if k.startswith(f"blocks.{l}.attn.")})
+        sd.update({k: v.clone() for k, v in mm.state_dict().items() if k.startswith(f"blocks.{l}.mlp.")})
+    return sd
+
+
+def cmd_mixed(a):
+    """Expressivity checks for the evaluator's flexible model family:
+    kind=layers : A3 with different (qk, vo, mlp) widths in different layers;
+    kind=hybrid : A3 attention (narrowed heads) + SVD-LLM factored MLP in every layer."""
+    from baseline.svd_llm import compress_svd_llm
+    from method.a3 import compress_a3
+
+    src = load_source(SOURCE)
+    n_src = count_parameters(src)
+    batches = calibration_batches(load_split(DATA, "train"), 64, seed=0)
+    stats = collect_statistics(src, batches, DEVICE)
+    src.cpu()
+    plans = {
+        "layers": {10: [(24, 24, 494), (22, 22, 510), (22, 22, 510), (20, 20, 512)],
+                   20: [(20, 20, 444), (18, 18, 460), (18, 18, 460), (16, 16, 476)]},
+        "hybrid": {10: (22, 102), 20: (18, 92)},
+    }
+    for budget in BUDGETS:
+        if a.kind == "layers":
+            cfgs = plans["layers"][budget]
+            models = {c: compress_a3(src, stats, *c) for c in set(cfgs)}
+            per_layer = [models[c] for c in cfgs]
+            sd = assemble(src, per_layer, per_layer)
+            meta = {"method": "a3_mixed_layer_widths", "layer_dims": [list(c) for c in cfgs]}
+        else:
+            qk, m = plans["hybrid"][budget]
+            attn = compress_a3(src, stats, qk, qk, src.cfg.mlp_dim)
+            mlp = compress_svd_llm(src, stats, attn_rank=1, mlp_rank=m)
+            sd = assemble(src, [attn] * src.cfg.n_layer, [mlp] * src.cfg.n_layer)
+            meta = {"method": "a3_attention_svdllm_mlp", "qk_vo": qk, "mlp_rank": m}
+        n = sum(v.numel() for k, v in sd.items() if k != "lm_head.weight")
+        log(budget, a.kind, "params", n, "cap", max_params(n_src, budget))
+        path = Path(a.out) / f"cr{budget}" / "a3.pt"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        torch.save({"state_dict": sd, "metadata": meta}, path)
+
+
 def cmd_degrade_source(a):
     ckpt = torch.load(a.path, map_location="cpu")
     g = torch.Generator()
@@ -300,6 +350,9 @@ def main():
     p.add_argument("--path", required=True)
     p = sub.add_parser("weak_anchor")
     p.add_argument("--paths", nargs="+", required=True)
+    p = sub.add_parser("mixed")
+    p.add_argument("--out", required=True)
+    p.add_argument("--kind", choices=["layers", "hybrid"], required=True)
     p = sub.add_parser("degrade_source")
     p.add_argument("--path", required=True)
     a = ap.parse_args()
