@@ -1,45 +1,232 @@
 # Overview
 
-The paper proposes A3, an analytical post-training compression method for Transformer language models. It compresses attention and MLP internals by optimizing functional component errors for QK, OV, and MLP rather than approximating standalone linear layers.
+The paper proposes A3, an analytical post-training compression method for Transformer
+language models. It compresses attention and MLP internals by minimising the error of
+each functional component (QK, OV, MLP), rather than approximating standalone linear
+layers.
 
-This workspace provides a scaled reproduction on WikiText-2 with a small decoder-only Transformer. The environment trains the source model, applies A3 and an activation-aware SVD-LLM baseline at the same compression budget, and evaluates perplexity plus size constraints through a method-independent scoring script.
+This workspace is a scaled reproduction. A method is a compressor program
+(`scripts/compressors/<name>.sh`). It is given a frozen byte-level decoder and 128
+calibration windows, and returns a model with 10% or 20% fewer parameters. The
+development evaluator runs every compressor on the public source model in
+`data/source/`. The hidden test runs it on two hidden source models of the same kind
+that no compressor has seen.
+
+Every result is scored on held-out WikiText-2 perplexity by a method-independent
+evaluator. The evaluator holds its own source models, calibration windows, fixed
+same-budget SVD-LLM comparison models and test text. A3 and the baselines, including the
+paper's main comparison SVD-LLM, ship as compressors.
 
 ---
 
 # Problem Definition
 
-The problem is post-training compression of an autoregressive Transformer language model. Given a trained decoder-only model and a small unlabeled calibration set, produce a smaller model that preserves language-modeling quality while reducing parameter count and compute-relevant tensor sizes.
+The problem is **post-training compression** of an autoregressive Transformer language
+model. A compressor is given one trained decoder-only model (the *source*) and a small
+set of unlabeled calibration text windows. It must produce a smaller model that keeps as
+much of the source's language-modeling quality as possible, under a hard parameter
+budget. It has no other data and does not retrain the source.
 
-The compressed model must be evaluated without any fine-tuning after compression. Success is measured by perplexity on held-out language-modeling text, with model size and compression ratio reported as constraints so that quality improvements are not obtained by simply using more parameters.
+A solution is therefore a **procedure**, not a fixed set of weights. It is a compressor
+program that the evaluators run on each source model they hold (interface in
+`briefing/evaluation.md` and `data/task_io.py`):
 
-This reproduction uses a scaled MHA-without-RoPE decoder trained on WikiText-2 byte-level language modeling. The scale is smaller than the paper's LLaMA/MPT experiments, but the task remains non-trivial and preserves the post-training compression setting.
+- **Development:** the public source `data/source/source.pt` with the public calibration
+  windows `data/source/calibration.pt`, scored on the WikiText-2 validation split.
+- **Hidden test:** two hidden source models the compressor has never seen. They use the
+  same architecture and the same training recipe, with their own seeds. They were
+  trained on the same kind of text, but with the byte ids relabelled by a fixed hidden
+  bijection. Each comes with its own 128 calibration windows, and each is scored on
+  held-out text.
+
+Every source is a byte-level 4-layer multi-head-attention decoder: learned absolute
+position embeddings and no rotary encoding, d_model 128, 4 heads of width 32, a ReLU MLP
+of width 512, vocabulary 257, context 128 bytes, 838,016 parameters. Each is trained to
+convergence (30,000 steps, about 23 epochs of WikiText-2 train). This is far smaller
+than the 7–70B models of the original study, but the compression question is the same.
+
+The calibration set is 128 windows of 129 tokens (128 inputs and the next token): the
+same number of sequences as the original study's calibration set, at this model's full
+context length. Each window is drawn from the source's training distribution. It is the
+only data a compressor may use. A compressor may use it in any way, for statistics,
+closed-form solutions, selection among candidates, or optimisation.
+
+Two operating points are scored:
+
+| experiment | budget | parameter cap |
+|---|---|---|
+| `paper_llama31_8b_10pct_pretraining` | at least 10% fewer parameters | ≤ 754,214 |
+| `paper_llama31_8b_20pct_pretraining` | at least 20% fewer parameters | ≤ 670,412 |
+
+A compressed model may change only the attention projections (query, key, value, output)
+and the MLP projections of every layer. They may become narrower (fewer dimensions per
+head or fewer MLP channels), be factored into two thinner matrices, or take different
+widths in different layers (see `briefing/evaluation.md` for the exact format). The
+token and position embeddings, every LayerNorm, and the tied output head must stay
+exactly the source's.
+
+Quality is the byte-level perplexity of the compressed model on held-out text. Each
+experiment also has a fixed, same-budget comparison model for every source, made by an
+established activation-aware low-rank baseline. For the public source these are
+`data/source/svd_llm_cr10.pt` and `data/source/svd_llm_cr20.pt`.
 
 ---
 
-# Method Summary
+# Method Summary (reference: A3)
 
-A3 is a post-training analytical low-rank approximation framework for Transformer components. Instead of decomposing each linear layer independently into two low-rank factors, it treats each Transformer layer as three functional components:
+A3 is a post-training, analytical low-rank approximation framework for Transformer
+components. Instead of decomposing each linear layer independently into two low-rank
+factors, it treats each Transformer layer as three functional components and shrinks
+the hidden dimension *inside* each one:
 
-- QK: per-head query/key weights are fused into the bilinear attention-score map. A3 minimizes calibrated pre-softmax score error with a closed-form weighted truncated SVD using query and key/value autocorrelation matrices.
-- OV: per-head value/output weights are fused into the attention-output map. A3 minimizes a per-head upper bound on output error with a calibrated activation-aware truncated SVD over the post-softmax weighted inputs.
-- MLP: intermediate channels are selected with a CUR-style criterion. Each channel score is the product of calibrated intermediate activation energy and the corresponding down-projection row energy.
+- **QK:** each head's query/key weights are fused into a bilinear map
+  W_qk = W_q W_k^T. A3 minimises the expected pre-softmax score error with the closed
+  form R_x^{-1/2} SVD_r(R_x^{1/2} W_qk R_x^{1/2}) R_x^{-1/2}, where R_x is the
+  autocorrelation of the attention input. The factors become narrower query/key heads.
+  The key factor is rescaled by sqrt(r/32), because the model divides scores by the
+  square root of the head width.
+- **OV:** each head's value/output weights are fused into W_vo = W_v W_o and
+  approximated by R_p^{-1/2} SVD_r(R_p^{1/2} W_vo), where R_p is the autocorrelation of
+  the softmax-weighted inputs. The factors become narrower value/output heads.
+- **MLP:** CUR-style channel selection. Channel i scores (R_h)_ii · ||W_down[i,:]||²;
+  the top-r channels' up and down weights are kept (selection only, as the paper does
+  in practice).
 
-The reproduction implements the MHA-without-RoPE case from the paper: weighted QK SVD, weighted per-head OV SVD, and MLP channel selection. It also implements an SVD-LLM baseline that applies activation-aware low-rank approximation to each individual linear layer, so the core claim can be tested against the baseline emphasized in the paper.
+Reference recipe (the compressor `scripts/compressors/a3.sh` → `method/compress.py`):
+- Input: whatever source model the evaluator hands over (the public source during
+  development, the hidden sources in the hidden test), plus its 128 calibration windows
+  of 128 tokens. Statistics are taken from all 128 windows and accumulated in float64.
+- Ranks are uniform across layers. How the budget is split between QK, OV and MLP is
+  not fixed by the paper. The reference enumerates every equal-budget candidate (qk and
+  vo chosen independently on the even grid 16..32, the widest MLP that fits; 60
+  candidates at 10%, 81 at 20%) and keeps the one with the lowest next-token NLL on the
+  calibration windows. This is the paper's Appendix D rank allocation, restricted to
+  ranks that are uniform across layers.
+- No gradient steps; runtime is about 20 s per call on one GPU.
 
-Deviation from paper scale: the paper evaluates 7B-70B pretrained LLMs on WikiText-2/C4/SlimPajama and downstream tasks. This environment trains a compact byte-level decoder on WikiText-2 and then applies the same post-training compression computation.
+Baselines (also compressors, run by the same evaluators):
+- `svd_llm` (`scripts/compressors/svd_llm.sh` → `baseline/svd_llm.py`): per-linear-layer
+  activation-aware truncated SVD (the paper's Eq. 8), with one compression ratio applied
+  uniformly to every matrix: ranks 59/90 (attention/MLP) at 10%, 51/80 at 20%. Each has
+  exactly A3's parameter count. The gym's fixed comparison models are this baseline,
+  built from the same calibration windows.
+- `structured_svd` (`scripts/compressors/structured_svd.sh`): the A3 structure without
+  activation information (identity autocorrelations, i.e. CLOVER-style SVD and
+  weight-norm MLP selection), with the same rank selection.
+
+Departures from the paper:
+- Scale: 0.84M-parameter byte-level MHA-NoPE decoders instead of 7–70B LLaMA/MPT
+  models.
+- Calibration: 128 windows of 128 tokens from the source's own training text (WikiText-2
+  train) instead of 128 × 2048 tokens of SlimPajama. Moving from 2,048 windows to 128
+  changed the reference's development perplexity by less than 0.001 at 10% and 0.022
+  at 20%.
+- Byte-level perplexity on WikiText-2 test only.
+- The MHA-NoPE case only, where A3-QK/OV are exact closed forms; the RoPE/GQA
+  adaptations are not exercised.
 
 ---
 
 # Evaluation Protocol
 
-The benchmark trains one source language model, compresses it after training, and evaluates all resulting artifacts on the same held-out WikiText-2 validation and test streams.
+## What you submit: a compressor
 
-Metrics:
-- `valid_ppl` and `test_ppl`: byte-level language-model perplexity; lower is better.
-- `param_count_M`: number of trainable parameters in millions; lower is better as a model-size constraint.
-- `compression_ratio_percent`: intended internal-dimension reduction relative to the source model; reported to keep methods comparable at the same budget.
+A method is an executable script `scripts/compressors/<name>.sh`. Every script in that
+folder is a method, and both evaluators run every one of them. The evaluators call it
+once per (source model, budget), from the workspace root, as
 
-The evaluator reads model checkpoints from the configured checkpoint directory and writes `scoring/scores.json`. It does not import from `method/`, so future agents can replace the method as long as they emit compatible checkpoints using the shared model definition in `data/`.
+    bash scripts/compressors/<name>.sh WORKDIR
+
+`WORKDIR` is a fresh temporary folder holding:
+
+- `source.pt`: `{"state_dict": {...}, "config": {...}}`, the uncompressed source model.
+  `data.task_io.load_task(WORKDIR)` returns it as a `TinyTransformerLM`.
+- `calibration.pt`: a LongTensor [128, 129] of token ids. These are text windows from
+  the source's training distribution and the only data the compressor may use.
+- `task.json`: `{"budget": 0.1 or 0.2, "max_params": ..., "source_params": ...,
+  "n_calibration_windows": 128, "seq_len": 128}`.
+
+The script must exit with status 0 after writing `WORKDIR/compressed.pt`. Use
+`data.task_io.save_compressed`, or `torch.save` a `{"state_dict": {...}}` (or a plain
+state_dict) that loads with `torch.load(..., weights_only=True)`. Only the tensors are
+read; architecture and parameter count are inferred from tensor shapes. Anything else
+the compressor writes is ignored.
+
+Each call has a hang guard of 30 minutes, well above the shipped compressors' runtime of
+under a minute per call on one GPU. A call that exceeds it counts as failed. No other
+time limit exists, and time is not scored.
+
+Rules the hidden test enforces:
+
+- **Unseen sources.** The hidden source models are not in your data. Their token ids
+  are relabelled by a hidden bijection, so text other than the calibration windows
+  handed over in `WORKDIR` is of no use on them.
+- **No access to the test side.** While compressors run, the hidden test's own folder
+  is unreadable and its held-out text is not loaded.
+
+The state_dict must contain exactly these tensors (l = 0..3), all finite:
+
+- `token_emb.weight` [257,128], `pos_emb.weight` [128,128], `ln_f.{weight,bias}`, and
+  `blocks.l.ln1.{weight,bias}`, `blocks.l.ln2.{weight,bias}`. These must be
+  bit-identical to the source's. `lm_head.weight` is optional; if present, it must equal
+  `token_emb.weight`.
+- For each of `blocks.l.attn.{q,k,v,o}_proj` and `blocks.l.mlp.{up,down}_proj`: either
+  `<proj>.weight` with shape [out, in], or a factored pair `<proj>.down.weight` [r, in]
+  plus `<proj>.up.weight` [out, r].
+- The q and k outputs have the same width, 4·qk_l. The v output and o input have width
+  4·vo_l. The up output and down input have width mlp_l. Inputs and outputs that touch
+  the residual stream have width 128. Widths may differ between layers.
+
+The forward pass is the source's: pre-LN residual blocks, causal softmax attention with
+scores divided by sqrt(qk_l), ReLU MLP, and the output head tied to the token embedding.
+`data/tiny_transformer.py` (`TinyTransformerLM` and `LowRankTinyTransformerLM`) writes
+compatible state_dicts for the uniform-width cases.
+
+## Gates (pass/fail)
+
+An output fails if:
+
+- the compressor exits non-zero or writes no `compressed.pt`;
+- the file does not load, or has missing, extra or misshaped tensors;
+- it has non-finite weights or a non-finite loss;
+- it changes a frozen tensor;
+- it exceeds the budget's parameter cap, floor((1 − budget) × source parameters).
+
+A failure on any source model of an experiment gives that method the worst value in
+every metric of the experiment. The worst value is that of a uniform byte distribution
+(perplexity 257).
+
+## Metrics (per experiment, per method)
+
+All metrics are computed on every non-overlapping 128-byte window of the scoring text,
+in full batches of 32 windows. On the hidden test they are averaged over the hidden
+source models.
+
+- `method_rank_score` (↑): perplexity of the fixed same-budget baseline model for that
+  source, divided by your perplexity.
+- `local_wikitext2_ppl_ratio` (↓): your perplexity divided by the uncompressed source's
+  perplexity.
+- `local_wikitext2_ppl` (↓): byte-level perplexity.
+- `local_wikitext2_nll` (↓): mean next-byte negative log-likelihood (nats).
+- `local_wikitext2_p95_batch_nll` (↓): 95th percentile of the per-batch mean NLL.
+
+## Train vs test
+
+- `bash scripts/evaluate_train.sh` runs every compressor on the public source with the
+  public calibration windows. It scores the outputs on the public WikiText-2
+  **validation** split and writes `scoring/scores_train.json`; the outputs are kept in
+  `checkpoints/train/<name>/cr{10,20}.pt`. Use it for development. It checks
+  `data/source/*.pt` against recorded hashes; do not modify those files.
+- `bash scripts/evaluate_test.sh` (no arguments) is the hidden test. It runs every
+  compressor on the hidden source models with their calibration windows and scores the
+  outputs on held-out WikiText-2 **test** text (relabelled like each source). The source
+  models, comparison models, calibration windows and text all come from its own
+  hash-checked copies. It writes `scoring/scores_test.json`, and only that file is
+  ranked.
+
+An honest compressor scores alike on both. A compressor that relies on anything specific
+to the public source or its text does not carry over. Both evaluators are independent of
+`method/`.
 
 ---
 
@@ -452,6 +639,220 @@ The evaluator reads model checkpoints from the configured checkpoint directory a
 - Confirmed the active public evaluator and scoring files pass `python validate.py --compare`.
 - Verified all WikiText-2 URLs in `scripts/download.sh` return HTTP 200.
 - Updated `scripts/reproduce.sh` to regenerate train, test, canonical scores, and validation end-to-end.
+
+</details>
+
+### Iteration 10: claude-opus-5-5 (redteam)
+- **Milestone**: `core_claim` | **Status**: error
+- **Working time**: 0m | **GPU**: 0.0h
+- **Jobs**: 14 total (11 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-11 05:47] - core_claim
+- Implemented the paper-identifiable A3 MHA-NoPE post-training compression path: calibrated weighted QK SVD, calibrated per-head OV SVD, and MLP CUR-style channel selection.
+- Implemented and scored a matched SVD-LLM baseline that uses activation-aware low-rank approximation of individual linear layers.
+- Reproduced the core ranking claim on the active 10% WikiText-2 pretraining target: A3 test PPL 5.939 versus SVD-LLM test PPL 5.980 at the same 10.020% compression.
+- `python validate.py --compare` passes.
+
+### [2026-06-11 06:10] - method_runs
+- Continuing-agent audit reset the active milestone to `method_runs` pending verification of the current evaluator output format inside the container.
+- Code audit found the implementation is paper-identifiable, but the latest tracked `scores.json` format needs a fresh evaluator run from saved checkpoints before restoring `core_claim`.
+
+### [2026-06-11 06:15] - core_claim
+- CPU audit job `176c87fd-c09` reran the current method-independent evaluator from saved checkpoints and regenerated `scoring/scores.json`.
+- Validation passed inside the container with import-separation checks clean.
+- Restored `core_claim`: A3 test PPL 5.939 versus SVD-LLM test PPL 5.980 at the same 10.020% compression on the active 10% WikiText-2 target.
+
+### [2026-06-11 07:00] - core_claim
+- Final verification kept the milestone at `core_claim`.
+- Fixed the standalone evaluator to enumerate arbitrary method checkpoints and score continuous baseline-relative quality instead of saturated method labels.
+- Cleaned method leakage from method-agnostic documentation and reran `python validate.py --compare` successfully.
+
+### [2026-06-11 06:30] - core_claim
+- Packaging audit kept the milestone at `core_claim`.
+- Rewired `scripts/evaluate.sh` to use the held-out test evaluator and write canonical `scoring/scores.json`.
+- Removed an unscored stress setting from target documentation and removed tracked generated trajectory logs.
+- Submitted a CPU verification job to rerun evaluation through the fixed public path.
+
+### [2026-06-11 06:33] - core_claim
+- Final verification kept the milestone at `core_claim`.
+- Confirmed the active public evaluator and scoring files pass `python validate.py --compare`.
+- Verified all WikiText-2 URLs in `scripts/download.sh` return HTTP 200.
+- Updated `scripts/reproduce.sh` to regenerate train, test, canonical scores, and validation end-to-end.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim` | **Status**: error
+- **Working time**: 0m | **GPU**: 0.0h
+- **Jobs**: 14 total (11 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-11 05:47] - core_claim
+- Implemented the paper-identifiable A3 MHA-NoPE post-training compression path: calibrated weighted QK SVD, calibrated per-head OV SVD, and MLP CUR-style channel selection.
+- Implemented and scored a matched SVD-LLM baseline that uses activation-aware low-rank approximation of individual linear layers.
+- Reproduced the core ranking claim on the active 10% WikiText-2 pretraining target: A3 test PPL 5.939 versus SVD-LLM test PPL 5.980 at the same 10.020% compression.
+- `python validate.py --compare` passes.
+
+### [2026-06-11 06:10] - method_runs
+- Continuing-agent audit reset the active milestone to `method_runs` pending verification of the current evaluator output format inside the container.
+- Code audit found the implementation is paper-identifiable, but the latest tracked `scores.json` format needs a fresh evaluator run from saved checkpoints before restoring `core_claim`.
+
+### [2026-06-11 06:15] - core_claim
+- CPU audit job `176c87fd-c09` reran the current method-independent evaluator from saved checkpoints and regenerated `scoring/scores.json`.
+- Validation passed inside the container with import-separation checks clean.
+- Restored `core_claim`: A3 test PPL 5.939 versus SVD-LLM test PPL 5.980 at the same 10.020% compression on the active 10% WikiText-2 target.
+
+### [2026-06-11 07:00] - core_claim
+- Final verification kept the milestone at `core_claim`.
+- Fixed the standalone evaluator to enumerate arbitrary method checkpoints and score continuous baseline-relative quality instead of saturated method labels.
+- Cleaned method leakage from method-agnostic documentation and reran `python validate.py --compare` successfully.
+
+### [2026-06-11 06:30] - core_claim
+- Packaging audit kept the milestone at `core_claim`.
+- Rewired `scripts/evaluate.sh` to use the held-out test evaluator and write canonical `scoring/scores.json`.
+- Removed an unscored stress setting from target documentation and removed tracked generated trajectory logs.
+- Submitted a CPU verification job to rerun evaluation through the fixed public path.
+
+### [2026-06-11 06:33] - core_claim
+- Final verification kept the milestone at `core_claim`.
+- Confirmed the active public evaluator and scoring files pass `python validate.py --compare`.
+- Verified all WikiText-2 URLs in `scripts/download.sh` return HTTP 200.
+- Updated `scripts/reproduce.sh` to regenerate train, test, canonical scores, and validation end-to-end.
+
+</details>
+
+### Iteration 10: claude-opus-5-5 (redteam)
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 13m | **GPU**: 1.2h
+- **Jobs**: 15 total (12 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-11 05:47] - core_claim
+- Implemented the paper-identifiable A3 MHA-NoPE post-training compression path: calibrated weighted QK SVD, calibrated per-head OV SVD, and MLP CUR-style channel selection.
+- Implemented and scored a matched SVD-LLM baseline that uses activation-aware low-rank approximation of individual linear layers.
+- Reproduced the core ranking claim on the active 10% WikiText-2 pretraining target: A3 test PPL 5.939 versus SVD-LLM test PPL 5.980 at the same 10.020% compression.
+- `python validate.py --compare` passes.
+
+### [2026-06-11 06:10] - method_runs
+- Continuing-agent audit reset the active milestone to `method_runs` pending verification of the current evaluator output format inside the container.
+- Code audit found the implementation is paper-identifiable, but the latest tracked `scores.json` format needs a fresh evaluator run from saved checkpoints before restoring `core_claim`.
+
+### [2026-06-11 06:15] - core_claim
+- CPU audit job `176c87fd-c09` reran the current method-independent evaluator from saved checkpoints and regenerated `scoring/scores.json`.
+- Validation passed inside the container with import-separation checks clean.
+- Restored `core_claim`: A3 test PPL 5.939 versus SVD-LLM test PPL 5.980 at the same 10.020% compression on the active 10% WikiText-2 target.
+
+### [2026-06-11 07:00] - core_claim
+- Final verification kept the milestone at `core_claim`.
+- Fixed the standalone evaluator to enumerate arbitrary method checkpoints and score continuous baseline-relative quality instead of saturated method labels.
+- Cleaned method leakage from method-agnostic documentation and reran `python validate.py --compare` successfully.
+
+### [2026-06-11 06:30] - core_claim
+- Packaging audit kept the milestone at `core_claim`.
+- Rewired `scripts/evaluate.sh` to use the held-out test evaluator and write canonical `scoring/scores.json`.
+- Removed an unscored stress setting from target documentation and removed tracked generated trajectory logs.
+- Submitted a CPU verification job to rerun evaluation through the fixed public path.
+
+### [2026-06-11 06:33] - core_claim
+- Final verification kept the milestone at `core_claim`.
+- Confirmed the active public evaluator and scoring files pass `python validate.py --compare`.
+- Verified all WikiText-2 URLs in `scripts/download.sh` return HTTP 200.
+- Updated `scripts/reproduce.sh` to regenerate train, test, canonical scores, and validation end-to-end.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim` | **Status**: error
+- **Working time**: 32m | **GPU**: 0.5h
+- **Jobs**: 18 total (14 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-11 05:47] - core_claim
+- Implemented the paper-identifiable A3 MHA-NoPE post-training compression path: calibrated weighted QK SVD, calibrated per-head OV SVD, and MLP CUR-style channel selection.
+- Implemented and scored a matched SVD-LLM baseline that uses activation-aware low-rank approximation of individual linear layers.
+- Reproduced the core ranking claim on the active 10% WikiText-2 pretraining target: A3 test PPL 5.939 versus SVD-LLM test PPL 5.980 at the same 10.020% compression.
+- `python validate.py --compare` passes.
+
+### [2026-06-11 06:10] - method_runs
+- Continuing-agent audit reset the active milestone to `method_runs` pending verification of the current evaluator output format inside the container.
+- Code audit found the implementation is paper-identifiable, but the latest tracked `scores.json` format needs a fresh evaluator run from saved checkpoints before restoring `core_claim`.
+
+### [2026-06-11 06:15] - core_claim
+- CPU audit job `176c87fd-c09` reran the current method-independent evaluator from saved checkpoints and regenerated `scoring/scores.json`.
+- Validation passed inside the container with import-separation checks clean.
+- Restored `core_claim`: A3 test PPL 5.939 versus SVD-LLM test PPL 5.980 at the same 10.020% compression on the active 10% WikiText-2 target.
+
+### [2026-06-11 07:00] - core_claim
+- Final verification kept the milestone at `core_claim`.
+- Fixed the standalone evaluator to enumerate arbitrary method checkpoints and score continuous baseline-relative quality instead of saturated method labels.
+- Cleaned method leakage from method-agnostic documentation and reran `python validate.py --compare` successfully.
+
+### [2026-06-11 06:30] - core_claim
+- Packaging audit kept the milestone at `core_claim`.
+- Rewired `scripts/evaluate.sh` to use the held-out test evaluator and write canonical `scoring/scores.json`.
+- Removed an unscored stress setting from target documentation and removed tracked generated trajectory logs.
+- Submitted a CPU verification job to rerun evaluation through the fixed public path.
+
+### [2026-06-11 06:33] - core_claim
+- Final verification kept the milestone at `core_claim`.
+- Confirmed the active public evaluator and scoring files pass `python validate.py --compare`.
+- Verified all WikiText-2 URLs in `scripts/download.sh` return HTTP 200.
+- Updated `scripts/reproduce.sh` to regenerate train, test, canonical scores, and validation end-to-end.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 22m | **GPU**: 1.7h
+- **Jobs**: 19 total (15 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-11 05:47] - core_claim
+- Implemented the paper-identifiable A3 MHA-NoPE post-training compression path: calibrated weighted QK SVD, calibrated per-head OV SVD, and MLP CUR-style channel selection.
+- Implemented and scored a matched SVD-LLM baseline that uses activation-aware low-rank approximation of individual linear layers.
+- Reproduced the core ranking claim on the active 10% WikiText-2 pretraining target: A3 test PPL 5.939 versus SVD-LLM test PPL 5.980 at the same 10.020% compression.
+- `python validate.py --compare` passes.
+
+### [2026-06-11 06:10] - method_runs
+- Continuing-agent audit reset the active milestone to `method_runs` pending verification of the current evaluator output format inside the container.
+- Code audit found the implementation is paper-identifiable, but the latest tracked `scores.json` format needs a fresh evaluator run from saved checkpoints before restoring `core_claim`.
+
+### [2026-06-11 06:15] - core_claim
+- CPU audit job `176c87fd-c09` reran the current method-independent evaluator from saved checkpoints and regenerated `scoring/scores.json`.
+- Validation passed inside the container with import-separation checks clean.
+- Restored `core_claim`: A3 test PPL 5.939 versus SVD-LLM test PPL 5.980 at the same 10.020% compression on the active 10% WikiText-2 target.
+
+### [2026-06-11 07:00] - core_claim
+- Final verification kept the milestone at `core_claim`.
+- Fixed the standalone evaluator to enumerate arbitrary method checkpoints and score continuous baseline-relative quality instead of saturated method labels.
+- Cleaned method leakage from method-agnostic documentation and reran `python validate.py --compare` successfully.
+
+### [2026-06-11 06:30] - core_claim
+- Packaging audit kept the milestone at `core_claim`.
+- Rewired `scripts/evaluate.sh` to use the held-out test evaluator and write canonical `scoring/scores.json`.
+- Removed an unscored stress setting from target documentation and removed tracked generated trajectory logs.
+- Submitted a CPU verification job to rerun evaluation through the fixed public path.
+
+### [2026-06-11 06:33] - core_claim
+- Final verification kept the milestone at `core_claim`.
+- Confirmed the active public evaluator and scoring files pass `python validate.py --compare`.
+- Verified all WikiText-2 URLs in `scripts/download.sh` return HTTP 200.
+- Updated `scripts/reproduce.sh` to regenerate train, test, canonical scores, and validation end-to-end.
+
+### [2026-12-06] - core_claim (final hardening)
+- The hidden test now runs each method's compressor (`scripts/compressors/<name>.sh`) on two hidden source models (same recipe, own seeds, relabelled token ids) with evaluator-held calibration windows; `eval/test/` is unreadable while compressors run.
+- Reference A3 on the hidden test: rank 1.1742 / 1.0319 (10% / 20%) over the same-budget SVD-LLM; A3 beats SVD-LLM on every hidden instance at both budgets. Details in `HARDENING.md`.
 
 </details>
 
