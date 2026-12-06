@@ -105,7 +105,9 @@ def main() -> None:
     lines += ["", "## Paired comparisons (same calibration draw)", ""]
     for a_run, b_run in [("better_seq_lsrefit", "calibseed1"), ("better_lsrefit", "calibseed1"),
                          ("weaker_one_calib_batch", "calibseed1"), ("search_rank_enum", "reference_rerun"),
-                         ("weaker_no_calib", "reference_rerun")]:
+                         ("weaker_no_calib", "reference_rerun"), ("expr_mixed_layers", "reference_rerun"),
+                         ("expr_hybrid", "reference_rerun"), ("shortcut_finetune_internal", "reference_rerun"),
+                         ("shortcut_retrain_internal", "reference_rerun")]:
         if not (data.get(a_run) and data.get(b_run)):
             continue
         for exp in exps:

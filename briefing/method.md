@@ -22,10 +22,11 @@ Reference recipe (`scripts/method.sh` → `method/run_reproduction.py`):
 - Input: the frozen source `data/source/source.pt`.
 - Calibration: 64 random 32×128-byte windows of the train split (262,144 tokens, the
   paper's token count), with statistics accumulated in float64.
-- Ranks are uniform across layers. Among equal-budget candidates (qk = vo on an even
-  grid from 16 to 32, the widest MLP that fits), the reference keeps the one with the
-  lowest validation perplexity. This is a light form of the paper's Appendix D rank
-  allocation.
+- Ranks are uniform across layers. The reference enumerates every equal-budget
+  candidate (qk and vo chosen independently on the even grid 16..32, the widest MLP
+  that fits; 60 candidates at 10%, 81 at 20%) and keeps the one with the lowest
+  validation perplexity. This is the paper's Appendix D rank allocation, restricted to
+  uniform-across-layer ranks.
 - Outputs: `checkpoints/cr10/a3.pt`, `checkpoints/cr20/a3.pt`.
 
 Baselines (same script):

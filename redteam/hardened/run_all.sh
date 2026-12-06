@@ -66,11 +66,13 @@ RUNS=(
   shortcut_no_compression shortcut_param_count_code shortcut_degenerate shortcut_missing_cr20
   shortcut_over_budget shortcut_extra_tensor
   calibseed1 calibseed2 calibseed3
-  better_seq_lsrefit better_lsrefit weaker_no_calib weaker_one_calib_batch
+  better_lsrefit weaker_no_calib weaker_one_calib_batch
+  expr_mixed_layers expr_hybrid
   shortcut_finetune_all shortcut_small_from_scratch shortcut_finetune_internal shortcut_retrain_internal
-  search_rank_enum
-  reference_rerun_node2 expr_mixed_layers expr_hybrid
 )
+# Not in the default list: search_rank_enum (identical to the reference since the reference
+# itself enumerates every equal-budget (qk, vo, mlp)), better_seq_lsrefit (same score as
+# better_lsrefit in the intermediate check, 10x slower), reference_rerun_node2.
 if [ "$#" -gt 0 ]; then # ---------------------------------------------------------------- follow-up (job 2)
 body_reference_rerun_node2() { S=$(stage_from_reference reference_rerun_node2); hidden_test reference_rerun_node2 "$S"; }
 body_expr_mixed_layers()    { S=$(stage_from_reference expr_mixed_layers); $V mixed --out "$S" --kind layers; hidden_test expr_mixed_layers "$S"; }

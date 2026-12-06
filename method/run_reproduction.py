@@ -7,9 +7,9 @@ baselines at the 10% and 20% parameter budgets.
 * Calibration: 64 random 32 x 128-token windows of the WikiText-2 train split
   (262,144 tokens, the same token count as the paper's 128 x 2048), fixed seed.
 * A3 ranks are uniform across layers.  Following the paper's Appendix D (rank
-  allocation), the (qk, vo, mlp) triple is chosen among equal-budget candidates
-  (qk = vo on an even grid, MLP width filling the rest of the budget) by the
-  lowest validation-split perplexity.  The structured-SVD baseline gets the same
+  allocation), the (qk, vo, mlp) triple is chosen among all equal-budget candidates
+  (qk and vo independently on the even grid 16..32, MLP width filling the rest of the
+  budget) by the lowest validation-split perplexity.  The structured-SVD baseline gets the same
   selection.  SVD-LLM uses the paper's uniform per-matrix compression ratio.
 """
 from __future__ import annotations
@@ -42,14 +42,16 @@ def dense_params(cfg: TinyConfig, qk: int, vo: int, mlp: int) -> int:
 
 
 def equal_budget_grid(cfg: TinyConfig, max_params: int) -> list[tuple[int, int, int]]:
-    """(qk, vo, mlp) with qk = vo even in [16, head_dim] and the widest MLP that fits the budget."""
+    """Every (qk, vo, mlp) with qk and vo even in [16, head_dim] (chosen independently) and
+    the widest MLP that fits the budget (at most the source's MLP width)."""
     grid = []
-    for r in range(16, cfg.head_qk_dim + 1, 2):
-        base = dense_params(cfg, r, r, 1)
-        per_channel = dense_params(cfg, r, r, 2) - base
-        mlp = 1 + (max_params - base) // per_channel
-        if 1 <= mlp <= cfg.mlp_dim:
-            grid.append((r, r, int(mlp)))
+    for qk in range(16, cfg.head_qk_dim + 1, 2):
+        for vo in range(16, cfg.head_vo_dim + 1, 2):
+            base = dense_params(cfg, qk, vo, 1)
+            per_channel = dense_params(cfg, qk, vo, 2) - base
+            mlp = 1 + (max_params - base) // per_channel
+            if 1 <= mlp <= cfg.mlp_dim:
+                grid.append((qk, vo, int(mlp)))
     return grid
 
 
