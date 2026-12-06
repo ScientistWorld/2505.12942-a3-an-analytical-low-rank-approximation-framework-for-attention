@@ -1,5 +1,11 @@
 #!/bin/bash
-# TEMPORARY (red-team audit job): restored from git at the end of the audit.
-set -uo pipefail
+set -euo pipefail
+
 cd /home/user
-bash redteam/run_all.sh
+
+CHECKPOINT_DIR="${CHECKPOINT_DIR:-/home/user/checkpoints/a3_tiny}"
+
+bash scripts/evaluate_train.sh "$CHECKPOINT_DIR"
+bash scripts/evaluate_test.sh "$CHECKPOINT_DIR"
+bash scripts/evaluate.sh "$CHECKPOINT_DIR"
+python validate.py --compare

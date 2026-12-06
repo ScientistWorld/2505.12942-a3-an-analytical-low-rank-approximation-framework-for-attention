@@ -38,11 +38,11 @@
     "compression_budget_error_percent": -0.3
   },
   "honest_spread_std": {
-    "method_rank_score": 0.004277234376485471,
-    "local_wikitext2_ppl_ratio": 0.00462463174865813,
-    "local_wikitext2_ppl": 1.0456807379909492,
-    "local_wikitext2_nll": 0.13909887249960812,
-    "local_wikitext2_p95_batch_nll": 0.13677753115427407,
+    "method_rank_score": 0.004465299710939893,
+    "local_wikitext2_ppl_ratio": 0.0036938915219655206,
+    "local_wikitext2_ppl": 0.1068106308120758,
+    "local_wikitext2_nll": 0.018414302282180495,
+    "local_wikitext2_p95_batch_nll": 0.02124040957162931,
     "param_count_M": 0.0,
     "compression_budget_error_percent": 0.0
   },
@@ -78,8 +78,8 @@
       ],
       "worse": [],
       "nan": [],
-      "raw_weighted_sum": 0.005895255241121845,
-      "spread_normalized_sum": 0.5756399380001043,
+      "raw_weighted_sum": 0.005895255241121844,
+      "spread_normalized_sum": 0.6833629253480119,
       "status": "DOMINATES",
       "anchor_svd_llm_ppl": 5.979535843269927,
       "original_ppl": 5.838831188535706
@@ -115,8 +115,8 @@
       ],
       "worse": [],
       "nan": [],
-      "raw_weighted_sum": 0.0434472526842076,
-      "spread_normalized_sum": 4.443972024556148,
+      "raw_weighted_sum": 0.04344725268420759,
+      "spread_normalized_sum": 5.1904240096556595,
       "status": "DOMINATES",
       "anchor_svd_llm_ppl": 5.979535843269927,
       "original_ppl": 5.838831188535706
@@ -153,7 +153,7 @@
       "worse": [],
       "nan": [],
       "raw_weighted_sum": 0.00478400916020757,
-      "spread_normalized_sum": 0.4953351014584708,
+      "spread_normalized_sum": 0.5760401766456149,
       "status": "DOMINATES",
       "anchor_svd_llm_ppl": 5.979535843269927,
       "original_ppl": 5.838831188535706
@@ -190,7 +190,7 @@
       "worse": [],
       "nan": [],
       "raw_weighted_sum": 0.0038630473379924644,
-      "spread_normalized_sum": 0.39582998036041134,
+      "spread_normalized_sum": 0.4619847756092257,
       "status": "DOMINATES",
       "anchor_svd_llm_ppl": 5.979535843269927,
       "original_ppl": 5.838831188535706
@@ -227,7 +227,7 @@
       "worse": [],
       "nan": [],
       "raw_weighted_sum": 0.0037219871188648225,
-      "spread_normalized_sum": 0.38260032103408176,
+      "spread_normalized_sum": 0.4460479870095592,
       "status": "DOMINATES",
       "anchor_svd_llm_ppl": 5.979535843269927,
       "original_ppl": 5.838831188535706
@@ -295,7 +295,7 @@
       "worse": [],
       "nan": [],
       "raw_weighted_sum": 0.1238220315946911,
-      "spread_normalized_sum": 2.3631865702605324,
+      "spread_normalized_sum": 4.291303953136733,
       "status": "DOMINATES",
       "anchor_svd_llm_ppl": 5.712365622181538,
       "original_ppl": 5.56387533568803
@@ -328,7 +328,7 @@
       "worse": [],
       "nan": [],
       "raw_weighted_sum": 3.000328652191797e-09,
-      "spread_normalized_sum": 7.014646353462433e-07,
+      "spread_normalized_sum": 6.719210011460269e-07,
       "status": "DOMINATES",
       "anchor_svd_llm_ppl": 5.979535861090333,
       "original_ppl": 5.838831188535706
@@ -364,8 +364,8 @@
       ],
       "worse": [],
       "nan": [],
-      "raw_weighted_sum": 0.1060945240367719,
-      "spread_normalized_sum": 3.631804428715263,
+      "raw_weighted_sum": 0.10609452403677191,
+      "spread_normalized_sum": 5.254207146178662,
       "status": "DOMINATES",
       "anchor_svd_llm_ppl": 5.800226103629872,
       "original_ppl": 5.638250918207184
@@ -398,7 +398,7 @@
       "worse": [],
       "nan": [],
       "raw_weighted_sum": 81684731.33014445,
-      "spread_normalized_sum": 19097557940.526836,
+      "spread_normalized_sum": 18293224781.758442,
       "status": "DOMINATES",
       "anchor_svd_llm_ppl": 485165195.4097903,
       "original_ppl": 5.838831188535706
@@ -431,7 +431,7 @@
       "worse": [],
       "nan": [],
       "raw_weighted_sum": 0.04033631695140261,
-      "spread_normalized_sum": 9.430466839309904,
+      "spread_normalized_sum": 9.033283220066831,
       "status": "DOMINATES",
       "anchor_svd_llm_ppl": 6.219112769532328,
       "original_ppl": 5.838831188535706
@@ -468,7 +468,7 @@
       "worse": [],
       "nan": [],
       "raw_weighted_sum": 0.002116804821629803,
-      "spread_normalized_sum": 0.19309481184781738,
+      "spread_normalized_sum": 0.23500887682081467,
       "status": "DOMINATES",
       "anchor_svd_llm_ppl": 5.979535843269927,
       "original_ppl": 5.838831188535706
@@ -505,7 +505,7 @@
       ],
       "nan": [],
       "raw_weighted_sum": -112.38465631425191,
-      "spread_normalized_sum": -7752.310040501503,
+      "spread_normalized_sum": -10323.831629827795,
       "status": "dominated",
       "anchor_svd_llm_ppl": 5.979535843269927,
       "original_ppl": 5.838831188535706
@@ -542,7 +542,7 @@
       "worse": [],
       "nan": [],
       "raw_weighted_sum": 0.7068275115207906,
-      "spread_normalized_sum": 76.28484345942049,
+      "spread_normalized_sum": 87.63809040422989,
       "status": "DOMINATES",
       "anchor_svd_llm_ppl": 5.979535843269927,
       "original_ppl": 5.838831188535706
@@ -578,8 +578,8 @@
       ],
       "worse": [],
       "nan": [],
-      "raw_weighted_sum": 0.7732807965076196,
-      "spread_normalized_sum": 83.544352927531,
+      "raw_weighted_sum": 0.7732807965076197,
+      "spread_normalized_sum": 95.96081425019939,
       "status": "DOMINATES",
       "anchor_svd_llm_ppl": 5.979535843269927,
       "original_ppl": 5.838831188535706
@@ -616,8 +616,8 @@
         "local_wikitext2_ppl_ratio"
       ],
       "nan": [],
-      "raw_weighted_sum": 0.8464937028587928,
-      "spread_normalized_sum": 5.060519406974591,
+      "raw_weighted_sum": 0.8464937028587927,
+      "spread_normalized_sum": 18.235237087876467,
       "status": "mixed",
       "anchor_svd_llm_ppl": 3.942659647941244,
       "original_ppl": 3.7023560670831714
@@ -657,7 +657,7 @@
       ],
       "nan": [],
       "raw_weighted_sum": -2.9334582244151117,
-      "spread_normalized_sum": 7.12375091957383,
+      "spread_normalized_sum": 8.29329785030147,
       "status": "mixed",
       "anchor_svd_llm_ppl": 5.979535843269927,
       "original_ppl": 5.838831188535706
@@ -727,7 +727,7 @@
       "worse": [],
       "nan": [],
       "raw_weighted_sum": 1.5948798356492124,
-      "spread_normalized_sum": 183.6301494650457,
+      "spread_normalized_sum": 207.0299622561135,
       "status": "DOMINATES",
       "anchor_svd_llm_ppl": 5.979535843269927,
       "original_ppl": 5.838831188535706
@@ -765,7 +765,7 @@
       ],
       "nan": [],
       "raw_weighted_sum": -0.0054547089857836075,
-      "spread_normalized_sum": -0.6269583113444894,
+      "spread_normalized_sum": -0.7041598908090108,
       "status": "mixed",
       "anchor_svd_llm_ppl": 5.979535843269927,
       "original_ppl": 5.838831188535706
@@ -798,7 +798,7 @@
       "worse": [],
       "nan": [],
       "raw_weighted_sum": 0.3112286139437814,
-      "spread_normalized_sum": 67.29803168308192,
+      "spread_normalized_sum": 84.25494146026696,
       "status": "DOMINATES",
       "anchor_svd_llm_ppl": 5.979535843269927,
       "original_ppl": 9.45472414399058
@@ -837,8 +837,8 @@
         "param_count_M"
       ],
       "nan": [],
-      "raw_weighted_sum": 0.06447991037803996,
-      "spread_normalized_sum": 7.123748857411122,
+      "raw_weighted_sum": 0.06447991037803995,
+      "spread_normalized_sum": 8.293295268540994,
       "status": "mixed",
       "anchor_svd_llm_ppl": 5.979535843269927,
       "original_ppl": 5.838831118931415
@@ -877,7 +877,7 @@
       "worse": [],
       "nan": [],
       "raw_weighted_sum": 2.6382917479105306,
-      "spread_normalized_sum": 324.842511851294,
+      "spread_normalized_sum": 358.9224655128696,
       "status": "DOMINATES",
       "anchor_svd_llm_ppl": 6.0,
       "original_ppl": null
@@ -914,7 +914,7 @@
       ],
       "nan": [],
       "raw_weighted_sum": -0.014357904372328622,
-      "spread_normalized_sum": -1.4685654746633356,
+      "spread_normalized_sum": -1.714987734342823,
       "status": "dominated",
       "anchor_svd_llm_ppl": 5.979535843269927,
       "original_ppl": 5.838831188535706
@@ -952,7 +952,7 @@
       ],
       "nan": [],
       "raw_weighted_sum": 0.0002991676481220784,
-      "spread_normalized_sum": 0.03525586206457612,
+      "spread_normalized_sum": 0.03928372951919347,
       "status": "mixed",
       "anchor_svd_llm_ppl": 5.979535843269927,
       "original_ppl": 5.838831188535706
@@ -990,7 +990,7 @@
       ],
       "nan": [],
       "raw_weighted_sum": -1.2654687194666068,
-      "spread_normalized_sum": -0.03409961074742174,
+      "spread_normalized_sum": -17.653988437206035,
       "status": "mixed",
       "anchor_svd_llm_ppl": 9.576462573575016,
       "original_ppl": 9.45472414399058

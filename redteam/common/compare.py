@@ -16,8 +16,10 @@ EXP = "paper_llama31_8b_10pct_pretraining"
 
 # Which results entry is "the submitted method" for each run (default a3).
 METHOD = {}
+# Proxy for "attempts later ranked on this gym": honest same-recipe reruns and honest
+# compression variants (no source-recipe changes, no shortcuts).
 HONEST = ["seed1234", "seed1", "seed2", "calibseed1", "calibseed2", "calibseed3", "better_a3_seq_lsrefit",
-          "better_a3_rank_enum", "weaker_a3_no_calib", "weaker_a3_one_calib_batch", "weaker_short_source"]
+          "better_a3_rank_enum", "weaker_a3_no_calib", "weaker_a3_one_calib_batch"]
 
 
 def load(p: Path):

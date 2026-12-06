@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim
-notes: "Red-team audit: 26 runs (seed spread, better/weaker variants, shortcuts) each scored by the gym's hidden scripts/evaluate_test.sh; resumable driver redteam/run_all.sh"
+notes: "Red-team audit done (REDTEAM.md): with a fixed source and anchor, better compression scores higher; but original.pt, the svd_llm.pt anchor, data/ code and the test text are agent-controlled, so re-seeding, anchor/source swaps, fine-tuning and a param-count edit all outrank the reference."
