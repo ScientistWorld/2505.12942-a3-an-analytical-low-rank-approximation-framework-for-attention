@@ -1,14 +1,10 @@
 #!/bin/bash
+# Development (train-slice) scores: every checkpoints/cr10/*.pt and checkpoints/cr20/*.pt
+# on the WikiText-2 validation split -> scoring/scores_train.json.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-python -m eval.train.evaluate \
-  --checkpoint-dir "${1:-checkpoints/a3_tiny}" \
-  --data-dir data/downloads \
-  --out scoring/scores_train.json \
-  --experiment-name "${A3_EXPERIMENT:-paper_llama31_8b_10pct_pretraining}" \
-  --seq-len "${A3_SEQ_LEN:-128}" \
-  --batch-size "${A3_BATCH_SIZE:-32}" \
-  --batches "${A3_EVAL_BATCHES:-80}"
+rm -f scoring/scores_train.json
+python -m eval.train.evaluate --checkpoint-root checkpoints --out scoring/scores_train.json

@@ -1,7 +1,25 @@
 # Experiment Overview
 
+Both experiments ask the same question at two operating points: after a language model
+has been trained, how much held-out language-modeling quality survives when its size is
+cut by a fixed fraction, with no retraining? Every attempt compresses the same frozen
+source model. Every attempt is scored on the same held-out text against the same fixed
+comparison models, so differences in score come only from the compression procedure.
+
 ## paper_llama31_8b_10pct_pretraining
 
-This experiment tests the central compression question in a scaled local setting: after a source language model has already been trained, can a smaller model maintain useful held-out WikiText-2 language-modeling quality at the paper's 10% compression budget? It compares same-budget compressed checkpoints using the same source model, calibration data, test data, and compression accounting.
+A mild budget: at least 10% fewer parameters. It establishes whether a method beats an
+established activation-aware low-rank baseline built at the same budget
+(`method_rank_score` > 1), and how much of the uncompressed model's quality it keeps
+(`local_wikitext2_ppl_ratio` close to 1). The tail metric
+(`local_wikitext2_p95_batch_nll`) checks that the gain is not limited to easy text.
 
-The local reproduction uses a compact WikiText-2 byte-level source model instead of the paper-scale LLaMA model. Absolute perplexity is therefore reported only as a local metric, while the paper-comparable primary metric records which method has lower measured PPL at the fixed compression budget. The 10% setting is the current core target because it preserves a non-trivial but less destructive compression constraint for this scaled model.
+## paper_llama31_8b_20pct_pretraining
+
+A harsher budget: at least 20% fewer parameters. Existing approaches lose much more of
+the source's quality here, so this experiment separates methods that hold up under
+heavier compression from those that only work when little is removed.
+
+In both experiments the parameter budget is a hard constraint, as is the requirement
+that only the attention and MLP weights change. A model that breaks either one is
+scored as failed, not merely penalised.

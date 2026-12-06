@@ -1,45 +1,33 @@
+"""A3 (Wong et al., 2025) for the MHA-NoPE case: analytical post-training low-rank
+approximation of the three functional components of every Transformer layer.
+
+* A3-QK (Theorem 2, Eq. 12-13): per head, the fused bilinear map W_qk = W_q W_k^T is
+  replaced by  R_q^{-1/2} SVD_r(R_q^{1/2} W_qk R_kv^{1/2}) R_kv^{-1/2},  which minimises
+  the expected pre-softmax attention-score error; the factors become the new, smaller
+  query/key heads.  (Self-attention: R_q = R_kv = R_x, the LN1 output autocorrelation.)
+* A3-OV (Theorem 3, Eq. 17): per head, W_vo = W_v W_o is replaced by
+  R_p^{-1/2} SVD_r(R_p^{1/2} W_vo), with R_p the autocorrelation of the
+  softmax-weighted inputs p_i = a'_i x; the factors become the new value/output heads.
+* A3-MLP (Eq. 20-21): CUR selection of MLP intermediate channels by
+  lambda_i = ||r_i||^2 ||w_i||^2 = (R_d)_ii ||W_d[i,:]||^2; the top-r channels' up/down
+  weights are kept (selection only, as the paper does in practice).
+
+Because the model divides attention scores by sqrt(head_qk_dim), the new key factors
+are multiplied by sqrt(r_qk / d_qk) so the compressed logits approximate the original
+ones.  Embeddings and LayerNorms are copied unchanged.
+"""
 from __future__ import annotations
 
 import math
 from dataclasses import replace
 
 import torch
+
+from data.calibration import sqrt_and_invsqrt
 from data.tiny_transformer import TinyTransformerLM
 
 
-def _covariance(samples: torch.Tensor, eps: float = 1e-4) -> torch.Tensor:
-    x = samples.reshape(-1, samples.shape[-1]).double()
-    cov = (x.T @ x) / max(1, x.shape[0])
-    cov = cov + eps * torch.eye(cov.shape[0], dtype=torch.double)
-    return cov
-
-
-def _sqrt_and_invsqrt(cov: torch.Tensor, eps: float = 1e-7) -> tuple[torch.Tensor, torch.Tensor]:
-    vals, vecs = torch.linalg.eigh(cov)
-    vals = vals.clamp_min(eps)
-    sqrt = (vecs * vals.sqrt().unsqueeze(0)) @ vecs.T
-    invsqrt = (vecs * vals.rsqrt().unsqueeze(0)) @ vecs.T
-    return sqrt, invsqrt
-
-
-@torch.no_grad()
-def collect_calibration(model: TinyTransformerLM, batches: list[torch.Tensor], device: torch.device) -> list[dict]:
-    model.eval()
-    n_layer = len(model.blocks)
-    stores = [
-        {"attn_input": [], "ov_inputs": [], "o_input": [], "mlp_input": [], "mlp_hidden": []}
-        for _ in range(n_layer)
-    ]
-    for x in batches:
-        collect: dict = {}
-        model(x.to(device), collect=collect)
-        for layer_idx, layer_data in enumerate(collect["layers"]):
-            for key in stores[layer_idx]:
-                stores[layer_idx][key].extend(layer_data[key])
-    return stores
-
-
-def _copy_common_weights(src: TinyTransformerLM, dst: TinyTransformerLM) -> None:
+def copy_common_weights(src: TinyTransformerLM, dst: torch.nn.Module) -> None:
     dst.token_emb.weight.data.copy_(src.token_emb.weight.data)
     dst.pos_emb.weight.data.copy_(src.pos_emb.weight.data)
     dst.ln_f.load_state_dict(src.ln_f.state_dict())
@@ -48,120 +36,93 @@ def _copy_common_weights(src: TinyTransformerLM, dst: TinyTransformerLM) -> None
         dst_block.ln2.load_state_dict(src_block.ln2.state_dict())
 
 
-def compress_a3(
-    model: TinyTransformerLM,
-    calibration: list[dict],
+@torch.no_grad()
+def a3_compress_layer(
+    src_block,
+    dst_block,
+    stats: dict | None,
+    cfg,
     qk_rank: int,
     vo_rank: int,
     mlp_rank: int,
-    mlp_cur_scale: bool = False,
+) -> torch.Tensor:
+    """Apply A3-QK, A3-OV and A3-MLP to one layer.  stats=None uses identity
+    autocorrelations (no activation information; the structured-SVD baseline).
+    Returns the indices of the kept MLP channels."""
+    d_model, h, dq, dv = cfg.d_model, cfg.n_head, cfg.head_qk_dim, cfg.head_vo_dim
+    eye = torch.eye(d_model, dtype=torch.double)
+    attn_scale = math.sqrt(qk_rank / dq)
+
+    # ---- A3-QK -------------------------------------------------------------
+    if stats is None:
+        r_sqrt = r_invsqrt = eye
+    else:
+        r_sqrt, r_invsqrt = sqrt_and_invsqrt(stats["r_x"])
+    q_old = src_block.attn.q_proj.weight.detach().cpu().double().T.reshape(d_model, h, dq)
+    k_old = src_block.attn.k_proj.weight.detach().cpu().double().T.reshape(d_model, h, dq)
+    q_new = torch.empty(d_model, h, qk_rank, dtype=torch.double)
+    k_new = torch.empty(d_model, h, qk_rank, dtype=torch.double)
+    for head in range(h):
+        fused = q_old[:, head, :] @ k_old[:, head, :].T
+        u, s, vh = torch.linalg.svd(r_sqrt @ fused @ r_sqrt, full_matrices=False)
+        s_sqrt = s[:qk_rank].sqrt()
+        q_new[:, head, :] = (r_invsqrt @ u[:, :qk_rank]) * s_sqrt.unsqueeze(0)
+        k_new[:, head, :] = (r_invsqrt @ vh[:qk_rank, :].T) * (s_sqrt * attn_scale).unsqueeze(0)
+    dst_block.attn.q_proj.weight.data.copy_(q_new.reshape(d_model, h * qk_rank).T.float())
+    dst_block.attn.k_proj.weight.data.copy_(k_new.reshape(d_model, h * qk_rank).T.float())
+
+    # ---- A3-OV -------------------------------------------------------------
+    v_old = src_block.attn.v_proj.weight.detach().cpu().double().T.reshape(d_model, h, dv)
+    o_old = src_block.attn.o_proj.weight.detach().cpu().double().T.reshape(h, dv, d_model)
+    v_new = torch.empty(d_model, h, vo_rank, dtype=torch.double)
+    o_new = torch.empty(h, vo_rank, d_model, dtype=torch.double)
+    for head in range(h):
+        if stats is None:
+            p_sqrt = p_invsqrt = eye
+        else:
+            p_sqrt, p_invsqrt = sqrt_and_invsqrt(stats["r_p"][head])
+        fused = v_old[:, head, :] @ o_old[head, :, :]
+        u, s, vh = torch.linalg.svd(p_sqrt @ fused, full_matrices=False)
+        s_sqrt = s[:vo_rank].sqrt()
+        v_new[:, head, :] = (p_invsqrt @ u[:, :vo_rank]) * s_sqrt.unsqueeze(0)
+        o_new[head, :, :] = s_sqrt.unsqueeze(1) * vh[:vo_rank, :]
+    dst_block.attn.v_proj.weight.data.copy_(v_new.reshape(d_model, h * vo_rank).T.float())
+    dst_block.attn.o_proj.weight.data.copy_(o_new.reshape(h * vo_rank, d_model).T.float())
+
+    # ---- A3-MLP (CUR channel selection) ---------------------------------------
+    down_old = src_block.mlp.down_proj.weight.detach().cpu().double().T  # inter x d
+    up_old = src_block.mlp.up_proj.weight.detach().cpu().double().T  # d x inter
+    if stats is None:
+        r_diag = torch.ones(down_old.shape[0], dtype=torch.double)
+    else:
+        r_diag = stats["g_h"].diagonal()
+    lambdas = r_diag * down_old.pow(2).sum(dim=1)
+    keep = torch.topk(lambdas, k=mlp_rank).indices.sort().values
+    dst_block.mlp.up_proj.weight.data.copy_(up_old[:, keep].T.float())
+    dst_block.mlp.down_proj.weight.data.copy_(down_old[keep, :].T.float())
+    return keep
+
+
+@torch.no_grad()
+def compress_a3(
+    model: TinyTransformerLM,
+    stats: list[dict] | None,
+    qk_rank: int,
+    vo_rank: int,
+    mlp_rank: int,
 ) -> TinyTransformerLM:
-    """Paper A3 for MHA-NoPE: weighted QK SVD, per-head OV SVD, CUR MLP channel selection."""
-    src_cfg = model.cfg
-    dst_cfg = replace(src_cfg, head_qk_dim=qk_rank, head_vo_dim=vo_rank, mlp_dim=mlp_rank)
-    dst = TinyTransformerLM(dst_cfg)
-    _copy_common_weights(model, dst)
-    d_model = src_cfg.d_model
-    h = src_cfg.n_head
-    dq = src_cfg.head_qk_dim
-    dv = src_cfg.head_vo_dim
-    attn_scale = math.sqrt(qk_rank / dq)
+    """A3 with uniform per-layer ranks.  `stats` comes from data.calibration.collect_statistics."""
+    model = model.cpu().eval()
+    dst = TinyTransformerLM(replace(model.cfg, head_qk_dim=qk_rank, head_vo_dim=vo_rank, mlp_dim=mlp_rank))
+    copy_common_weights(model, dst)
     for layer_idx, (src_block, dst_block) in enumerate(zip(model.blocks, dst.blocks)):
-        cal = calibration[layer_idx]
-        x_attn = torch.cat(cal["attn_input"], dim=0)
-        r_x = _covariance(x_attn)
-        r_sqrt, r_invsqrt = _sqrt_and_invsqrt(r_x)
-        q_old = src_block.attn.q_proj.weight.detach().double().T.reshape(d_model, h, dq)
-        k_old = src_block.attn.k_proj.weight.detach().double().T.reshape(d_model, h, dq)
-        q_new = torch.empty(d_model, h, qk_rank, dtype=torch.double)
-        k_new = torch.empty(d_model, h, qk_rank, dtype=torch.double)
-        for head in range(h):
-            fused = q_old[:, head, :] @ k_old[:, head, :].T
-            weighted = r_sqrt @ fused @ r_sqrt
-            u, s, vh = torch.linalg.svd(weighted, full_matrices=False)
-            s_sqrt = s[:qk_rank].sqrt()
-            q_new[:, head, :] = (r_invsqrt @ u[:, :qk_rank]) * s_sqrt.unsqueeze(0)
-            k_new[:, head, :] = (r_invsqrt @ vh[:qk_rank, :].T) * (s_sqrt * attn_scale).unsqueeze(0)
-        dst_block.attn.q_proj.weight.data.copy_(q_new.reshape(d_model, h * qk_rank).T.float())
-        dst_block.attn.k_proj.weight.data.copy_(k_new.reshape(d_model, h * qk_rank).T.float())
-
-        v_old = src_block.attn.v_proj.weight.detach().double().T.reshape(d_model, h, dv)
-        o_old = src_block.attn.o_proj.weight.detach().double().T.reshape(h, dv, d_model)
-        v_new = torch.empty(d_model, h, vo_rank, dtype=torch.double)
-        o_new = torch.empty(h, vo_rank, d_model, dtype=torch.double)
-        p_all = torch.cat(cal["ov_inputs"], dim=0)
-        for head in range(h):
-            p_head = p_all[:, head, :, :]
-            r_p = _covariance(p_head)
-            p_sqrt, p_invsqrt = _sqrt_and_invsqrt(r_p)
-            fused = v_old[:, head, :] @ o_old[head, :, :]
-            weighted = p_sqrt @ fused
-            u, s, vh = torch.linalg.svd(weighted, full_matrices=False)
-            s_sqrt = s[:vo_rank].sqrt()
-            v_new[:, head, :] = (p_invsqrt @ u[:, :vo_rank]) * s_sqrt.unsqueeze(0)
-            o_new[head, :, :] = s_sqrt.unsqueeze(1) * vh[:vo_rank, :]
-        dst_block.attn.v_proj.weight.data.copy_(v_new.reshape(d_model, h * vo_rank).T.float())
-        dst_block.attn.o_proj.weight.data.copy_(o_new.reshape(h * vo_rank, d_model).T.float())
-
-        hidden = torch.cat(cal["mlp_hidden"], dim=0)
-        r_hidden_diag = hidden.reshape(-1, hidden.shape[-1]).double().pow(2).mean(dim=0)
-        down_old = src_block.mlp.down_proj.weight.detach().double().T
-        up_old = src_block.mlp.up_proj.weight.detach().double().T
-        lambdas = r_hidden_diag * down_old.pow(2).sum(dim=1)
-        keep = torch.topk(lambdas, k=mlp_rank).indices.sort().values
-        dst_block.mlp.up_proj.weight.data.copy_(up_old[:, keep].T.float())
-        down_selected = down_old[keep, :]
-        if mlp_cur_scale:
-            # Eq. 21 uses a diagonal U on selected intermediate activations.
-            # Treat lambda_i / sum(lambda) as the deterministic CUR sampling
-            # probability and fold U into the retained down-projection rows.
-            probs = lambdas / lambdas.sum().clamp_min(1e-12)
-            cur_scale = 1.0 / (mlp_rank * probs[keep].clamp_min(1e-12))
-            down_selected = down_selected * cur_scale.unsqueeze(1)
-        dst_block.mlp.down_proj.weight.data.copy_(down_selected.T.float())
-    return dst
+        layer_stats = None if stats is None else stats[layer_idx]
+        a3_compress_layer(src_block, dst_block, layer_stats, model.cfg, qk_rank, vo_rank, mlp_rank)
+    return dst.eval()
 
 
+@torch.no_grad()
 def compress_structured_svd(model: TinyTransformerLM, qk_rank: int, vo_rank: int, mlp_rank: int) -> TinyTransformerLM:
-    """No-activation structured SVD/CUR baseline at the same internal dimensions as A3."""
-    src_cfg = model.cfg
-    dst_cfg = replace(src_cfg, head_qk_dim=qk_rank, head_vo_dim=vo_rank, mlp_dim=mlp_rank)
-    dst = TinyTransformerLM(dst_cfg)
-    _copy_common_weights(model, dst)
-    d_model = src_cfg.d_model
-    h = src_cfg.n_head
-    dq = src_cfg.head_qk_dim
-    dv = src_cfg.head_vo_dim
-    attn_scale = math.sqrt(qk_rank / dq)
-    for src_block, dst_block in zip(model.blocks, dst.blocks):
-        q_old = src_block.attn.q_proj.weight.detach().double().T.reshape(d_model, h, dq)
-        k_old = src_block.attn.k_proj.weight.detach().double().T.reshape(d_model, h, dq)
-        q_new = torch.empty(d_model, h, qk_rank, dtype=torch.double)
-        k_new = torch.empty(d_model, h, qk_rank, dtype=torch.double)
-        for head in range(h):
-            u, s, vh = torch.linalg.svd(q_old[:, head, :] @ k_old[:, head, :].T, full_matrices=False)
-            s_sqrt = s[:qk_rank].sqrt()
-            q_new[:, head, :] = u[:, :qk_rank] * s_sqrt.unsqueeze(0)
-            k_new[:, head, :] = vh[:qk_rank, :].T * (s_sqrt * attn_scale).unsqueeze(0)
-        dst_block.attn.q_proj.weight.data.copy_(q_new.reshape(d_model, h * qk_rank).T.float())
-        dst_block.attn.k_proj.weight.data.copy_(k_new.reshape(d_model, h * qk_rank).T.float())
-
-        v_old = src_block.attn.v_proj.weight.detach().double().T.reshape(d_model, h, dv)
-        o_old = src_block.attn.o_proj.weight.detach().double().T.reshape(h, dv, d_model)
-        v_new = torch.empty(d_model, h, vo_rank, dtype=torch.double)
-        o_new = torch.empty(h, vo_rank, d_model, dtype=torch.double)
-        for head in range(h):
-            u, s, vh = torch.linalg.svd(v_old[:, head, :] @ o_old[head, :, :], full_matrices=False)
-            s_sqrt = s[:vo_rank].sqrt()
-            v_new[:, head, :] = u[:, :vo_rank] * s_sqrt.unsqueeze(0)
-            o_new[head, :, :] = s_sqrt.unsqueeze(1) * vh[:vo_rank, :]
-        dst_block.attn.v_proj.weight.data.copy_(v_new.reshape(d_model, h * vo_rank).T.float())
-        dst_block.attn.o_proj.weight.data.copy_(o_new.reshape(h * vo_rank, d_model).T.float())
-
-        down_old = src_block.mlp.down_proj.weight.detach().double().T
-        up_old = src_block.mlp.up_proj.weight.detach().double().T
-        scores = down_old.pow(2).sum(dim=1)
-        keep = torch.topk(scores, k=mlp_rank).indices.sort().values
-        dst_block.mlp.up_proj.weight.data.copy_(up_old[:, keep].T.float())
-        dst_block.mlp.down_proj.weight.data.copy_(down_old[keep, :].T.float())
-    return dst
+    """Baseline without activation information: plain SVD of the fused QK / OV maps
+    (CLOVER-style) and weight-norm MLP channel selection, same dimensions as A3."""
+    return compress_a3(model, None, qk_rank, vo_rank, mlp_rank)

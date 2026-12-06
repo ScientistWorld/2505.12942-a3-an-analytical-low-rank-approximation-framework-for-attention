@@ -1,25 +1,52 @@
 # Scientist Constraints
 
-## Model
+## Source model (fixed)
 
-Scientists must use the compact decoder-only Transformer defined in `data/tiny_transformer.py` for this benchmark. The source model architecture, byte vocabulary, sequence length, and WikiText-2 training setup must remain comparable to the provided checkpoints. The goal is to improve post-training compression methodology, not to win by switching to a larger architecture or a pretrained external model.
+Compress the frozen source model `data/source/source.pt`. Do not retrain it, replace it,
+or substitute a different or larger model. The hidden test holds its own copy and
+measures against that copy.
+
+## What may change
+
+Only the attention projections (q, k, v, o) and the MLP projections (up, down) of each
+layer. They may be narrowed, factored into two matrices, or given different widths per
+layer, in the format described in `briefing/evaluation.md`. The token and position
+embeddings, all LayerNorms and the tied output head must stay bit-identical to the
+source. The evaluator rejects any change to them.
+
+## Budget (pass/fail)
+
+- `checkpoints/cr10/<name>.pt`: at most floor(0.9 × 838,016) = 754,214 parameters.
+- `checkpoints/cr20/<name>.pt`: at most floor(0.8 × 838,016) = 670,412 parameters.
+
+Parameters are counted from tensor shapes, with the tied output head counted once.
+Over budget means a failed run with worst values.
 
 ## Data
 
-Scientists must use only the WikiText-2 raw train/valid/test files downloaded by `scripts/download.sh`. The validation and test splits must not be used for training or calibration. No external language-modeling corpus may be added for this benchmark.
+- Calibration statistics, and any data the compression procedure consumes, come only
+  from the WikiText-2 **train** split (`data/downloads/wikitext-2/train.txt`).
+- The **validation** split may be used to select among candidate compressed models
+  (for example, choosing ranks). Never train on it.
+- The **test** text is not provided; do not obtain or use it.
+- No external corpora.
 
-## Compression Budget
+## No post-compression training
 
-Compressed submissions must report `compression_ratio_percent` and `param_count_M`. A method should be compared at the same nominal compression budget as the provided reproduction unless it is explicitly exploring a different budget as an additional result. For the primary WikiText-2 pretraining experiment, compared methods must stay within one percentage point of each other in reported compression ratio.
+This is post-training compression. Do not recover quality by gradient training of the
+compressed model after compression (fine-tuning, distillation, training layers from
+re-initialisation, LoRA-style updates). Closed-form or calibration-statistics-based
+corrections, such as least-squares solves on calibration activations, are in scope.
 
 ## Evaluation
 
-Scores must be produced by `scripts/evaluate.sh` and written to `scoring/scores.json`. Evaluation code must not import from `method/`.
+Scores come from `scripts/evaluate_train.sh` (development) and `scripts/evaluate_test.sh`
+(hidden test). `eval/` must not import from `method/`.
 
-## Compliance Checklist
+## Compliance checklist
 
-- [ ] Uses the shared compact Transformer family from `data/tiny_transformer.py`
-- [ ] Uses only the provided WikiText-2 train split for training and calibration
-- [ ] Does not train on validation or test text
-- [ ] Reports perplexity, parameter count, and compression ratio
-- [ ] Scores are produced by `scripts/evaluate.sh`
+- [ ] Compresses `data/source/source.pt`; embeddings, LayerNorms and output head unchanged
+- [ ] One checkpoint per method per budget, under the parameter caps
+- [ ] Calibration from the train split only; validation used only for selection
+- [ ] No gradient training after compression
+- [ ] Scores produced by `scripts/evaluate_train.sh` / `scripts/evaluate_test.sh`

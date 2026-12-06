@@ -1,5 +1,13 @@
 # Overview
 
-The paper proposes A3, an analytical post-training compression method for Transformer language models. It compresses attention and MLP internals by optimizing functional component errors for QK, OV, and MLP rather than approximating standalone linear layers.
+The paper proposes A3, an analytical post-training compression method for Transformer
+language models. It compresses attention and MLP internals by minimising the error of
+each functional component (QK, OV, MLP), rather than approximating standalone linear
+layers.
 
-This workspace provides a scaled reproduction on WikiText-2 with a small decoder-only Transformer. The environment trains the source model, applies A3 and an activation-aware SVD-LLM baseline at the same compression budget, and evaluates perplexity plus size constraints through a method-independent scoring script.
+This workspace is a scaled reproduction. One frozen byte-level decoder (trained on
+WikiText-2, shipped in `data/source/`) is compressed to 10% and 20% fewer parameters
+by A3 and by baselines, including the paper's main comparison, SVD-LLM. Every result is
+scored on held-out WikiText-2 test perplexity by a method-independent evaluator that
+holds its own copies of the source model, the fixed same-budget SVD-LLM anchors and the
+test text.

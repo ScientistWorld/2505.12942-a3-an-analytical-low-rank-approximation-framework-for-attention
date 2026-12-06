@@ -2,20 +2,33 @@
 
 ## Research Problem
 
-This benchmark studies post-training compression for Transformer language models. The question is how to reduce model size after training while preserving language-modeling quality.
+Post-training compression of Transformer language models: given a trained model and a
+small calibration set, how should its internal dimensions be reduced, or its weights
+re-represented, so that a fixed parameter budget costs as little language-modeling
+quality as possible, without retraining?
 
 ## Direction Scope
 
-Scientist improvements should remain in this problem family: post-training, calibration-driven compression of the fixed source language model without using additional supervised fine-tuning to recover quality.
+Improvements should stay within post-training, calibration-driven compression of the
+fixed source model, at the 10% and 20% budgets. The 20% budget is where existing
+approaches lose most of the source's quality, so it has the most room.
 
 ## Approach Scope
 
-In-bounds work includes alternative calibration statistics, improved compression allocation, more stable transformations, or other post-training changes that preserve the same source model and evaluation protocol.
+In bounds:
+- better objectives or closed-form solutions for approximating the attention and MLP
+  components;
+- calibration statistics that account for errors accumulating across layers;
+- optimal re-fitting of kept weights from calibration data (closed form);
+- choosing between narrowing and factoring, and allocating widths and ranks across
+  components and layers under the budget;
+- better choice or use of calibration data from the train split.
 
 ## Out of Bounds
 
-- Replacing the benchmark with a larger pretrained language model.
-- Using external text data to train, calibrate, or tune the compressed model.
-- Fine-tuning the compressed model after compression as the main source of quality recovery.
-- Changing the task from language modeling perplexity to a different objective.
-- Modifying `eval/` to depend on the submitted method implementation.
+- Retraining, fine-tuning, distilling, or re-initialising and training any part of the
+  model after compression.
+- Changing the source model, its embeddings, its LayerNorms or its output head.
+- Using validation text for anything but selection, or using test text or external
+  corpora at all.
+- Changing the task or the evaluation protocol; making `eval/` depend on `method/`.

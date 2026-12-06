@@ -1,223 +1,117 @@
 {
   "experiments": {
     "paper_llama31_8b_10pct_pretraining": {
-      "description": "Paper Table 1 pretraining-language-modeling comparison for LLaMA-3.1-8B at 10% compression.",
-      "notes": "The paper reports perplexities directly; those values are preserved in the PPL metrics below. method_rank_score has no direct paper value, so reference entries use the same-budget baseline anchor of 1.0. Local reproduced scores above 1.0 indicate lower held-out perplexity than that anchor.",
-      "weight": 0.35,
+      "description": "Paper Table 1 (pretraining-task perplexity, LLaMA-3.1-8B, 10% compression), scaled: post-training compression of the gym's frozen byte-level MHA-NoPE source model to at most 90% of its parameters, scored by held-out WikiText-2 test perplexity.",
+      "notes": "Scaled setting: the paper's numbers (7-70B LLaMA, WikiText-2/C4/SlimPajama token-level PPL) are not on this scale and are kept, unchanged, under _paper_reported. The rank-score entries below are on the local anchor scale: svd_llm = 1.0 by definition (it is the anchor), and a3 = 1.0 is the parity line the paper's claim must clear (the paper's own SVD-LLM/A3 perplexity ratio at this budget is 19.12/7.93 = 2.411). The parameter budget (<= floor(0.9 x source parameters)) and the frozen embeddings/LayerNorms are pass/fail gates: a run that breaks either, or has no checkpoint for this budget, gets the worst value (uniform-distribution model) in every metric.",
+      "weight": 0.5,
       "primary_metric": "method_rank_score",
       "metrics": {
         "method_rank_score": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Baseline-relative language-modeling quality score: fixed baseline perplexity divided by method perplexity on the same slice, so values above 1 beat the baseline."
+          "description": "Perplexity of the gym's fixed same-budget SVD-LLM anchor (held by the evaluator) divided by the method's held-out test perplexity; above 1 beats the paper's main baseline."
         },
         "local_wikitext2_ppl_ratio": {
           "higher_is_better": false,
           "coefficient": 0.8,
-          "description": "Compressed-model perplexity divided by the uncompressed source-model perplexity on the local WikiText-2 slice."
+          "description": "Method test perplexity divided by the frozen uncompressed source model's test perplexity (held by the evaluator): the quality lost to compression."
         },
         "local_wikitext2_ppl": {
           "higher_is_better": false,
           "coefficient": 0.3,
-          "description": "Raw local WikiText-2 perplexity for the compressed checkpoint."
+          "description": "Byte-level perplexity on every non-overlapping 128-byte window of the held-out WikiText-2 test text."
         },
         "local_wikitext2_nll": {
           "higher_is_better": false,
           "coefficient": 0.25,
-          "description": "Mean next-token negative log-likelihood on the local WikiText-2 slice."
+          "description": "Mean next-byte negative log-likelihood (nats) on the same held-out windows."
         },
         "local_wikitext2_p95_batch_nll": {
           "higher_is_better": false,
           "coefficient": 0.2,
-          "description": "Ninety-fifth percentile batch negative log-likelihood, included to catch methods that optimize only average loss."
-        },
-        "param_count_M": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Actual parameter count in millions computed from the submitted checkpoint."
-        },
-        "wikitext2_ppl": {
-          "higher_is_better": false,
-          "coefficient": 1.0,
-          "description": "Paper-scale WikiText-2 perplexity reported for context in the original experiment."
-        },
-        "c4_ppl": {
-          "higher_is_better": false,
-          "coefficient": 0.5,
-          "description": "Paper-scale C4 perplexity reported for context in the original experiment."
-        },
-        "slimpajama_ppl": {
-          "higher_is_better": false,
-          "coefficient": 0.5,
-          "description": "Paper-scale SlimPajama perplexity reported for context in the original experiment."
-        },
-        "compression_ratio_percent": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Actual compression percentage computed from checkpoint parameter counts relative to the source checkpoint. Reported for audit; the budget-error metric enforces same-budget comparison."
-        },
-        "compression_budget_error_percent": {
-          "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Absolute deviation from the 10% compression budget, computed from actual checkpoint parameter counts."
+          "description": "95th percentile of the mean NLL over consecutive 32-window (4096-byte) chunks of the test text: catches methods that only fix the average."
         }
       },
       "results": {
         "svd_llm": {
           "type": "baseline",
-          "method_rank_score": 1.0,
-          "wikitext2_ppl": 19.12,
-          "c4_ppl": 19.37,
-          "slimpajama_ppl": 15.14,
-          "compression_ratio_percent": 10.0
+          "method_rank_score": 1.0
         },
         "structured_svd": {
           "type": "baseline"
         },
         "a3": {
           "type": "proposed",
-          "method_rank_score": 1.0,
-          "wikitext2_ppl": 7.93,
-          "c4_ppl": 12.56,
-          "slimpajama_ppl": 9.52,
-          "compression_ratio_percent": 10.0
+          "method_rank_score": 1.0
         }
+      },
+      "_paper_reported": {
+        "source": "Table 1, LLaMA-3.1-8B (GQA-RoPE), 10% compression ratio; perplexity, lower is better.",
+        "original": {"wikitext2_ppl": 6.26, "c4_ppl": 10.04, "slimpajama_ppl": 7.58, "note": "derived from the (+x) degradations printed in Table 1"},
+        "svd_llm": {"wikitext2_ppl": 19.12, "c4_ppl": 19.37, "slimpajama_ppl": 15.14, "compression_ratio_percent": 10.0},
+        "a3": {"wikitext2_ppl": 7.93, "c4_ppl": 12.56, "slimpajama_ppl": 9.52, "compression_ratio_percent": 10.0},
+        "svd_llm_over_a3_wikitext2_ppl": 2.411
       }
     },
     "paper_llama31_8b_20pct_pretraining": {
-      "description": "Paper Table 1 pretraining-language-modeling comparison for LLaMA-3.1-8B at 20% compression.",
-      "notes": "The paper reports perplexities directly; those values are preserved in the PPL metrics below. method_rank_score has no direct paper value, so reference entries use the same-budget baseline anchor of 1.0. Local reproduced scores above 1.0 indicate lower held-out perplexity than that anchor.",
-      "weight": 0.35,
+      "description": "Paper Table 1 (pretraining-task perplexity, LLaMA-3.1-8B, 20% compression), scaled: post-training compression of the same frozen source model to at most 80% of its parameters, scored by held-out WikiText-2 test perplexity. The paper's limitation section names this regime (higher compression ratios, where the CUR-based MLP step degrades) as where the method falls short.",
+      "notes": "Scaled setting: the paper's numbers are kept, unchanged, under _paper_reported. Rank-score entries are on the local anchor scale: svd_llm = 1.0 by definition, a3 = 1.0 is the parity line (the paper's own SVD-LLM/A3 perplexity ratio at this budget is 42.28/11.36 = 3.722). Budget (<= floor(0.8 x source parameters)) and frozen embeddings/LayerNorms are pass/fail gates as in the 10% experiment; a missing 20% checkpoint scores the worst value in every metric.",
+      "weight": 0.5,
       "primary_metric": "method_rank_score",
       "metrics": {
         "method_rank_score": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Baseline-relative language-modeling quality score: fixed baseline perplexity divided by method perplexity on the same slice, so values above 1 beat the baseline."
+          "description": "Perplexity of the gym's fixed same-budget SVD-LLM anchor (held by the evaluator) divided by the method's held-out test perplexity; above 1 beats the paper's main baseline."
         },
         "local_wikitext2_ppl_ratio": {
           "higher_is_better": false,
           "coefficient": 0.8,
-          "description": "Local compressed/source perplexity ratio when this stress setting is run locally."
+          "description": "Method test perplexity divided by the frozen uncompressed source model's test perplexity (held by the evaluator): the quality lost to compression."
         },
         "local_wikitext2_ppl": {
           "higher_is_better": false,
           "coefficient": 0.3,
-          "description": "Raw local WikiText-2 perplexity when this stress setting is run locally."
+          "description": "Byte-level perplexity on every non-overlapping 128-byte window of the held-out WikiText-2 test text."
         },
-        "wikitext2_ppl": {
+        "local_wikitext2_nll": {
           "higher_is_better": false,
-          "coefficient": 1.0,
-          "description": "Paper-scale WikiText-2 perplexity for the 20% compression setting."
+          "coefficient": 0.25,
+          "description": "Mean next-byte negative log-likelihood (nats) on the same held-out windows."
         },
-        "c4_ppl": {
+        "local_wikitext2_p95_batch_nll": {
           "higher_is_better": false,
-          "coefficient": 0.5,
-          "description": "Paper-scale C4 perplexity for the 20% compression setting."
-        },
-        "slimpajama_ppl": {
-          "higher_is_better": false,
-          "coefficient": 0.5,
-          "description": "Paper-scale SlimPajama perplexity for the 20% compression setting."
-        },
-        "compression_ratio_percent": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Compression percentage for the 20% stress setting. Reported for audit rather than rewarded directly."
+          "coefficient": 0.2,
+          "description": "95th percentile of the mean NLL over consecutive 32-window (4096-byte) chunks of the test text: catches methods that only fix the average."
         }
       },
       "results": {
         "svd_llm": {
           "type": "baseline",
-          "method_rank_score": 1.0,
-          "wikitext2_ppl": 42.28,
-          "c4_ppl": 33.6,
-          "slimpajama_ppl": 27.44,
-          "compression_ratio_percent": 20.0
+          "method_rank_score": 1.0
+        },
+        "structured_svd": {
+          "type": "baseline"
         },
         "a3": {
           "type": "proposed",
-          "method_rank_score": 1.0,
-          "wikitext2_ppl": 11.36,
-          "c4_ppl": 17.87,
-          "slimpajama_ppl": 13.58,
-          "compression_ratio_percent": 20.0
-        }
-      }
-    },
-    "paper_llama31_8b_10pct_downstream": {
-      "description": "Paper Table 2 downstream task comparison for LLaMA-3.1-8B at 10% compression.",
-      "weight": 0.3,
-      "primary_metric": "avg_accuracy",
-      "metrics": {
-        "arc_challenge_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "ARC-Challenge accuracy for compressed models in the paper-scale downstream evaluation."
-        },
-        "boolq_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "BoolQ accuracy for compressed models in the paper-scale downstream evaluation."
-        },
-        "winogrande_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "WinoGrande accuracy for compressed models in the paper-scale downstream evaluation."
-        },
-        "gsm8k_strict_match": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "GSM8K strict-match accuracy for compressed models in the paper-scale downstream evaluation."
-        },
-        "mmlu_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "MMLU accuracy for compressed models in the paper-scale downstream evaluation."
-        },
-        "avg_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Average downstream accuracy across the paper's reported tasks."
-        },
-        "compression_ratio_percent": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Compression percentage for the downstream comparison. Reported for audit rather than rewarded directly."
+          "method_rank_score": 1.0
         }
       },
-      "results": {
-        "original": {
-          "type": "baseline",
-          "arc_challenge_accuracy": 0.5401,
-          "boolq_accuracy": 0.819,
-          "winogrande_accuracy": 0.7822,
-          "gsm8k_strict_match": 0.492,
-          "mmlu_accuracy": 0.6535,
-          "avg_accuracy": 0.6484,
-          "compression_ratio_percent": 0.0
-        },
-        "svd_llm": {
-          "type": "baseline",
-          "arc_challenge_accuracy": 0.3575,
-          "boolq_accuracy": 0.7458,
-          "winogrande_accuracy": 0.7111,
-          "gsm8k_strict_match": 0.0447,
-          "mmlu_accuracy": 0.4708,
-          "avg_accuracy": 0.4603,
-          "compression_ratio_percent": 10.0
-        },
-        "a3": {
-          "type": "proposed",
-          "arc_challenge_accuracy": 0.4565,
-          "boolq_accuracy": 0.7884,
-          "winogrande_accuracy": 0.7072,
-          "gsm8k_strict_match": 0.2388,
-          "mmlu_accuracy": 0.5922,
-          "avg_accuracy": 0.55,
-          "compression_ratio_percent": 10.0
-        }
+      "_paper_reported": {
+        "source": "Table 1, LLaMA-3.1-8B (GQA-RoPE), 20% compression ratio; perplexity, lower is better.",
+        "original": {"wikitext2_ppl": 6.26, "c4_ppl": 10.04, "slimpajama_ppl": 7.58, "note": "derived from the (+x) degradations printed in Table 1"},
+        "svd_llm": {"wikitext2_ppl": 42.28, "c4_ppl": 33.6, "slimpajama_ppl": 27.44, "compression_ratio_percent": 20.0},
+        "a3": {"wikitext2_ppl": 11.36, "c4_ppl": 17.87, "slimpajama_ppl": 13.58, "compression_ratio_percent": 20.0},
+        "svd_llm_over_a3_wikitext2_ppl": 3.722
       }
     }
-  }
+  },
+  "_paper_table2_downstream_llama31_8b_10pct": {
+    "note": "Paper Table 2 (downstream accuracy, higher is better). Not measurable with the gym's byte-level 0.84M-parameter source model, so it is not a scored experiment; kept unchanged for reference.",
+    "original": {"arc_challenge_accuracy": 0.5401, "boolq_accuracy": 0.819, "winogrande_accuracy": 0.7822, "gsm8k_strict_match": 0.492, "mmlu_accuracy": 0.6535, "avg_accuracy": 0.6484, "compression_ratio_percent": 0.0},
+    "svd_llm": {"arc_challenge_accuracy": 0.3575, "boolq_accuracy": 0.7458, "winogrande_accuracy": 0.7111, "gsm8k_strict_match": 0.0447, "mmlu_accuracy": 0.4708, "avg_accuracy": 0.4603, "compression_ratio_percent": 10.0},
+    "a3": {"arc_challenge_accuracy": 0.4565, "boolq_accuracy": 0.7884, "winogrande_accuracy": 0.7072, "gsm8k_strict_match": 0.2388, "mmlu_accuracy": 0.5922, "avg_accuracy": 0.55, "compression_ratio_percent": 10.0}
+  },
+  "_scaling_note": "The paper compresses pretrained 7-70B LLaMA/MPT models (calibration: 128 x 2048 SlimPajama tokens). This gym compresses one frozen 0.84M-parameter byte-level MHA-NoPE decoder trained on WikiText-2 (the paper's MHA-NoPE case, where A3-QK/OV are exact closed forms), calibrates on 262,144 WikiText-2 train tokens (64 x 32 x 128, the same token count as the paper), and measures byte-level perplexity on the full held-out WikiText-2 test text."
 }

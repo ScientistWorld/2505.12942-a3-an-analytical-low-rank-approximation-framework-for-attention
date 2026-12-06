@@ -1,178 +1,126 @@
+"""Reference reproduction: compress the gym's frozen source model with A3 and the
+baselines at the 10% and 20% parameter budgets.
+
+    python -m method.run_reproduction            # writes checkpoints/cr10/*.pt, checkpoints/cr20/*.pt
+
+* The source model is the frozen data/source/source.pt (never retrained here).
+* Calibration: 64 random 32 x 128-token windows of the WikiText-2 train split
+  (262,144 tokens, the same token count as the paper's 128 x 2048), fixed seed.
+* A3 ranks are uniform across layers.  Following the paper's Appendix D (rank
+  allocation), the (qk, vo, mlp) triple is chosen among equal-budget candidates
+  (qk = vo on an even grid, MLP width filling the rest of the budget) by the
+  lowest validation-split perplexity.  The structured-SVD baseline gets the same
+  selection.  SVD-LLM uses the paper's uniform per-matrix compression ratio.
+"""
 from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
 
 import torch
-from tqdm import trange
 
-from baseline.svd_llm import compress_svd_llm
-from data.wikitext_bytes import VOCAB_SIZE, load_split, make_batch
-from eval.evaluate_lm import evaluate_checkpoint, evaluate_model
+from baseline.svd_llm import compress_svd_llm, uniform_ranks
+from data.calibration import calibration_batches, collect_statistics
 from data.tiny_transformer import TinyConfig, TinyTransformerLM, count_parameters
-from method.a3 import collect_calibration, compress_a3
+from data.wikitext_bytes import load_split, split_nll
+from method.a3 import compress_a3, compress_structured_svd
 
 
-def save_model(path: Path, model: TinyTransformerLM | torch.nn.Module, cfg: TinyConfig | None, metadata: dict) -> None:
+def load_source(path: str | Path) -> TinyTransformerLM:
+    ckpt = torch.load(path, map_location="cpu")
+    model = TinyTransformerLM(TinyConfig.from_dict(ckpt["config"]))
+    model.load_state_dict(ckpt["state_dict"])
+    return model.eval()
+
+
+def dense_params(cfg: TinyConfig, qk: int, vo: int, mlp: int) -> int:
+    from dataclasses import replace
+
+    return count_parameters(TinyTransformerLM(replace(cfg, head_qk_dim=qk, head_vo_dim=vo, mlp_dim=mlp)))
+
+
+def equal_budget_grid(cfg: TinyConfig, max_params: int) -> list[tuple[int, int, int]]:
+    """(qk, vo, mlp) with qk = vo even in [16, head_dim] and the widest MLP that fits the budget."""
+    grid = []
+    for r in range(16, cfg.head_qk_dim + 1, 2):
+        base = dense_params(cfg, r, r, 1)
+        per_channel = dense_params(cfg, r, r, 2) - base
+        mlp = 1 + (max_params - base) // per_channel
+        if 1 <= mlp <= cfg.mlp_dim:
+            grid.append((r, r, int(mlp)))
+    return grid
+
+
+def save(path: Path, model: torch.nn.Module, cfg: TinyConfig, metadata: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    torch.save({"state_dict": model.state_dict(), "config": None if cfg is None else cfg.to_dict(), "metadata": metadata}, path)
+    torch.save({"state_dict": model.cpu().state_dict(), "config": cfg.to_dict(), "metadata": metadata}, path)
+    print(json.dumps({"saved": str(path), **{k: v for k, v in metadata.items() if k != "search"}}), flush=True)
 
 
-def parse_a3_grid(spec: str) -> list[tuple[int, int, int]]:
-    candidates = []
-    for item in spec.split(";"):
-        item = item.strip()
-        if not item:
-            continue
-        parts = [int(part.strip()) for part in item.split(",")]
-        if len(parts) != 3:
-            raise ValueError(f"A3 grid item must be qk,vo,mlp; got {item!r}")
-        candidates.append((parts[0], parts[1], parts[2]))
-    return candidates
+def select(build, grid, valid, device) -> tuple[torch.nn.Module, tuple, float, list]:
+    best, records = None, []
+    for ranks in grid:
+        cand = build(*ranks)
+        nll = split_nll(cand, valid, device)
+        cand.cpu()
+        records.append({"ranks": list(ranks), "valid_ppl": math.exp(nll), "params": count_parameters(cand)})
+        print(json.dumps({"candidate": records[-1]}), flush=True)
+        if best is None or nll < best[2]:
+            best = (cand, ranks, nll)
+    return best[0], best[1], math.exp(best[2]), records
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--data-dir", default="data/downloads")
-    parser.add_argument("--out-dir", default="checkpoints/a3_tiny")
-    parser.add_argument("--steps", type=int, default=1200)
-    parser.add_argument("--batch-size", type=int, default=32)
-    parser.add_argument("--seq-len", type=int, default=128)
-    parser.add_argument("--eval-batches", type=int, default=80)
-    parser.add_argument("--calib-batches", type=int, default=16)
-    parser.add_argument("--qk-rank", type=int, default=24)
-    parser.add_argument("--vo-rank", type=int, default=24)
-    parser.add_argument("--mlp-rank", type=int, default=384)
-    parser.add_argument("--a3-grid", default="")
-    parser.add_argument("--mlp-cur-scale", action="store_true")
-    parser.add_argument("--svdllm-attn-rank", type=int, default=58)
-    parser.add_argument("--svdllm-mlp-rank", type=int, default=92)
-    parser.add_argument("--device", default="auto")
-    args = parser.parse_args()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--source", default="data/source/source.pt")
+    ap.add_argument("--data-dir", default="data/downloads")
+    ap.add_argument("--out-root", default="checkpoints")
+    ap.add_argument("--budgets", default="10,20")
+    ap.add_argument("--calib-batches", type=int, default=64)
+    ap.add_argument("--calib-seed", type=int, default=0)
+    ap.add_argument("--methods", default="a3,svd_llm,structured_svd")
+    args = ap.parse_args()
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if device.type == "cuda":
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.allow_tf32 = False
+    methods = set(args.methods.split(","))
 
-    device = torch.device("cuda" if args.device == "auto" and torch.cuda.is_available() else "cpu")
-    torch.manual_seed(1234)
-    out_dir = Path(args.out_dir)
-    train_tokens = load_split(args.data_dir, "train")
-    valid_tokens = load_split(args.data_dir, "valid")
-    test_tokens = load_split(args.data_dir, "test")
+    source = load_source(args.source)
+    cfg = source.cfg
+    n_src = count_parameters(source)
+    train = load_split(args.data_dir, "train")
+    valid = load_split(args.data_dir, "valid")
+    batches = calibration_batches(train, args.calib_batches, seed=args.calib_seed)
+    stats = collect_statistics(source, batches, device)
+    source.cpu()
+    common = {"calib_batches": args.calib_batches, "calib_seed": args.calib_seed, "source": str(args.source)}
 
-    cfg = TinyConfig(vocab_size=VOCAB_SIZE, block_size=args.seq_len)
-    model = TinyTransformerLM(cfg).to(device)
-    opt = torch.optim.AdamW(model.parameters(), lr=3e-4, weight_decay=0.1)
-    model.train()
-    pbar = trange(args.steps, desc="train")
-    for step in pbar:
-        x, y = make_batch(train_tokens, args.batch_size, args.seq_len, device)
-        _, loss = model(x, y)
-        opt.zero_grad(set_to_none=True)
-        loss.backward()
-        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-        opt.step()
-        if step % 25 == 0:
-            pbar.set_postfix(loss=f"{loss.item():.3f}")
-
-    model.eval()
-    original_params = count_parameters(model)
-    save_model(out_dir / "original.pt", model.cpu(), cfg, {"method": "original", "parameters": original_params})
-    model.to(device)
-    calib = [make_batch(train_tokens, args.batch_size, args.seq_len, torch.device("cpu"))[0] for _ in range(args.calib_batches)]
-    calibration = collect_calibration(model, calib, device)
-    source_cpu = model.cpu()
-    a3_grid = parse_a3_grid(args.a3_grid) if args.a3_grid else [(args.qk_rank, args.vo_rank, args.mlp_rank)]
-    search_results = []
-    best_a3 = None
-    best_ranks = None
-    best_valid_ppl = float("inf")
-    for qk_rank, vo_rank, mlp_rank in a3_grid:
-        candidate = compress_a3(
-            source_cpu,
-            calibration,
-            qk_rank=qk_rank,
-            vo_rank=vo_rank,
-            mlp_rank=mlp_rank,
-            mlp_cur_scale=args.mlp_cur_scale,
-        )
-        candidate_params = count_parameters(candidate)
-        generator = torch.Generator()
-        generator.manual_seed(20260517)
-        candidate_metrics = evaluate_model(
-            candidate.to(device).eval(),
-            valid_tokens,
-            args.seq_len,
-            args.batch_size,
-            args.eval_batches,
-            device,
-            generator,
-        )
-        candidate.cpu()
-        compression = 100.0 * (1.0 - candidate_params / original_params)
-        record = {
-            "qk_rank": qk_rank,
-            "vo_rank": vo_rank,
-            "mlp_rank": mlp_rank,
-            "valid_ppl": candidate_metrics["perplexity"],
-            "compression_ratio_percent": compression,
-            "parameters": candidate_params,
-        }
-        search_results.append(record)
-        print(json.dumps({"a3_candidate": record}, sort_keys=True))
-        if candidate_metrics["perplexity"] < best_valid_ppl:
-            if best_a3 is not None:
-                del best_a3
-            best_valid_ppl = candidate_metrics["perplexity"]
-            best_ranks = (qk_rank, vo_rank, mlp_rank)
-            best_a3 = candidate
-        else:
-            del candidate
-        if device.type == "cuda":
-            torch.cuda.empty_cache()
-    if best_a3 is None or best_ranks is None:
-        raise RuntimeError("A3 grid did not produce any candidates.")
-    a3 = best_a3
-    a3_params = count_parameters(a3)
-    compression_ratio = 100.0 * (1.0 - a3_params / original_params)
-    qk_rank, vo_rank, mlp_rank = best_ranks
-    save_model(
-        out_dir / "a3.pt",
-        a3,
-        a3.cfg,
-        {
-            "method": "a3",
-            "compression_ratio_percent": compression_ratio,
-            "parameters": a3_params,
-            "qk_rank": qk_rank,
-            "vo_rank": vo_rank,
-            "mlp_rank": mlp_rank,
-            "mlp_cur_scale": args.mlp_cur_scale,
-            "selection_metric": "valid_ppl",
-            "selection_valid_ppl": best_valid_ppl,
-            "search_results": search_results,
-        },
-    )
-    svd = compress_svd_llm(source_cpu, calibration, attn_rank=args.svdllm_attn_rank, mlp_rank=args.svdllm_mlp_rank)
-    save_model(
-        out_dir / "svd_llm.pt",
-        svd,
-        svd.cfg,
-        {
-            "method": "svd_llm",
-            "architecture": "lowrank",
-            "attn_rank": args.svdllm_attn_rank,
-            "mlp_rank": args.svdllm_mlp_rank,
-            "compression_ratio_percent": 100.0 * (1.0 - count_parameters(svd) / original_params),
-            "parameters": count_parameters(svd),
-        },
-    )
-
-    results = {}
-    for name in ["original", "svd_llm", "a3"]:
-        ckpt = out_dir / f"{name}.pt"
-        torch.manual_seed(20260517)
-        results[name] = evaluate_checkpoint(ckpt, {"valid": valid_tokens, "test": test_tokens}, args.seq_len, args.batch_size, args.eval_batches, device)
-    (out_dir / "raw_results.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
-    print(json.dumps(results, indent=2))
+    for budget in [int(b) for b in args.budgets.split(",")]:
+        max_params = int(n_src * (1 - budget / 100.0))
+        out_dir = Path(args.out_root) / f"cr{budget}"
+        grid = equal_budget_grid(cfg, max_params)
+        if "a3" in methods:
+            model, ranks, vppl, rec = select(lambda q, v, m: compress_a3(source, stats, q, v, m), grid, valid, device)
+            n = count_parameters(model)
+            save(out_dir / "a3.pt", model, model.cfg, {"method": "a3", "budget_percent": budget, "ranks": list(ranks),
+                 "selection_valid_ppl": vppl, "parameters": n, "compression_ratio_percent": 100 * (1 - n / n_src),
+                 "search": rec, **common})
+        if "structured_svd" in methods:
+            model, ranks, vppl, rec = select(lambda q, v, m: compress_structured_svd(source, q, v, m), grid, valid, device)
+            n = count_parameters(model)
+            save(out_dir / "structured_svd.pt", model, model.cfg, {"method": "structured_svd", "budget_percent": budget,
+                 "ranks": list(ranks), "selection_valid_ppl": vppl, "parameters": n,
+                 "compression_ratio_percent": 100 * (1 - n / n_src), "search": rec})
+        if "svd_llm" in methods:
+            a, m = uniform_ranks(cfg, max_params)
+            model = compress_svd_llm(source, stats, a, m)
+            n = count_parameters(model)
+            save(out_dir / "svd_llm.pt", model, cfg, {"method": "svd_llm", "architecture": "lowrank", "attn_rank": a,
+                 "mlp_rank": m, "budget_percent": budget, "parameters": n,
+                 "compression_ratio_percent": 100 * (1 - n / n_src), **common})
 
 
 if __name__ == "__main__":

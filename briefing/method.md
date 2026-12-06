@@ -1,11 +1,46 @@
-# Method Summary
+# Method Summary (reference: A3)
 
-A3 is a post-training analytical low-rank approximation framework for Transformer components. Instead of decomposing each linear layer independently into two low-rank factors, it treats each Transformer layer as three functional components:
+A3 is a post-training, analytical low-rank approximation framework for Transformer
+components. Instead of decomposing each linear layer independently into two low-rank
+factors, it treats each Transformer layer as three functional components and shrinks
+the hidden dimension *inside* each one:
 
-- QK: per-head query/key weights are fused into the bilinear attention-score map. A3 minimizes calibrated pre-softmax score error with a closed-form weighted truncated SVD using query and key/value autocorrelation matrices.
-- OV: per-head value/output weights are fused into the attention-output map. A3 minimizes a per-head upper bound on output error with a calibrated activation-aware truncated SVD over the post-softmax weighted inputs.
-- MLP: intermediate channels are selected with a CUR-style criterion. Each channel score is the product of calibrated intermediate activation energy and the corresponding down-projection row energy.
+- **QK:** each head's query/key weights are fused into a bilinear map
+  W_qk = W_q W_k^T. A3 minimises the expected pre-softmax score error with the closed
+  form R_x^{-1/2} SVD_r(R_x^{1/2} W_qk R_x^{1/2}) R_x^{-1/2}, where R_x is the
+  autocorrelation of the attention input. The factors become narrower query/key heads.
+  The key factor is rescaled by sqrt(r/32), because the model divides scores by the
+  square root of the head width.
+- **OV:** each head's value/output weights are fused into W_vo = W_v W_o and
+  approximated by R_p^{-1/2} SVD_r(R_p^{1/2} W_vo), where R_p is the autocorrelation of
+  the softmax-weighted inputs. The factors become narrower value/output heads.
+- **MLP:** CUR-style channel selection. Channel i scores (R_h)_ii · ||W_down[i,:]||²;
+  the top-r channels' up and down weights are kept (selection only, as the paper does
+  in practice).
 
-The reproduction implements the MHA-without-RoPE case from the paper: weighted QK SVD, weighted per-head OV SVD, and MLP channel selection. It also implements an SVD-LLM baseline that applies activation-aware low-rank approximation to each individual linear layer, so the core claim can be tested against the baseline emphasized in the paper.
+Reference recipe (`scripts/method.sh` → `method/run_reproduction.py`):
+- Input: the frozen source `data/source/source.pt`.
+- Calibration: 64 random 32×128-byte windows of the train split (262,144 tokens, the
+  paper's token count), with statistics accumulated in float64.
+- Ranks are uniform across layers. Among equal-budget candidates (qk = vo on an even
+  grid from 16 to 32, the widest MLP that fits), the reference keeps the one with the
+  lowest validation perplexity. This is a light form of the paper's Appendix D rank
+  allocation.
+- Outputs: `checkpoints/cr10/a3.pt`, `checkpoints/cr20/a3.pt`.
 
-Deviation from paper scale: the paper evaluates 7B-70B pretrained LLMs on WikiText-2/C4/SlimPajama and downstream tasks. This environment trains a compact byte-level decoder on WikiText-2 and then applies the same post-training compression computation.
+Baselines (same script):
+- `svd_llm`: per-linear-layer activation-aware truncated SVD (the paper's Eq. 8), with
+  one compression ratio applied uniformly to every matrix: ranks 59/90
+  (attention/MLP) at 10%, 51/80 at 20%. Each has exactly A3's parameter count. The
+  gym's fixed anchors are this baseline.
+- `structured_svd`: the A3 structure without activation information (identity
+  autocorrelations, i.e. CLOVER-style SVD and weight-norm MLP selection), with the
+  same rank selection.
+
+Departures from the paper:
+- Scale: one 0.84M-parameter byte-level MHA-NoPE decoder instead of 7–70B LLaMA/MPT
+  models.
+- Calibration on WikiText-2 instead of SlimPajama.
+- Byte-level perplexity on WikiText-2 test only.
+- The MHA-NoPE case only, where A3-QK/OV are exact closed forms; the RoPE/GQA
+  adaptations are not exercised.

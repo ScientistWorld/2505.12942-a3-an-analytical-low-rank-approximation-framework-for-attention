@@ -23,6 +23,34 @@ def load_split(data_dir: str | Path, split: str, max_tokens: int | None = None) 
     return tokens
 
 
+def full_split_batches(tokens: torch.Tensor, seq_len: int = 128, batch_size: int = 32):
+    """Every non-overlapping `seq_len` window of a split, grouped into full batches (deterministic).
+
+    This is the same window layout the gym's evaluators use: window i covers
+    tokens[i*seq_len : i*seq_len + seq_len + 1]; trailing windows that do not
+    fill a whole batch are dropped.
+    """
+    n_windows = (tokens.numel() - 1) // seq_len
+    n_batches = n_windows // batch_size
+    for b in range(n_batches):
+        starts = range(b * batch_size * seq_len, (b + 1) * batch_size * seq_len, seq_len)
+        x = torch.stack([tokens[s : s + seq_len] for s in starts])
+        y = torch.stack([tokens[s + 1 : s + seq_len + 1] for s in starts])
+        yield x, y
+
+
+@torch.no_grad()
+def split_nll(model: torch.nn.Module, tokens: torch.Tensor, device: torch.device, seq_len: int = 128, batch_size: int = 32) -> float:
+    """Mean next-token NLL of `model` over all full-batch windows of a split."""
+    model.to(device).eval()
+    total, count = 0.0, 0
+    for x, y in full_split_batches(tokens, seq_len, batch_size):
+        _, loss = model(x.to(device), y.to(device))
+        total += float(loss.item()) * y.numel()
+        count += y.numel()
+    return total / max(1, count)
+
+
 def make_batch(
     tokens: torch.Tensor,
     batch_size: int,

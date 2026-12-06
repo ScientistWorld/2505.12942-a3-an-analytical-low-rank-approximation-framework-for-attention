@@ -231,3 +231,9 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# Gym-owned frozen artifacts: small (~3 MB each) and committed on purpose.
+# data/source/: frozen source model + SVD-LLM anchors (agent-visible copies);
+# eval/test/assets/: the hidden test's own hash-checked copies.
+!data/source/*.pt
+!eval/test/assets/*.pt
