@@ -1,0 +1,6 @@
+total 1
+drwxrws---+ 2 user lab    4096 Dec  6 05:28 .
+drwxrwsr-x+ 6 user lab    4096 Dec  6 05:28 ..
+-rw-rw----+ 1 user lab 3029541 Dec  6 05:28 a3.pt
+-rw-rw----+ 1 user lab 3368593 Dec  6 05:26 original.pt
+-rw-rw----+ 1 user lab 3041879 Dec  6 05:28 svd_llm.pt

@@ -1,0 +1,15 @@
+[rt] source step 0/4000 loss=79.0182
+[rt] source step 1000/4000 loss=2.3607
+[rt] source step 2000/4000 loss=2.1703
+[rt] source step 3000/4000 loss=1.9893
+[rt] source step 3999/4000 loss=1.8390
+[rt] saved /home/user/checkpoints/_rt_stage/seed2/original.pt params=838016
+[rt] ref-grid qk=22 vo=22 mlp=510 valid_ppl=5.77059
+[rt] ref-grid qk=24 vo=24 mlp=494 valid_ppl=5.79733
+[rt] ref-grid qk=26 vo=26 mlp=478 valid_ppl=5.85419
+[rt] ref-grid qk=28 vo=28 mlp=462 valid_ppl=5.94403
+[rt] ref-grid qk=30 vo=30 mlp=446 valid_ppl=6.13125
+[rt] ref-grid qk=32 vo=32 mlp=430 valid_ppl=6.34861
+[rt] saved /home/user/checkpoints/_rt_stage/seed2/a3.pt params=754048
+[rt] saved /home/user/checkpoints/_rt_stage/seed2/svd_llm.pt params=754048
+[rt] pipeline done {'ranks': (22, 22, 510), 'valid_ppl': 5.770590367834349, 'out': '/home/user/checkpoints/_rt_stage/seed2', 'seed': 2, 'steps': 4000, 'calib': 64}

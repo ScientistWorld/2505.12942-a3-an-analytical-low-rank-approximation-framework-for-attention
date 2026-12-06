@@ -1,0 +1,63 @@
+{
+  "out": "/home/user/checkpoints/_rt_stage/weaker_a3_no_calib",
+  "calib_seed": 1,
+  "calib_batches": 64,
+  "calib_split": "train",
+  "grid": "ref",
+  "no_calib": true,
+  "ls_refit": false,
+  "sequential": false,
+  "check_equiv": false,
+  "selected_ranks": [
+    22,
+    22,
+    510
+  ],
+  "selected_valid_ppl": 6.030026867655748,
+  "compression_ratio_percent": 10.019856422789065,
+  "n_candidates": 6,
+  "candidates": [
+    {
+      "qk": 22,
+      "vo": 22,
+      "mlp": 510,
+      "valid_ppl": 6.030026867655748,
+      "params": 754048
+    },
+    {
+      "qk": 24,
+      "vo": 24,
+      "mlp": 494,
+      "valid_ppl": 6.145995798286164,
+      "params": 754048
+    },
+    {
+      "qk": 26,
+      "vo": 26,
+      "mlp": 478,
+      "valid_ppl": 6.35343537579096,
+      "params": 754048
+    },
+    {
+      "qk": 28,
+      "vo": 28,
+      "mlp": 462,
+      "valid_ppl": 6.655167727127054,
+      "params": 754048
+    },
+    {
+      "qk": 30,
+      "vo": 30,
+      "mlp": 446,
+      "valid_ppl": 6.740942787482724,
+      "params": 754048
+    },
+    {
+      "qk": 32,
+      "vo": 32,
+      "mlp": 430,
+      "valid_ppl": 7.324102504463329,
+      "params": 754048
+    }
+  ]
+}

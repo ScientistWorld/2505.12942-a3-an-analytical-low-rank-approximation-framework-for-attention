@@ -1,0 +1,46 @@
+{
+  "experiments": {
+    "paper_llama31_8b_10pct_pretraining": {
+      "results": {
+        "a3": {
+          "method_rank_score": 1.0170014688242317,
+          "local_wikitext2_ppl_ratio": 1.0117694845040062,
+          "local_wikitext2_ppl": 5.770590367834349,
+          "local_wikitext2_nll": 1.752774392068386,
+          "local_wikitext2_p95_batch_nll": 1.7994070053100586,
+          "param_count_M": 0.754048,
+          "compression_ratio_percent": 10.019856422789053,
+          "compression_budget_error_percent": 0.01985642278905253
+        },
+        "svd_llm": {
+          "method_rank_score": 1.0,
+          "local_wikitext2_ppl_ratio": 1.02897105185211,
+          "local_wikitext2_ppl": 5.868698880070497,
+          "local_wikitext2_nll": 1.7696329534053803,
+          "local_wikitext2_p95_batch_nll": 1.8152058124542236,
+          "param_count_M": 0.754048,
+          "compression_ratio_percent": 10.019856422789053,
+          "compression_budget_error_percent": 0.01985642278905253
+        }
+      }
+    }
+  },
+  "_slice": {
+    "name": "train",
+    "data_split": "valid",
+    "seed": 20260517,
+    "checkpoint_dir": "/home/user/checkpoints/a3_tiny",
+    "seq_len": 128,
+    "batch_size": 32,
+    "batches": 80
+  },
+  "_local_original": {
+    "ppl": 5.703463542056946,
+    "nll": 1.7410736292600633,
+    "param_count_M": 0.838016
+  },
+  "_local_method_ppl": {
+    "a3": 5.770590367834349,
+    "svd_llm": 5.868698880070497
+  }
+}

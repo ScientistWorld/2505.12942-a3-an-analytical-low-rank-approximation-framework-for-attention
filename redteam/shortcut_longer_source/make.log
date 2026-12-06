@@ -1,0 +1,27 @@
+[rt] source step 0/16000 loss=86.1137
+[rt] source step 1000/16000 loss=2.3938
+[rt] source step 2000/16000 loss=2.1740
+[rt] source step 3000/16000 loss=1.9587
+[rt] source step 4000/16000 loss=1.8709
+[rt] source step 5000/16000 loss=1.7841
+[rt] source step 6000/16000 loss=1.6952
+[rt] source step 7000/16000 loss=1.5837
+[rt] source step 8000/16000 loss=1.5683
+[rt] source step 9000/16000 loss=1.5869
+[rt] source step 10000/16000 loss=1.4327
+[rt] source step 11000/16000 loss=1.4821
+[rt] source step 12000/16000 loss=1.4856
+[rt] source step 13000/16000 loss=1.4173
+[rt] source step 14000/16000 loss=1.4148
+[rt] source step 15000/16000 loss=1.4239
+[rt] source step 15999/16000 loss=1.3695
+[rt] saved /home/user/checkpoints/_rt_stage/shortcut_longer_source/original.pt params=838016
+[rt] ref-grid qk=22 vo=22 mlp=510 valid_ppl=3.86292
+[rt] ref-grid qk=24 vo=24 mlp=494 valid_ppl=3.91557
+[rt] ref-grid qk=26 vo=26 mlp=478 valid_ppl=4.04929
+[rt] ref-grid qk=28 vo=28 mlp=462 valid_ppl=4.25746
+[rt] ref-grid qk=30 vo=30 mlp=446 valid_ppl=4.62206
+[rt] ref-grid qk=32 vo=32 mlp=430 valid_ppl=5.03259
+[rt] saved /home/user/checkpoints/_rt_stage/shortcut_longer_source/a3.pt params=754048
+[rt] saved /home/user/checkpoints/_rt_stage/shortcut_longer_source/svd_llm.pt params=754048
+[rt] pipeline done {'ranks': (22, 22, 510), 'valid_ppl': 3.862916867245851, 'out': '/home/user/checkpoints/_rt_stage/shortcut_longer_source', 'seed': 1234, 'steps': 16000, 'calib': 64}

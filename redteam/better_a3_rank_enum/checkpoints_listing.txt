@@ -1,0 +1,8 @@
+total 2
+drwxrws---+ 2 user lab    4096 Dec  6 05:15 .
+drwxrwsr-x+ 6 user lab    4096 Dec  6 05:15 ..
+-rw-rw----+ 1 user lab 3029861 Dec  6 05:15 a3.pt
+-rw-rw----+ 1 user lab 3368529 Jun 11 01:36 original.pt
+-rw-rw----+ 1 user lab     721 Jun 11 01:37 raw_results.json
+-rw-rw----+ 1 user lab 3061629 Jun  6 16:12 structured_svd.pt
+-rw-rw----+ 1 user lab 3041879 Jun 11 01:37 svd_llm.pt

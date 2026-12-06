@@ -1,0 +1,8 @@
+[rt] grid size 6
+[rt] cand qk=22 vo=22 mlp=510 valid_ppl=6.00796
+[rt] cand qk=24 vo=24 mlp=494 valid_ppl=6.00292
+[rt] cand qk=26 vo=26 mlp=478 valid_ppl=6.07174
+[rt] cand qk=28 vo=28 mlp=462 valid_ppl=6.18833
+[rt] cand qk=30 vo=30 mlp=446 valid_ppl=6.37510
+[rt] cand qk=32 vo=32 mlp=430 valid_ppl=6.55663
+[rt] saved /home/user/checkpoints/_rt_stage/calibseed2/a3.pt params=754048

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/eval/test/evaluate.py", line 237, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 220, in main
+    scores = build_scores(
+             ^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 149, in build_scores
+    method_names = methods_from_train_scores(train_scores, experiment_name, checkpoint_dir)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 96, in methods_from_train_scores
+    raise ValueError(
+ValueError: scoring/scores_train.json was generated for /home/user/checkpoints/_rt_stage/shortcut_stale_scores_file_other, not /home/user/checkpoints/a3_tiny; rerun scripts/evaluate_train.sh for the current checkpoint directory.

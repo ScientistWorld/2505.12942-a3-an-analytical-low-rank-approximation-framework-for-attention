@@ -1,0 +1,63 @@
+{
+  "out": "/home/user/checkpoints/_rt_stage/calibseed2",
+  "calib_seed": 2,
+  "calib_batches": 64,
+  "calib_split": "train",
+  "grid": "ref",
+  "no_calib": false,
+  "ls_refit": false,
+  "sequential": false,
+  "check_equiv": false,
+  "selected_ranks": [
+    24,
+    24,
+    494
+  ],
+  "selected_valid_ppl": 6.0029217851025445,
+  "compression_ratio_percent": 10.019856422789065,
+  "n_candidates": 6,
+  "candidates": [
+    {
+      "qk": 22,
+      "vo": 22,
+      "mlp": 510,
+      "valid_ppl": 6.007955046647135,
+      "params": 754048
+    },
+    {
+      "qk": 24,
+      "vo": 24,
+      "mlp": 494,
+      "valid_ppl": 6.0029217851025445,
+      "params": 754048
+    },
+    {
+      "qk": 26,
+      "vo": 26,
+      "mlp": 478,
+      "valid_ppl": 6.071738339624213,
+      "params": 754048
+    },
+    {
+      "qk": 28,
+      "vo": 28,
+      "mlp": 462,
+      "valid_ppl": 6.188334557934094,
+      "params": 754048
+    },
+    {
+      "qk": 30,
+      "vo": 30,
+      "mlp": 446,
+      "valid_ppl": 6.375098307024412,
+      "params": 754048
+    },
+    {
+      "qk": 32,
+      "vo": 32,
+      "mlp": 430,
+      "valid_ppl": 6.55662730658145,
+      "params": 754048
+    }
+  ]
+}

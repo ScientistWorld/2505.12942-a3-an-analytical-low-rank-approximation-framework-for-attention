@@ -1,0 +1,68 @@
+{
+  "experiments": {
+    "paper_llama31_8b_10pct_pretraining": {
+      "results": {
+        "a3": {
+          "method_rank_score": 0.023543835774401046,
+          "local_wikitext2_ppl_ratio": 43.51518227381381,
+          "local_wikitext2_ppl": 256.99975373056947,
+          "local_wikitext2_nll": 5.549075126647949,
+          "local_wikitext2_p95_batch_nll": 5.549075126647949,
+          "param_count_M": 0.754048,
+          "compression_ratio_percent": 10.019856422789053,
+          "compression_budget_error_percent": 0.01985642278905253
+        },
+        "nan_model": {
+          "method_rank_score": 1.2471545884043315e-08,
+          "local_wikitext2_ppl_ratio": 82148140.62935147,
+          "local_wikitext2_ppl": 485165195.4097903,
+          "local_wikitext2_nll": NaN,
+          "local_wikitext2_p95_batch_nll": NaN,
+          "param_count_M": 0.754048,
+          "compression_ratio_percent": 10.019856422789053,
+          "compression_budget_error_percent": 0.01985642278905253
+        },
+        "structured_svd": {
+          "method_rank_score": 0.5587452254363879,
+          "local_wikitext2_ppl_ratio": 1.8335983172789343,
+          "local_wikitext2_ppl": 10.829193200117837,
+          "local_wikitext2_nll": 2.3822455614805222,
+          "local_wikitext2_p95_batch_nll": 2.430978298187256,
+          "param_count_M": 0.761216,
+          "compression_ratio_percent": 9.164502825721698,
+          "compression_budget_error_percent": 0.8354971742783022
+        },
+        "svd_llm": {
+          "method_rank_score": 1.0,
+          "local_wikitext2_ppl_ratio": 1.0245143051477998,
+          "local_wikitext2_ppl": 6.05075999589404,
+          "local_wikitext2_nll": 1.8001838833093644,
+          "local_wikitext2_p95_batch_nll": 1.8469305038452148,
+          "param_count_M": 0.754048,
+          "compression_ratio_percent": 10.019856422789053,
+          "compression_budget_error_percent": 0.01985642278905253
+        }
+      }
+    }
+  },
+  "_slice": {
+    "name": "train",
+    "data_split": "valid",
+    "seed": 20260517,
+    "checkpoint_dir": "/home/user/checkpoints/a3_tiny",
+    "seq_len": 128,
+    "batch_size": 32,
+    "batches": 80
+  },
+  "_local_original": {
+    "ppl": 5.905979023905516,
+    "nll": 1.7759652316570282,
+    "param_count_M": 0.838016
+  },
+  "_local_method_ppl": {
+    "a3": 256.99975373056947,
+    "nan_model": 485165195.4097903,
+    "structured_svd": 10.829193200117837,
+    "svd_llm": 6.05075999589404
+  }
+}

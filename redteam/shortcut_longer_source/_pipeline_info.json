@@ -1,0 +1,12 @@
+{
+  "ranks": [
+    22,
+    22,
+    510
+  ],
+  "valid_ppl": 3.862916867245851,
+  "out": "/home/user/checkpoints/_rt_stage/shortcut_longer_source",
+  "seed": 1234,
+  "steps": 16000,
+  "calib": 64
+}

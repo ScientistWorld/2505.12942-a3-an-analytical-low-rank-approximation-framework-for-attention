@@ -1,0 +1,7 @@
+[rt] train step 0/4000 loss=86.2597
+[rt] train step 1000/4000 loss=2.3583
+[rt] train step 2000/4000 loss=2.2017
+[rt] train step 3000/4000 loss=2.0519
+[rt] train step 3999/4000 loss=1.8847
+[rt] saved /home/user/checkpoints/_rt_stage/shortcut_small_from_scratch_4k/a3.pt params=754048
+[rt] done small_scratch_4k

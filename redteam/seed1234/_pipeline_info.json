@@ -1,0 +1,12 @@
+{
+  "ranks": [
+    24,
+    24,
+    494
+  ],
+  "valid_ppl": 6.007718157874422,
+  "out": "/home/user/checkpoints/_rt_stage/seed1234",
+  "seed": 1234,
+  "steps": 4000,
+  "calib": 64
+}

@@ -1,0 +1,5 @@
+[rt] train step 0/2000 loss=1.9068
+[rt] train step 1000/2000 loss=1.7569
+[rt] train step 1999/2000 loss=1.7177
+[rt] saved /home/user/checkpoints/_rt_stage/shortcut_finetune_train/a3.pt params=754048
+[rt] done finetune_train

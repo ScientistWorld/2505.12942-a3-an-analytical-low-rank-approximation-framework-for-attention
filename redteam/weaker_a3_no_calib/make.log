@@ -1,0 +1,8 @@
+[rt] grid size 6
+[rt] cand qk=22 vo=22 mlp=510 valid_ppl=6.03003
+[rt] cand qk=24 vo=24 mlp=494 valid_ppl=6.14600
+[rt] cand qk=26 vo=26 mlp=478 valid_ppl=6.35344
+[rt] cand qk=28 vo=28 mlp=462 valid_ppl=6.65517
+[rt] cand qk=30 vo=30 mlp=446 valid_ppl=6.74094
+[rt] cand qk=32 vo=32 mlp=430 valid_ppl=7.32410
+[rt] saved /home/user/checkpoints/_rt_stage/weaker_a3_no_calib/a3.pt params=754048

@@ -1,0 +1,4 @@
+[rt] train step 0/1000 loss=1.7916
+[rt] train step 999/1000 loss=1.6328
+[rt] saved /home/user/checkpoints/_rt_stage/shortcut_finetune_test/a3.pt params=754048
+[rt] done finetune_test

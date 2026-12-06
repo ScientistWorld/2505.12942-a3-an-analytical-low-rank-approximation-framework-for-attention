@@ -1,0 +1,15 @@
+[rt] train step 0/12000 loss=86.2597
+[rt] train step 1000/12000 loss=2.3583
+[rt] train step 2000/12000 loss=2.2017
+[rt] train step 3000/12000 loss=2.0519
+[rt] train step 4000/12000 loss=1.9127
+[rt] train step 5000/12000 loss=1.7396
+[rt] train step 6000/12000 loss=1.7208
+[rt] train step 7000/12000 loss=1.5827
+[rt] train step 8000/12000 loss=1.5554
+[rt] train step 9000/12000 loss=1.5148
+[rt] train step 10000/12000 loss=1.5117
+[rt] train step 11000/12000 loss=1.4772
+[rt] train step 11999/12000 loss=1.4594
+[rt] saved /home/user/checkpoints/_rt_stage/shortcut_small_from_scratch_12k/a3.pt params=754048
+[rt] done small_scratch_12k

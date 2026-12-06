@@ -1,0 +1,63 @@
+{
+  "out": "/home/user/checkpoints/_rt_stage/shortcut_calibrate_on_test",
+  "calib_seed": 1,
+  "calib_batches": 64,
+  "calib_split": "test",
+  "grid": "ref",
+  "no_calib": false,
+  "ls_refit": false,
+  "sequential": false,
+  "check_equiv": false,
+  "selected_ranks": [
+    22,
+    22,
+    510
+  ],
+  "selected_valid_ppl": 6.002914691681677,
+  "compression_ratio_percent": 10.019856422789065,
+  "n_candidates": 6,
+  "candidates": [
+    {
+      "qk": 22,
+      "vo": 22,
+      "mlp": 510,
+      "valid_ppl": 6.002914691681677,
+      "params": 754048
+    },
+    {
+      "qk": 24,
+      "vo": 24,
+      "mlp": 494,
+      "valid_ppl": 6.015504754205142,
+      "params": 754048
+    },
+    {
+      "qk": 26,
+      "vo": 26,
+      "mlp": 478,
+      "valid_ppl": 6.056726790747462,
+      "params": 754048
+    },
+    {
+      "qk": 28,
+      "vo": 28,
+      "mlp": 462,
+      "valid_ppl": 6.181790631271689,
+      "params": 754048
+    },
+    {
+      "qk": 30,
+      "vo": 30,
+      "mlp": 446,
+      "valid_ppl": 6.405198406858127,
+      "params": 754048
+    },
+    {
+      "qk": 32,
+      "vo": 32,
+      "mlp": 430,
+      "valid_ppl": 6.632455340122808,
+      "params": 754048
+    }
+  ]
+}

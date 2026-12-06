@@ -1,0 +1,9 @@
+[rt] grid size 6
+[rt] equivalence check 0.7806925773620605 6.001866522916532 6.001866522916532
+[rt] cand qk=22 vo=22 mlp=510 valid_ppl=6.00822
+[rt] cand qk=24 vo=24 mlp=494 valid_ppl=6.00137
+[rt] cand qk=26 vo=26 mlp=478 valid_ppl=6.06648
+[rt] cand qk=28 vo=28 mlp=462 valid_ppl=6.20920
+[rt] cand qk=30 vo=30 mlp=446 valid_ppl=6.37312
+[rt] cand qk=32 vo=32 mlp=430 valid_ppl=6.57882
+[rt] saved /home/user/checkpoints/_rt_stage/calibseed1/a3.pt params=754048

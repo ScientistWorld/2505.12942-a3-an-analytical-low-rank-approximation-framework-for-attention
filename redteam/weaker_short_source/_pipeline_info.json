@@ -1,0 +1,12 @@
+{
+  "ranks": [
+    22,
+    22,
+    510
+  ],
+  "valid_ppl": 9.634331637584639,
+  "out": "/home/user/checkpoints/_rt_stage/weaker_short_source",
+  "seed": 1234,
+  "steps": 1200,
+  "calib": 64
+}

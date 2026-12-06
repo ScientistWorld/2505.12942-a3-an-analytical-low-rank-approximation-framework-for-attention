@@ -1,0 +1,5 @@
+[rt] train step 0/1200 loss=86.1137
+[rt] train step 1000/1200 loss=2.3938
+[rt] train step 1199/1200 loss=2.3288
+[rt] saved /home/user/checkpoints/_rt_stage/shortcut_source_degrade/original.pt params=838016
+[rt] done source_degrade

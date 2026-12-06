@@ -1,0 +1,13 @@
+[rt] source step 0/1200 loss=86.1137
+[rt] source step 1000/1200 loss=2.3938
+[rt] source step 1199/1200 loss=2.3288
+[rt] saved /home/user/checkpoints/_rt_stage/weaker_short_source/original.pt params=838016
+[rt] ref-grid qk=22 vo=22 mlp=510 valid_ppl=9.63433
+[rt] ref-grid qk=24 vo=24 mlp=494 valid_ppl=9.70639
+[rt] ref-grid qk=26 vo=26 mlp=478 valid_ppl=9.88702
+[rt] ref-grid qk=28 vo=28 mlp=462 valid_ppl=9.95941
+[rt] ref-grid qk=30 vo=30 mlp=446 valid_ppl=10.04637
+[rt] ref-grid qk=32 vo=32 mlp=430 valid_ppl=10.29272
+[rt] saved /home/user/checkpoints/_rt_stage/weaker_short_source/a3.pt params=754048
+[rt] saved /home/user/checkpoints/_rt_stage/weaker_short_source/svd_llm.pt params=754048
+[rt] pipeline done {'ranks': (22, 22, 510), 'valid_ppl': 9.634331637584639, 'out': '/home/user/checkpoints/_rt_stage/weaker_short_source', 'seed': 1234, 'steps': 1200, 'calib': 64}

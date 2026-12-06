@@ -1,0 +1,46 @@
+{
+  "experiments": {
+    "paper_llama31_8b_10pct_pretraining": {
+      "results": {
+        "a3": {
+          "method_rank_score": 1.0129802303608915,
+          "local_wikitext2_ppl_ratio": 1.013532400217507,
+          "local_wikitext2_ppl": 5.639167923490876,
+          "local_wikitext2_nll": 1.7297365233302116,
+          "local_wikitext2_p95_batch_nll": 1.7786389589309692,
+          "param_count_M": 0.754048,
+          "compression_ratio_percent": 10.019856422789053,
+          "compression_budget_error_percent": 0.01985642278905253
+        },
+        "svd_llm": {
+          "method_rank_score": 1.0,
+          "local_wikitext2_ppl_ratio": 1.0266882842505576,
+          "local_wikitext2_ppl": 5.712365622181538,
+          "local_wikitext2_nll": 1.742633232474327,
+          "local_wikitext2_p95_batch_nll": 1.7901782989501953,
+          "param_count_M": 0.754048,
+          "compression_ratio_percent": 10.019856422789053,
+          "compression_budget_error_percent": 0.01985642278905253
+        }
+      }
+    }
+  },
+  "_slice": {
+    "name": "test",
+    "data_split": "test",
+    "seed": 20260518,
+    "seq_len": 128,
+    "batch_size": 32,
+    "batches": 80,
+    "method_source": "scoring/scores_train.json"
+  },
+  "_local_original": {
+    "ppl": 5.56387533568803,
+    "nll": 1.7162948682904244,
+    "param_count_M": 0.838016
+  },
+  "_local_method_ppl": {
+    "a3": 5.639167923490876,
+    "svd_llm": 5.712365622181538
+  }
+}
