@@ -35,3 +35,7 @@
 - Confirmed the active public evaluator and scoring files pass `python validate.py --compare`.
 - Verified all WikiText-2 URLs in `scripts/download.sh` return HTTP 200.
 - Updated `scripts/reproduce.sh` to regenerate train, test, canonical scores, and validation end-to-end.
+
+### [2026-12-06] - core_claim (final hardening)
+- The hidden test now runs each method's compressor (`scripts/compressors/<name>.sh`) on two hidden source models (same recipe, own seeds, relabelled token ids) with evaluator-held calibration windows; `eval/test/` is unreadable while compressors run.
+- Reference A3 on the hidden test: rank 1.1742 / 1.0319 (10% / 20%) over the same-budget SVD-LLM; A3 beats SVD-LLM on every hidden instance at both budgets. Details in `HARDENING.md`.

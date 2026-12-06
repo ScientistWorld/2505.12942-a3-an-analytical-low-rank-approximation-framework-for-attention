@@ -1,11 +1,14 @@
-# Frozen gym artifacts
+# Public development instance (gym-owned; do not modify)
 
 | file | what | built by |
 |---|---|---|
-| `source.pt` | the frozen uncompressed source model (838,016 parameters) every method compresses | `python -m data.build_source` (recipe in its docstring and in the checkpoint's `metadata`) |
-| `svd_llm_cr10.pt` | fixed same-budget SVD-LLM baseline at the 10% budget (ranks 59/90) | `python -m baseline.svd_llm` |
-| `svd_llm_cr20.pt` | fixed same-budget SVD-LLM baseline at the 20% budget (ranks 51/80) | `python -m baseline.svd_llm` |
+| `source.pt` | the frozen uncompressed public source model (838,016 parameters) | `python -m data.build_source` (recipe in its docstring and in the checkpoint's `metadata`) |
+| `calibration.pt` | its calibration windows: LongTensor [128, 129], WikiText-2 train, seed 0 | `data.task_io.make_calibration_windows` |
+| `svd_llm_cr10.pt` | fixed same-budget SVD-LLM comparison model at 10% (ranks 59/90) | `python -m baseline.svd_llm` |
+| `svd_llm_cr20.pt` | fixed same-budget SVD-LLM comparison model at 20% (ranks 51/80) | `python -m baseline.svd_llm` |
 
-All three are produced once by `scripts/build_frozen_assets.sh` and committed. The train
-evaluator checks them against `eval/train/frozen_assets.json`. The hidden test uses its
-own byte-identical copies in `eval/test/assets/`. Do not modify these files.
+All four are built once by `scripts/build_frozen_assets.sh` and committed.
+`scripts/evaluate_train.sh` hands `source.pt` and `calibration.pt` to every compressor
+and checks all four against `eval/train/frozen_assets.json`. The hidden test does not
+use them: it holds its own hidden source models, calibration windows and comparison
+models.

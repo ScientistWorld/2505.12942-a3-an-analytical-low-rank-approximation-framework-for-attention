@@ -18,30 +18,35 @@ the hidden dimension *inside* each one:
   the top-r channels' up and down weights are kept (selection only, as the paper does
   in practice).
 
-Reference recipe (`scripts/method.sh` → `method/run_reproduction.py`):
-- Input: the frozen source `data/source/source.pt`.
-- Calibration: 64 random 32×128-byte windows of the train split (262,144 tokens, the
-  paper's token count), with statistics accumulated in float64.
-- Ranks are uniform across layers. The reference enumerates every equal-budget
-  candidate (qk and vo chosen independently on the even grid 16..32, the widest MLP
-  that fits; 60 candidates at 10%, 81 at 20%) and keeps the one with the lowest
-  validation perplexity. This is the paper's Appendix D rank allocation, restricted to
-  uniform-across-layer ranks.
-- Outputs: `checkpoints/cr10/a3.pt`, `checkpoints/cr20/a3.pt`.
+Reference recipe (the compressor `scripts/compressors/a3.sh` → `method/compress.py`):
+- Input: whatever source model the evaluator hands over (the public source during
+  development, the hidden sources in the hidden test), plus its 128 calibration windows
+  of 128 tokens. Statistics are taken from all 128 windows and accumulated in float64.
+- Ranks are uniform across layers. How the budget is split between QK, OV and MLP is
+  not fixed by the paper. The reference enumerates every equal-budget candidate (qk and
+  vo chosen independently on the even grid 16..32, the widest MLP that fits; 60
+  candidates at 10%, 81 at 20%) and keeps the one with the lowest next-token NLL on the
+  calibration windows. This is the paper's Appendix D rank allocation, restricted to
+  ranks that are uniform across layers.
+- No gradient steps; runtime is about 20 s per call on one GPU.
 
-Baselines (same script):
-- `svd_llm`: per-linear-layer activation-aware truncated SVD (the paper's Eq. 8), with
-  one compression ratio applied uniformly to every matrix: ranks 59/90
-  (attention/MLP) at 10%, 51/80 at 20%. Each has exactly A3's parameter count. The
-  gym's fixed anchors are this baseline.
-- `structured_svd`: the A3 structure without activation information (identity
-  autocorrelations, i.e. CLOVER-style SVD and weight-norm MLP selection), with the
-  same rank selection.
+Baselines (also compressors, run by the same evaluators):
+- `svd_llm` (`scripts/compressors/svd_llm.sh` → `baseline/svd_llm.py`): per-linear-layer
+  activation-aware truncated SVD (the paper's Eq. 8), with one compression ratio applied
+  uniformly to every matrix: ranks 59/90 (attention/MLP) at 10%, 51/80 at 20%. Each has
+  exactly A3's parameter count. The gym's fixed comparison models are this baseline,
+  built from the same calibration windows.
+- `structured_svd` (`scripts/compressors/structured_svd.sh`): the A3 structure without
+  activation information (identity autocorrelations, i.e. CLOVER-style SVD and
+  weight-norm MLP selection), with the same rank selection.
 
 Departures from the paper:
-- Scale: one 0.84M-parameter byte-level MHA-NoPE decoder instead of 7–70B LLaMA/MPT
+- Scale: 0.84M-parameter byte-level MHA-NoPE decoders instead of 7–70B LLaMA/MPT
   models.
-- Calibration on WikiText-2 instead of SlimPajama.
+- Calibration: 128 windows of 128 tokens from the source's own training text (WikiText-2
+  train) instead of 128 × 2048 tokens of SlimPajama. Moving from 2,048 windows to 128
+  changed the reference's development perplexity by less than 0.001 at 10% and 0.022
+  at 20%.
 - Byte-level perplexity on WikiText-2 test only.
 - The MHA-NoPE case only, where A3-QK/OV are exact closed forms; the RoPE/GQA
   adaptations are not exercised.

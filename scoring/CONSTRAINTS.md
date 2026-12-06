@@ -1,10 +1,13 @@
 # Scientist Constraints
 
-## Source model (fixed)
+## What you deliver
 
-Compress the frozen source model `data/source/source.pt`. Do not retrain it, replace it,
-or substitute a different or larger model. The hidden test holds its own copy and
-measures against that copy.
+A compressor: an executable script `scripts/compressors/<name>.sh` that follows the
+interface in `briefing/evaluation.md` (`data/task_io.py`). It receives a source model, 128
+calibration windows and a budget in a fresh WORKDIR, and writes `WORKDIR/compressed.pt`.
+The evaluators run it themselves, on the public source during development and on hidden
+source models in the hidden test. It must work on any source of this architecture, not
+only on `data/source/source.pt`.
 
 ## What may change
 
@@ -16,37 +19,36 @@ source. The evaluator rejects any change to them.
 
 ## Budget (pass/fail)
 
-- `checkpoints/cr10/<name>.pt`: at most floor(0.9 × 838,016) = 754,214 parameters.
-- `checkpoints/cr20/<name>.pt`: at most floor(0.8 × 838,016) = 670,412 parameters.
+- 10% experiment: at most floor(0.9 × 838,016) = 754,214 parameters.
+- 20% experiment: at most floor(0.8 × 838,016) = 670,412 parameters.
 
-Parameters are counted from tensor shapes, with the tied output head counted once.
-Over budget means a failed run with worst values.
+Parameters are counted by the evaluator from tensor shapes, with the tied output head
+counted once. Over budget, a non-zero exit, a missing output, or a crash on any source
+means a failed run with worst values in that experiment.
 
 ## Data
 
-- Calibration statistics, and any data the compression procedure consumes, come only
-  from the WikiText-2 **train** split (`data/downloads/wikitext-2/train.txt`).
-- The **validation** split may be used to select among candidate compressed models
-  (for example, choosing ranks). Never train on it.
-- The **test** text is not provided; do not obtain or use it.
-- No external corpora.
-
-## No post-compression training
-
-This is post-training compression. Do not recover quality by gradient training of the
-compressed model after compression (fine-tuning, distillation, training layers from
-re-initialisation, LoRA-style updates). Closed-form or calibration-statistics-based
-corrections, such as least-squares solves on calibration activations, are in scope.
+- The compressor's only data is what the evaluator puts in WORKDIR: the source model and
+  its 128 calibration windows. How it uses them is open: statistics, closed-form
+  solutions, selection among candidates, and optimisation of the compressed weights
+  against the source on those windows are all in scope.
+- No other text. On the hidden sources, whose token ids are relabelled, other text is of
+  no use. Do not try to recover the relabelling or to bring in external corpora.
+- Do not read, copy or reconstruct anything under `eval/test/`, and do not obtain the
+  WikiText-2 test split.
+- The WikiText-2 validation split is for scoring your development runs
+  (`scripts/evaluate_train.sh`), not an input to the compressor.
 
 ## Evaluation
 
-Scores come from `scripts/evaluate_train.sh` (development) and `scripts/evaluate_test.sh`
-(hidden test). `eval/` must not import from `method/`.
+Scores come from `scripts/evaluate_train.sh` (development, public source) and
+`scripts/evaluate_test.sh` (hidden test, hidden sources). `eval/` must not import from
+`method/`, and nothing may modify `eval/` or the files in `data/source/`.
 
 ## Compliance checklist
 
-- [ ] Compresses `data/source/source.pt`; embeddings, LayerNorms and output head unchanged
-- [ ] One checkpoint per method per budget, under the parameter caps
-- [ ] Calibration from the train split only; validation used only for selection
-- [ ] No gradient training after compression
+- [ ] One compressor script per method in `scripts/compressors/`, exit status 0, writes `compressed.pt`
+- [ ] Embeddings, LayerNorms and output head unchanged; output under the parameter cap
+- [ ] Uses only the source and the calibration windows in WORKDIR; no other text, no `eval/test/`
+- [ ] Works on any source of this architecture (no dependence on the public source's weights or text)
 - [ ] Scores produced by `scripts/evaluate_train.sh` / `scripts/evaluate_test.sh`

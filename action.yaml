@@ -1,5 +1,3 @@
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim
-notes: "Hardening check: build 2 hidden source models (relabelled tokens) + public calibration/anchors, run reference compressors (A3, SVD-LLM, structured SVD) through train and hidden-test evaluators, validate, then re-check variants/shortcuts as compressors"
+notes: "Hidden test now runs each compressor on 2 hidden relabelled-token source models with evaluator-held calibration (eval/test locked during runs); fine-tune-on-public-text shortcut closed (+206σ -> worst value); better variant +129σ, weaker -87σ; A3 beats SVD-LLM on every hidden instance; see HARDENING.md"

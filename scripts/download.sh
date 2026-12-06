@@ -2,7 +2,7 @@
 # Downloads: WikiText-2 raw train + valid text (about 12 MB on disk) into data/downloads/.
 # The WikiText-2 *test* split is not downloaded here: the held-out test text is
 # shipped only inside eval/test/assets/ (hash-checked by the hidden test).
-# The frozen source model and the SVD-LLM anchors are committed in data/source/
+# The frozen public source, its calibration windows and SVD-LLM anchors are committed in data/source/
 # (rebuild them with scripts/build_frozen_assets.sh).
 set -euo pipefail
 

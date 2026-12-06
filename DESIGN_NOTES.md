@@ -1,3 +1,5 @@
+> **Historical (designer stage).** The checkpoint-folder protocol described here was replaced by the compressor interface; see `HARDENING.md` and `briefing/evaluation.md`.
+
 # Train/Test Evaluation Design Notes
 
 ## What I Checked
