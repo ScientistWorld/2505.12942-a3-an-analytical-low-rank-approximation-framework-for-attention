@@ -1,17 +1,11 @@
 #!/bin/bash
-# Reference reproduction: A3 (+ the SVD-LLM and structured-SVD baselines) applied to the
-# frozen source model data/source/source.pt at the 10% and 20% parameter budgets.
-# Writes checkpoints/cr10/{a3,svd_llm,structured_svd}.pt and checkpoints/cr20/....
+# The reference method is the compressor scripts/compressors/a3.sh (A3; method/compress.py,
+# method/a3.py).  The evaluators call every compressor on each source model at the 10% and
+# 20% budgets.  This runs them on the public source and scores them on the validation split
+# (outputs in checkpoints/train/<name>/cr{10,20}.pt, scores in scoring/scores_train.json).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-python -m method.run_reproduction \
-  --source data/source/source.pt \
-  --data-dir data/downloads \
-  --out-root checkpoints \
-  --budgets 10,20 \
-  --calib-batches 64 \
-  --calib-seed 0 \
-  --methods a3,svd_llm,structured_svd
+bash scripts/evaluate_train.sh

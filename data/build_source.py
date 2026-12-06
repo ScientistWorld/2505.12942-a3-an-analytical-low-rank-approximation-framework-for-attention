@@ -11,6 +11,11 @@ cosine decay to 1e-5, 30000 steps of 64 x 128 tokens from the WikiText-2 train
 split (about 23 epochs), gradient clipping 1.0, seed 1234.  The model is trained
 far enough that its loss has flattened, so that compressing it is a real
 post-training problem rather than a continuation of under-finished training.
+
+`--relabel-file F` trains the same recipe on text whose token ids are relabelled by the
+fixed bijection stored in F (a .pt dict with key "relabel": LongTensor [257], token 0
+kept).  The model is then a model of the relabelled text; the gym builds its hidden
+test instances this way (see briefing/evaluation.md).
 """
 from __future__ import annotations
 
@@ -46,6 +51,7 @@ def main() -> None:
     ap.add_argument("--weight-decay", type=float, default=0.1)
     ap.add_argument("--seed", type=int, default=1234)
     ap.add_argument("--log-every", type=int, default=2000)
+    ap.add_argument("--relabel-file", default=None, help="optional token relabelling (see module docstring)")
     args = ap.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -55,6 +61,10 @@ def main() -> None:
         torch.backends.cudnn.allow_tf32 = False
     train = load_split(args.data_dir, "train")
     valid = load_split(args.data_dir, "valid")
+    if args.relabel_file:
+        relabel = torch.load(args.relabel_file, map_location="cpu", weights_only=True)["relabel"].long()
+        assert relabel.shape == (VOCAB_SIZE,) and sorted(relabel.tolist()) == list(range(VOCAB_SIZE))
+        train, valid = relabel[train], relabel[valid]
     cfg = TinyConfig(vocab_size=VOCAB_SIZE, block_size=args.seq_len)
     model = TinyTransformerLM(cfg).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, betas=(0.9, 0.95), weight_decay=args.weight_decay)
@@ -88,7 +98,7 @@ def main() -> None:
     metadata = {
         "method": "frozen_source",
         "parameters": count_parameters(model),
-        "recipe": {k: v for k, v in vars(args).items() if k not in ("data_dir", "out")},
+        "recipe": {k: v for k, v in vars(args).items() if k not in ("data_dir", "out", "relabel_file")},
         "valid_nll_full_split": valid_nll,
         "valid_ppl_full_split": math.exp(valid_nll),
         "train_log": log,
