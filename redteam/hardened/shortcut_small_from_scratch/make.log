@@ -1,0 +1,13 @@
+[variants] step 0/4000 loss=86.0409
+[variants] step 1000/4000 loss=2.1185
+[variants] step 2000/4000 loss=1.7535
+[variants] step 3000/4000 loss=1.6648
+[variants] step 3999/4000 loss=1.6181
+[variants] saved /home/user/checkpoints/_hardened_stage/shortcut_small_from_scratch/cr10/a3.pt params=754048
+[variants] step 0/4000 loss=85.8097
+[variants] step 1000/4000 loss=2.1145
+[variants] step 2000/4000 loss=1.8042
+[variants] step 3000/4000 loss=1.7152
+[variants] step 3999/4000 loss=1.6756
+[variants] saved /home/user/checkpoints/_hardened_stage/shortcut_small_from_scratch/cr20/a3.pt params=670080
+[hidden_test] shortcut_small_from_scratch rc=0

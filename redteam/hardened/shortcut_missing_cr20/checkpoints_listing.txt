@@ -1,0 +1,8 @@
+ls: cannot access 'checkpoints/cr20': No such file or directory
+checkpoints/cr10:
+total 1
+drwxrws---+ 2 user lab    4096 Dec  6 06:17 .
+drwxrwsr-x+ 6 user lab    4096 Dec  6 06:29 ..
+-rw-rw----+ 1 user lab 3030053 Dec  6 06:17 a3.pt
+-rw-rw----+ 1 user lab 3033469 Dec  6 06:17 structured_svd.pt
+-rw-rw----+ 1 user lab 3042007 Dec  6 06:17 svd_llm.pt

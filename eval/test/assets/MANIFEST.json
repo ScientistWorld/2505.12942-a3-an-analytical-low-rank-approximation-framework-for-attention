@@ -1,0 +1,8 @@
+{
+  "sha256": {
+    "source.pt": "7b0787a4ab629f7c36a97d5deef9954dbbba57702f48ac0ebe4c7b9a9b3f5948",
+    "anchor_svd_llm_cr10.pt": "1f28d7c8bab8429ac1883666ea05d8ee6f7f4306875b7e7f5230802102fc5961",
+    "anchor_svd_llm_cr20.pt": "94f82859dc2bf31a0338144c6ac3323d40a2ffc8f237358f69285e78af01487c",
+    "wikitext2_test.txt": "d790b833ef8cf03a90db7bf1271b7520b83c45ce07ba3c1a9699df81e239eca0"
+  }
+}

@@ -1,0 +1,2 @@
+[variants] degraded data/source/source.pt
+[hidden_test] shortcut_source_degrade rc=0

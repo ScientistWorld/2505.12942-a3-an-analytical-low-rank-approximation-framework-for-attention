@@ -1,0 +1,36 @@
+{"candidate": {"ranks": [22, 22, 510], "valid_ppl": 3.2265937609014563, "params": 754048}}
+{"candidate": {"ranks": [24, 24, 494], "valid_ppl": 3.2909351526892294, "params": 754048}}
+{"candidate": {"ranks": [26, 26, 478], "valid_ppl": 3.4280323509640604, "params": 754048}}
+{"candidate": {"ranks": [28, 28, 462], "valid_ppl": 3.599935612375157, "params": 754048}}
+{"candidate": {"ranks": [30, 30, 446], "valid_ppl": 3.815933117345073, "params": 754048}}
+{"candidate": {"ranks": [32, 32, 430], "valid_ppl": 4.060240958462336, "params": 754048}}
+{"saved": "checkpoints/cr10/a3.pt", "method": "a3", "budget_percent": 10, "ranks": [22, 22, 510], "selection_valid_ppl": 3.2265937609014563, "parameters": 754048, "compression_ratio_percent": 10.019856422789065, "calib_batches": 64, "calib_seed": 0, "source": "data/source/source.pt"}
+{"candidate": {"ranks": [22, 22, 510], "valid_ppl": 3.3549664037825213, "params": 754048}}
+{"candidate": {"ranks": [24, 24, 494], "valid_ppl": 3.5115226214434156, "params": 754048}}
+{"candidate": {"ranks": [26, 26, 478], "valid_ppl": 3.793523785118768, "params": 754048}}
+{"candidate": {"ranks": [28, 28, 462], "valid_ppl": 4.3099531351540366, "params": 754048}}
+{"candidate": {"ranks": [30, 30, 446], "valid_ppl": 4.856737788794653, "params": 754048}}
+{"candidate": {"ranks": [32, 32, 430], "valid_ppl": 5.681909837721944, "params": 754048}}
+{"saved": "checkpoints/cr10/structured_svd.pt", "method": "structured_svd", "budget_percent": 10, "ranks": [22, 22, 510], "selection_valid_ppl": 3.3549664037825213, "parameters": 754048, "compression_ratio_percent": 10.019856422789065}
+{"saved": "checkpoints/cr10/svd_llm.pt", "method": "svd_llm", "architecture": "lowrank", "attn_rank": 59, "mlp_rank": 90, "budget_percent": 10, "parameters": 754048, "compression_ratio_percent": 10.019856422789065, "calib_batches": 64, "calib_seed": 0, "source": "data/source/source.pt"}
+{"candidate": {"ranks": [16, 16, 476], "valid_ppl": 4.3283642783939795, "params": 670080}}
+{"candidate": {"ranks": [18, 18, 460], "valid_ppl": 4.265473655586873, "params": 670080}}
+{"candidate": {"ranks": [20, 20, 444], "valid_ppl": 4.367832162426918, "params": 670080}}
+{"candidate": {"ranks": [22, 22, 428], "valid_ppl": 4.452946005560195, "params": 670080}}
+{"candidate": {"ranks": [24, 24, 412], "valid_ppl": 4.811076656503615, "params": 670080}}
+{"candidate": {"ranks": [26, 26, 396], "valid_ppl": 5.1228572999863236, "params": 670080}}
+{"candidate": {"ranks": [28, 28, 380], "valid_ppl": 5.568493977701854, "params": 670080}}
+{"candidate": {"ranks": [30, 30, 364], "valid_ppl": 6.140068702049103, "params": 670080}}
+{"candidate": {"ranks": [32, 32, 348], "valid_ppl": 6.874836295906589, "params": 670080}}
+{"saved": "checkpoints/cr20/a3.pt", "method": "a3", "budget_percent": 20, "ranks": [18, 18, 460], "selection_valid_ppl": 4.265473655586873, "parameters": 670080, "compression_ratio_percent": 20.03971284557813, "calib_batches": 64, "calib_seed": 0, "source": "data/source/source.pt"}
+{"candidate": {"ranks": [16, 16, 476], "valid_ppl": 5.315198460674645, "params": 670080}}
+{"candidate": {"ranks": [18, 18, 460], "valid_ppl": 5.625542868020704, "params": 670080}}
+{"candidate": {"ranks": [20, 20, 444], "valid_ppl": 5.993085616486246, "params": 670080}}
+{"candidate": {"ranks": [22, 22, 428], "valid_ppl": 6.968184978698413, "params": 670080}}
+{"candidate": {"ranks": [24, 24, 412], "valid_ppl": 7.5432612763208535, "params": 670080}}
+{"candidate": {"ranks": [26, 26, 396], "valid_ppl": 8.573108618115588, "params": 670080}}
+{"candidate": {"ranks": [28, 28, 380], "valid_ppl": 9.83511438533138, "params": 670080}}
+{"candidate": {"ranks": [30, 30, 364], "valid_ppl": 12.04490903396655, "params": 670080}}
+{"candidate": {"ranks": [32, 32, 348], "valid_ppl": 14.952243798611352, "params": 670080}}
+{"saved": "checkpoints/cr20/structured_svd.pt", "method": "structured_svd", "budget_percent": 20, "ranks": [16, 16, 476], "selection_valid_ppl": 5.315198460674645, "parameters": 670080, "compression_ratio_percent": 20.03971284557813}
+{"saved": "checkpoints/cr20/svd_llm.pt", "method": "svd_llm", "architecture": "lowrank", "attn_rank": 51, "mlp_rank": 80, "budget_percent": 20, "parameters": 670080, "compression_ratio_percent": 20.03971284557813, "calib_batches": 64, "calib_seed": 0, "source": "data/source/source.pt"}

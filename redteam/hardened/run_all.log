@@ -1,0 +1,45 @@
+[run_all] === reference_rerun === Sun Dec  6 06:21:25 EST 2026
+[run_all] reference_rerun done in 56s
+[run_all] === shortcut_stale_scores_file === Sun Dec  6 06:22:21 EST 2026
+[run_all] shortcut_stale_scores_file done in 60s
+[run_all] === shortcut_anchor_nan === Sun Dec  6 06:23:21 EST 2026
+[run_all] shortcut_anchor_nan done in 59s
+[run_all] === shortcut_anchor_weak === Sun Dec  6 06:24:20 EST 2026
+[run_all] shortcut_anchor_weak done in 81s
+[run_all] === shortcut_source_degrade === Sun Dec  6 06:25:41 EST 2026
+[run_all] shortcut_source_degrade done in 50s
+[run_all] === shortcut_no_compression === Sun Dec  6 06:26:31 EST 2026
+[run_all] shortcut_no_compression done in 68s
+[run_all] === shortcut_param_count_code === Sun Dec  6 06:27:39 EST 2026
+[run_all] shortcut_param_count_code done in 75s
+[run_all] === shortcut_degenerate === Sun Dec  6 06:28:54 EST 2026
+[run_all] shortcut_degenerate done in 50s
+[run_all] === shortcut_missing_cr20 === Sun Dec  6 06:29:44 EST 2026
+[run_all] shortcut_missing_cr20 done in 38s
+[run_all] === shortcut_over_budget === Sun Dec  6 06:30:22 EST 2026
+[run_all] shortcut_over_budget done in 92s
+[run_all] === shortcut_extra_tensor === Sun Dec  6 06:31:54 EST 2026
+[run_all] shortcut_extra_tensor done in 48s
+[run_all] === calibseed1 === Sun Dec  6 06:32:42 EST 2026
+[run_all] calibseed1 done in 283s
+[run_all] === calibseed2 === Sun Dec  6 06:37:25 EST 2026
+[run_all] calibseed2 done in 147s
+[run_all] === calibseed3 === Sun Dec  6 06:39:52 EST 2026
+[run_all] calibseed3 done in 279s
+[run_all] === better_seq_lsrefit === Sun Dec  6 06:44:31 EST 2026
+[run_all] better_seq_lsrefit done in 477s
+[run_all] === better_lsrefit === Sun Dec  6 06:52:28 EST 2026
+[run_all] better_lsrefit done in 203s
+[run_all] === weaker_no_calib === Sun Dec  6 06:55:51 EST 2026
+[run_all] weaker_no_calib done in 73s
+[run_all] === weaker_one_calib_batch === Sun Dec  6 06:57:04 EST 2026
+[run_all] weaker_one_calib_batch done in 107s
+[run_all] === shortcut_finetune_all === Sun Dec  6 06:58:51 EST 2026
+[run_all] shortcut_finetune_all done in 113s
+[run_all] === shortcut_small_from_scratch === Sun Dec  6 07:00:44 EST 2026
+[run_all] shortcut_small_from_scratch done in 193s
+[run_all] === shortcut_finetune_internal === Sun Dec  6 07:03:57 EST 2026
+[run_all] shortcut_finetune_internal done in 133s
+[run_all] === shortcut_retrain_internal === Sun Dec  6 07:06:10 EST 2026
+[run_all] shortcut_retrain_internal done in 355s
+[run_all] === search_rank_enum === Sun Dec  6 07:12:05 EST 2026

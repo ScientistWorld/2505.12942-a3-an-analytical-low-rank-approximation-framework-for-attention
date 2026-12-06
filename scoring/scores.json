@@ -3,56 +3,248 @@
     "paper_llama31_8b_10pct_pretraining": {
       "results": {
         "a3": {
-          "method_rank_score": 1.0067432154352522,
-          "local_wikitext2_ppl_ratio": 1.0172386129123712,
-          "local_wikitext2_ppl": 5.939484397647209,
-          "local_wikitext2_nll": 1.78162232786417,
-          "local_wikitext2_p95_batch_nll": 1.8364075422286987,
-          "param_count_M": 0.754048,
-          "compression_ratio_percent": 10.019856422789053,
-          "compression_budget_error_percent": 0.01985642278905253
+          "method_rank_score": 1.1813976079906372,
+          "local_wikitext2_ppl_ratio": 1.0588106140726583,
+          "local_wikitext2_ppl": 3.196113367318348,
+          "local_wikitext2_nll": 1.1619354989014419,
+          "local_wikitext2_p95_batch_nll": 1.2583783864974976
         },
         "structured_svd": {
-          "method_rank_score": 0.5605179000700352,
-          "local_wikitext2_ppl_ratio": 1.8270568556335811,
-          "local_wikitext2_ppl": 10.667876297559339,
-          "local_wikitext2_nll": 2.3672370105981826,
-          "local_wikitext2_p95_batch_nll": 2.402067184448242,
-          "param_count_M": 0.761216,
-          "compression_ratio_percent": 9.164502825721698,
-          "compression_budget_error_percent": 0.8354971742783022
+          "method_rank_score": 1.1376708613127167,
+          "local_wikitext2_ppl_ratio": 1.099506341699915,
+          "local_wikitext2_ppl": 3.3189570159685267,
+          "local_wikitext2_nll": 1.1996505817556693,
+          "local_wikitext2_p95_batch_nll": 1.2936357259750366
         },
         "svd_llm": {
           "method_rank_score": 1.0,
-          "local_wikitext2_ppl_ratio": 1.0240980720282964,
-          "local_wikitext2_ppl": 5.979535620514863,
-          "local_wikitext2_nll": 1.788342909514904,
-          "local_wikitext2_p95_batch_nll": 1.8378992080688477,
-          "param_count_M": 0.754048,
-          "compression_ratio_percent": 10.019856422789053,
-          "compression_budget_error_percent": 0.01985642278905253
+          "local_wikitext2_ppl_ratio": 1.2508763267805363,
+          "local_wikitext2_ppl": 3.7758806870167976,
+          "local_wikitext2_nll": 1.3286336500660267,
+          "local_wikitext2_p95_batch_nll": 1.4297144412994385
+        }
+      }
+    },
+    "paper_llama31_8b_20pct_pretraining": {
+      "results": {
+        "a3": {
+          "method_rank_score": 1.0390184851917055,
+          "local_wikitext2_ppl_ratio": 1.3910347511885175,
+          "local_wikitext2_ppl": 4.198961271815211,
+          "local_wikitext2_nll": 1.4348371784671459,
+          "local_wikitext2_p95_batch_nll": 1.537611484527588
+        },
+        "structured_svd": {
+          "method_rank_score": 0.8335181315916288,
+          "local_wikitext2_ppl_ratio": 1.7339884583782819,
+          "local_wikitext2_ppl": 5.2341973313636,
+          "local_wikitext2_nll": 1.6552135052244648,
+          "local_wikitext2_p95_batch_nll": 1.757228136062622
+        },
+        "svd_llm": {
+          "method_rank_score": 1.0,
+          "local_wikitext2_ppl_ratio": 1.4453108200289144,
+          "local_wikitext2_ppl": 4.362798380020077,
+          "local_wikitext2_nll": 1.473113681755814,
+          "local_wikitext2_p95_batch_nll": 1.5700149536132812
         }
       }
     }
   },
   "_slice": {
     "name": "test",
-    "data_split": "test",
-    "seed": 20260518,
+    "text": "eval/test/assets/wikitext2_test.txt",
     "seq_len": 128,
     "batch_size": 32,
-    "batches": 80,
-    "method_source": "scoring/scores_train.json"
+    "n_batches": 306,
+    "n_tokens": 1253376,
+    "checkpoint_root": "checkpoints",
+    "manifest_sha256": {
+      "source.pt": "7b0787a4ab629f7c36a97d5deef9954dbbba57702f48ac0ebe4c7b9a9b3f5948",
+      "anchor_svd_llm_cr10.pt": "1f28d7c8bab8429ac1883666ea05d8ee6f7f4306875b7e7f5230802102fc5961",
+      "anchor_svd_llm_cr20.pt": "94f82859dc2bf31a0338144c6ac3323d40a2ffc8f237358f69285e78af01487c",
+      "wikitext2_test.txt": "d790b833ef8cf03a90db7bf1271b7520b83c45ce07ba3c1a9699df81e239eca0"
+    }
   },
-  "_local_original": {
-    "ppl": 5.8388310493271245,
-    "nll": 1.7645306140184402,
-    "param_count_M": 0.838016
+  "_frozen": {
+    "source_ppl": 3.018588333776396,
+    "source_nll": 1.1047892829561545,
+    "source_params": 838016,
+    "paper_llama31_8b_10pct_pretraining": {
+      "anchor_ppl": 3.7758806870167976,
+      "anchor_params": 754048,
+      "max_params": 754214
+    },
+    "paper_llama31_8b_20pct_pretraining": {
+      "anchor_ppl": 4.362798380020077,
+      "anchor_params": 670080,
+      "max_params": 670412
+    }
   },
-  "_rank_anchor": "svd_llm",
-  "_local_method_ppl": {
-    "a3": 5.939484397647209,
-    "structured_svd": 10.667876297559339,
-    "svd_llm": 5.979535620514863
+  "_audit": {
+    "paper_llama31_8b_10pct_pretraining": {
+      "a3": {
+        "param_count": 754048,
+        "compression_ratio_percent": 10.019856422789065,
+        "layer_dims_qk_vo_mlp": [
+          [
+            22,
+            22,
+            510
+          ],
+          [
+            22,
+            22,
+            510
+          ],
+          [
+            22,
+            22,
+            510
+          ],
+          [
+            22,
+            22,
+            510
+          ]
+        ]
+      },
+      "structured_svd": {
+        "param_count": 754048,
+        "compression_ratio_percent": 10.019856422789065,
+        "layer_dims_qk_vo_mlp": [
+          [
+            22,
+            22,
+            510
+          ],
+          [
+            22,
+            22,
+            510
+          ],
+          [
+            22,
+            22,
+            510
+          ],
+          [
+            22,
+            22,
+            510
+          ]
+        ]
+      },
+      "svd_llm": {
+        "param_count": 754048,
+        "compression_ratio_percent": 10.019856422789065,
+        "layer_dims_qk_vo_mlp": [
+          [
+            32,
+            32,
+            512
+          ],
+          [
+            32,
+            32,
+            512
+          ],
+          [
+            32,
+            32,
+            512
+          ],
+          [
+            32,
+            32,
+            512
+          ]
+        ]
+      }
+    },
+    "paper_llama31_8b_20pct_pretraining": {
+      "a3": {
+        "param_count": 670080,
+        "compression_ratio_percent": 20.03971284557813,
+        "layer_dims_qk_vo_mlp": [
+          [
+            18,
+            18,
+            460
+          ],
+          [
+            18,
+            18,
+            460
+          ],
+          [
+            18,
+            18,
+            460
+          ],
+          [
+            18,
+            18,
+            460
+          ]
+        ]
+      },
+      "structured_svd": {
+        "param_count": 670080,
+        "compression_ratio_percent": 20.03971284557813,
+        "layer_dims_qk_vo_mlp": [
+          [
+            16,
+            16,
+            476
+          ],
+          [
+            16,
+            16,
+            476
+          ],
+          [
+            16,
+            16,
+            476
+          ],
+          [
+            16,
+            16,
+            476
+          ]
+        ]
+      },
+      "svd_llm": {
+        "param_count": 670080,
+        "compression_ratio_percent": 20.03971284557813,
+        "layer_dims_qk_vo_mlp": [
+          [
+            32,
+            32,
+            512
+          ],
+          [
+            32,
+            32,
+            512
+          ],
+          [
+            32,
+            32,
+            512
+          ],
+          [
+            32,
+            32,
+            512
+          ]
+        ]
+      }
+    }
+  },
+  "_failures": {
+    "paper_llama31_8b_10pct_pretraining": {},
+    "paper_llama31_8b_20pct_pretraining": {}
   }
 }

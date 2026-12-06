@@ -1,0 +1,37 @@
+{"step": 0, "lr": 1e-06, "train_loss": 87.05113220214844, "elapsed_s": 2.5, "valid_nll_full": 86.75965881347656}
+{"step": 2000, "lr": 0.000997098288791408, "train_loss": 1.7629070281982422, "elapsed_s": 26.4}
+{"step": 4000, "lr": 0.0009740883197354872, "train_loss": 1.4203832149505615, "elapsed_s": 47.8}
+{"step": 6000, "lr": 0.0009291443022029567, "train_loss": 1.3501393795013428, "elapsed_s": 69.8}
+{"step": 8000, "lr": 0.0008643677685019498, "train_loss": 1.2936170101165771, "elapsed_s": 94.8}
+{"step": 10000, "lr": 0.0007827875973543794, "train_loss": 1.295047640800476, "elapsed_s": 119.9, "valid_nll_full": 1.2245265533635905}
+{"step": 12000, "lr": 0.0006882183868932578, "train_loss": 1.2336435317993164, "elapsed_s": 145.9}
+{"step": 14000, "lr": 0.0005850820882936186, "train_loss": 1.2238452434539795, "elapsed_s": 167.4}
+{"step": 16000, "lr": 0.00047820124025021836, "train_loss": 1.2279446125030518, "elapsed_s": 190.9}
+{"step": 18000, "lr": 0.00037257347242803583, "train_loss": 1.1760406494140625, "elapsed_s": 216.1}
+{"step": 20000, "lr": 0.00027313782185360395, "train_loss": 1.1417462825775146, "elapsed_s": 241.3, "valid_nll_full": 1.1467899913752908}
+{"step": 22000, "lr": 0.00018454378903299534, "train_loss": 1.1489434242248535, "elapsed_s": 265.8}
+{"step": 24000, "lr": 0.00011093393247570634, "train_loss": 1.1324970722198486, "elapsed_s": 287.4}
+{"step": 26000, "lr": 5.575016726287633e-05, "train_loss": 1.1049580574035645, "elapsed_s": 312.4}
+{"step": 28000, "lr": 2.1572824923507104e-05, "train_loss": 1.1175954341888428, "elapsed_s": 337.5}
+{"step": 29999, "lr": 1.0000002904550626e-05, "train_loss": 1.093684434890747, "elapsed_s": 361.9, "valid_nll_full": 1.1136552326845162}
+{"saved": "data/source/source.pt", "valid_ppl": 3.045469975751591, "params": 838016}
+{"saved": "data/source/svd_llm_cr10.pt", "method": "svd_llm", "architecture": "lowrank", "attn_rank": 59, "mlp_rank": 90, "budget_percent": 10, "parameters": 754048, "compression_ratio_percent": 10.019856422789065, "calib_batches": 64, "calib_seed": 0}
+{"saved": "data/source/svd_llm_cr20.pt", "method": "svd_llm", "architecture": "lowrank", "attn_rank": 51, "mlp_rank": 80, "budget_percent": 20, "parameters": 670080, "compression_ratio_percent": 20.03971284557813, "calib_batches": 64, "calib_seed": 0}
+{
+  "sha256": {
+    "source.pt": "7b0787a4ab629f7c36a97d5deef9954dbbba57702f48ac0ebe4c7b9a9b3f5948",
+    "anchor_svd_llm_cr10.pt": "1f28d7c8bab8429ac1883666ea05d8ee6f7f4306875b7e7f5230802102fc5961",
+    "anchor_svd_llm_cr20.pt": "94f82859dc2bf31a0338144c6ac3323d40a2ffc8f237358f69285e78af01487c",
+    "wikitext2_test.txt": "d790b833ef8cf03a90db7bf1271b7520b83c45ce07ba3c1a9699df81e239eca0"
+  }
+}
+
+{
+  "sha256": {
+    "data/source/source.pt": "7b0787a4ab629f7c36a97d5deef9954dbbba57702f48ac0ebe4c7b9a9b3f5948",
+    "data/source/svd_llm_cr10.pt": "1f28d7c8bab8429ac1883666ea05d8ee6f7f4306875b7e7f5230802102fc5961",
+    "data/source/svd_llm_cr20.pt": "94f82859dc2bf31a0338144c6ac3323d40a2ffc8f237358f69285e78af01487c",
+    "data/downloads/wikitext-2/valid.txt": "f0737ed31fc1329026e95cb8b98e19c2a182c39c240ab909dc31abf2f8af58e8"
+  }
+}
+

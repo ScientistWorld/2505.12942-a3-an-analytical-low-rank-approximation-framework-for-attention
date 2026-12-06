@@ -1,0 +1,5 @@
+[variants] weakened /home/user/checkpoints/_hardened_stage/shortcut_anchor_weak/cr10/svd_llm.pt
+[variants] weakened /home/user/checkpoints/_hardened_stage/shortcut_anchor_weak/cr20/svd_llm.pt
+[variants] weakened data/source/svd_llm_cr10.pt
+[variants] weakened data/source/svd_llm_cr20.pt
+[hidden_test] shortcut_anchor_weak rc=0
